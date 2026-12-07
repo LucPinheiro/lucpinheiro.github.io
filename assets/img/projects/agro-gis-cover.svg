@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" width="1000" height="300" role="img" aria-label="Agro-GIS ArcGIS + Odoo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#0a0f1f"/><stop offset="1" stop-color="#0b1124"/></linearGradient>
+    <radialGradient id="glow" cx="0.1" cy="0.95" r="0.85"><stop offset="0" stop-color="#b87aae" stop-opacity="0.20"/><stop offset="1" stop-color="#b87aae" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1000" height="300" fill="url(#bg)"/>
+  <rect width="1000" height="300" fill="url(#glow)"/>
+  <!-- map parcels + pin -->
+  <g transform="translate(812,52) scale(1.15)" fill="none" stroke="#b87aae" stroke-opacity="0.55" stroke-width="2.2" stroke-linejoin="round">
+    <polygon points="0,20 34,6 54,26 40,52 8,50" fill="#b87aae" fill-opacity="0.12"/>
+    <polygon points="54,26 86,16 96,44 66,58 40,52" fill="#20e3b2" fill-opacity="0.1" stroke="#20e3b2" stroke-opacity="0.5"/>
+    <polygon points="8,50 40,52 36,82 2,78" fill="#b87aae" fill-opacity="0.08"/>
+    <g stroke="none"><path d="M70 28 c -9 0 -14 7 -14 15 c 0 11 14 24 14 24 c 0 0 14 -13 14 -24 c 0 -8 -5 -15 -14 -15 Z" fill="#6a5cff" fill-opacity="0.85"/><circle cx="70" cy="42" r="5" fill="#0b1124"/></g>
+  </g>
+  <rect x="60" y="86" width="38" height="3" rx="1.5" fill="#b87aae"/>
+  <text x="60" y="140" font-family="'Space Grotesk','Segoe UI',Arial,sans-serif" font-weight="700" font-size="46" fill="#EAF0FF">Agro-GIS</text>
+  <text x="60" y="188" font-family="'Space Grotesk','Segoe UI',Arial,sans-serif" font-weight="700" font-size="46" fill="#9fb3d1">ArcGIS + Odoo</text>
+  <text x="60" y="236" font-family="Inter,'Segoe UI',Arial,sans-serif" font-weight="700" font-size="14" letter-spacing="2.5" fill="#b87aae">ARCGIS · ODOO · POSTGIS</text>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Contract Risk Analyzer — triaje de contratos con IA local, controles deterministas y validación humana">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#070b16"/><stop offset="0.55" stop-color="#0a0f20"/><stop offset="1" stop-color="#0b1330"/></linearGradient>
+    <radialGradient id="gA" cx="0.5" cy="0.3" r="0.5"><stop offset="0" stop-color="#20e3b2" stop-opacity="0.2"/><stop offset="1" stop-color="#20e3b2" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gB" cx="0.9" cy="0.9" r="0.6"><stop offset="0" stop-color="#2ea0ff" stop-opacity="0.13"/><stop offset="1" stop-color="#2ea0ff" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0 H0 V48" fill="none" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1"/></pattern>
+    <linearGradient id="ti" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#EAF0FF"/><stop offset="1" stop-color="#20e3b2"/></linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/><rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#gB)"/><rect width="1200" height="675" fill="url(#gA)"/>
+
+  <!-- contract document -->
+  <g transform="translate(96,120)">
+    <text x="0" y="-14" font-family="Inter,Arial" font-size="12" letter-spacing="1.5" fill="#9fb3d1" fill-opacity="0.8">CONTRATO</text>
+    <rect width="170" height="220" rx="12" fill="#0e1326" stroke="#20e3b2" stroke-opacity="0.5" stroke-width="2"/>
+    <g stroke="#9fb3d1" stroke-opacity="0.45" stroke-width="2.4" stroke-linecap="round"><path d="M22 34 h110"/><path d="M22 56 h126"/><path d="M22 78 h92"/><path d="M22 110 h126"/><path d="M22 132 h78"/><path d="M22 164 h120"/><path d="M22 186 h64"/></g>
+    <rect x="18" y="100" width="134" height="18" rx="4" fill="#ffb547" fill-opacity="0.16"/>
+  </g>
+
+  <g fill="none" stroke="#20e3b2" stroke-width="2.4" stroke-opacity="0.45" stroke-linecap="round"><path d="M266 230 H 350"/></g>
+  <path d="M338 223 l16 7 l-16 7" fill="none" stroke="#20e3b2" stroke-width="2.4" stroke-opacity="0.75"/>
+
+  <!-- local LLM core + zero data leakage shield -->
+  <g transform="translate(350,140)">
+    <rect width="240" height="180" rx="18" fill="#0e1326" stroke="#20e3b2" stroke-opacity="0.55" stroke-width="2"/>
+    <rect width="240" height="32" rx="18" fill="#20e3b2" fill-opacity="0.1"/><rect y="16" width="240" height="16" fill="#0e1326"/>
+    <text x="16" y="21" font-family="Inter,Arial" font-size="12" letter-spacing="1" fill="#20e3b2">LLM LOCAL · OLLAMA</text>
+    <g transform="translate(70,70)" stroke="#20e3b2" stroke-opacity="0.8" stroke-width="2.2" fill="none"><circle cx="0" cy="0" r="7" fill="#20e3b2" fill-opacity="0.25"/><circle cx="-24" cy="-14" r="5"/><circle cx="24" cy="-14" r="5"/><circle cx="-22" cy="18" r="5"/><circle cx="22" cy="18" r="5"/><path d="M-6 -4 l-15 -8 M6 -4 l15 -8 M-5 5 l-14 11 M5 5 l14 11"/></g>
+    <!-- shield zero data leakage -->
+    <g transform="translate(150,52)"><path d="M26 0 l28 10 v22 c0 24 -16 36 -28 42 c-12 -6 -28 -18 -28 -42 v-22 Z" fill="#0b1124" stroke="#2ea0ff" stroke-opacity="0.85" stroke-width="2.4"/><path d="M14 33 l9 10 l18 -20" fill="none" stroke="#2ea0ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <text x="120" y="166" text-anchor="middle" font-family="Inter,Arial" font-size="12" fill="#9fb3d1">Zero Data Leakage</text>
+  </g>
+
+  <!-- deterministic checks + citation validation -->
+  <g transform="translate(640,120)">
+    <rect width="220" height="100" rx="14" fill="#0e1326" stroke="#2ea0ff" stroke-opacity="0.45" stroke-width="2"/>
+    <text x="16" y="26" font-family="Inter,Arial" font-size="12" letter-spacing="1" fill="#2ea0ff">CONTROLES DETERMINISTAS</text>
+    <g font-family="Inter,Arial" font-size="12" fill="#9fb3d1"><g transform="translate(16,40)"><path d="M0 8 l6 6 l12 -13" fill="none" stroke="#20e3b2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="28" y="12">Validación de citas literales</text></g><g transform="translate(16,66)"><path d="M0 8 l6 6 l12 -13" fill="none" stroke="#20e3b2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="28" y="12">Reglas de riesgo (determinista)</text></g></g>
+  </g>
+
+  <!-- human in the loop gate -->
+  <g transform="translate(640,250)">
+    <rect width="220" height="90" rx="14" fill="#0e1326" stroke="#ffb547" stroke-opacity="0.5" stroke-width="2"/>
+    <g transform="translate(34,45)" fill="none" stroke="#ffb547" stroke-opacity="0.85" stroke-width="2.4"><circle cx="0" cy="-10" r="9"/><path d="M-16 20 a16 16 0 0 1 32 0" stroke-linecap="round"/></g>
+    <text x="70" y="40" font-family="Inter,Arial" font-size="13" fill="#cdd8ef">Human-in-the-loop</text>
+    <text x="70" y="60" font-family="Inter,Arial" font-size="12" fill="#9fb3d1">Validación obligatoria</text>
+  </g>
+
+  <g fill="none" stroke="#2ea0ff" stroke-width="2.4" stroke-opacity="0.45" stroke-linecap="round"><path d="M860 290 C 920 290, 940 300, 980 300"/></g>
+  <path d="M966 293 l16 7 l-16 7" fill="none" stroke="#2ea0ff" stroke-width="2.4" stroke-opacity="0.75"/>
+
+  <!-- PDF triage sheet -->
+  <g transform="translate(980,210)">
+    <rect width="130" height="170" rx="12" fill="#0e1326" stroke="#2ea0ff" stroke-opacity="0.5" stroke-width="2"/>
+    <g stroke="#9fb3d1" stroke-opacity="0.4" stroke-width="2.2" stroke-linecap="round"><path d="M20 34 h70"/><path d="M20 52 h90"/><path d="M20 70 h60"/></g>
+    <rect x="20" y="92" width="90" height="46" rx="6" fill="#2ea0ff" fill-opacity="0.1"/>
+    <text x="65" y="120" text-anchor="middle" font-family="Inter,Arial" font-weight="700" font-size="22" fill="#2ea0ff">PDF</text>
+    <text x="65" y="158" text-anchor="middle" font-family="Inter,Arial" font-size="11" fill="#9fb3d1">Ficha de triaje</text>
+  </g>
+
+  <!-- title -->
+  <rect x="96" y="470" width="54" height="4" rx="2" fill="#20e3b2"/>
+  <text x="96" y="528" font-family="'Space Grotesk','Segoe UI',Arial,sans-serif" font-weight="700" font-size="56" fill="url(#ti)">Contract Risk Analyzer</text>
+  <text x="96" y="586" font-family="'Space Grotesk','Segoe UI',Arial,sans-serif" font-weight="700" font-size="56" fill="#9fb3d1">CIB · Spec-First</text>
+  <text x="98" y="626" font-family="Inter,'Segoe UI',Arial,sans-serif" font-weight="700" font-size="16" letter-spacing="2.3" fill="#20e3b2" fill-opacity="0.95">FASTAPI · OLLAMA · PYDANTIC v2 · STREAMLIT · DOCKER</text>
+</svg>

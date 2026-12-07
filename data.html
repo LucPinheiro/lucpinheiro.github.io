@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="es" class="has-subnav">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data y ML · Luciana Pinheiro</title>
+  <meta name="description" content="Analítica de datos, Business Intelligence y Machine Learning: Python, Pandas, Power BI, Scikit-learn, TensorFlow, PyTorch, visión artificial y dashboards.">
+  <meta name="keywords" content="Luciana Pinheiro, Odoo developer, Odoo consultant, Python, FastAPI, RAG, LLM, AI engineering, Spec-Driven Development, Data Analytics, Power BI, Machine Learning, Vigo">
+  <meta name="author" content="Luciana Pinheiro">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#050512">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Data y ML · Luciana Pinheiro">
+  <meta property="og:description" content="Analítica de datos, Business Intelligence y Machine Learning: Python, Pandas, Power BI, Scikit-learn, TensorFlow, PyTorch, visión artificial y dashboards.">
+  <meta property="og:image" content="https://lucpinheiro.github.io/assets/img/profile.jpg">
+  <meta property="og:url" content="https://lucpinheiro.github.io/data.html">
+  <link rel="canonical" href="https://lucpinheiro.github.io/data.html">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2320e3b2'/%3E%3Cstop offset='.5' stop-color='%232ea0ff'/%3E%3Cstop offset='1' stop-color='%236a5cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23050512'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='32' y='41' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23EAF0FF'%3ELP%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/styles.css" rel="stylesheet">
+</head>
+
+<body data-page="data" class="page-data">
+  <div class="noise" aria-hidden="true"></div>
+  <div class="fx" aria-hidden="true" style="--fx1:#2ea0ff;--fx2:#20e3b2">
+    <span class="fx-orb fx-orb-1"></span>
+    <span class="fx-orb fx-orb-2"></span>
+    <span class="fx-orb fx-orb-3"></span>
+    <div class="fx-side fx-left"><i class="bi bi-bar-chart-line"></i><i class="bi bi-filetype-py"></i><i class="bi bi-graph-up-arrow"></i><i class="bi bi-table"></i></div>
+    <div class="fx-side fx-right"><i class="bi bi-pie-chart"></i><i class="bi bi-columns-gap"></i><i class="bi bi-cpu"></i><i class="bi bi-diagram-2"></i></div>
+  </div>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Saltar al contenido</a>
+
+  <!-- ============ TOPBAR ============ -->
+  <header class="topbar" id="topbar">
+    <nav class="navbar navbar-expand-xl" aria-label="Main">
+      <div class="container-xl">
+        <a class="brand" href="index.html#home" aria-label="Luciana Pinheiro – Home">
+          <span class="brand-mark">LP</span>
+          <span class="brand-name">Luciana Pinheiro</span>
+        </a>
+
+        <button class="navbar-toggler icon-btn" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Menu">
+          <i class="bi bi-list"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html#home" data-i18n="nav.home">Inicio</a></li>
+
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="index.html#odoo" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-section="odoo" data-i18n="nav.odoo">Odoo</a>
+              <ul class="dropdown-menu dropdown-glass">
+                <li><a class="dropdown-item" href="index.html#odoo-consulting"><i class="bi bi-people"></i><span data-i18n="nav.odooConsulting">Consultoría</span></a></li>
+                <li><a class="dropdown-item" href="index.html#odoo-dev"><i class="bi bi-code-slash"></i><span data-i18n="nav.odooDev">Desarrollo</span></a></li>
+                <li><a class="dropdown-item" href="index.html#odoo-integrations"><i class="bi bi-diagram-3"></i><span data-i18n="nav.odooInt">Integraciones</span></a></li>
+                <li><a class="dropdown-item" href="index.html#odoo-addons"><i class="bi bi-boxes"></i><span data-i18n="nav.odooAddons">Portfolio de Addons</span></a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item item-page" href="odoo.html"><i class="bi bi-box-arrow-up-right"></i><span data-i18n="nav.odooFull">Portfolio Odoo completo</span></a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="index.html#ai" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-section="ai" data-i18n="nav.ai">IA y Automatización</a>
+              <ul class="dropdown-menu dropdown-glass">
+                <li><a class="dropdown-item" href="index.html#ai-eng"><i class="bi bi-cpu"></i><span data-i18n="nav.aiEng">Ingeniería IA y RAG/SDD</span></a></li>
+                <li><a class="dropdown-item" href="index.html#ai-agents"><i class="bi bi-robot"></i><span data-i18n="nav.aiAgents">Stack de Coding Agents</span></a></li>
+                <li><a class="dropdown-item" href="index.html#ai-cases"><i class="bi bi-lightning-charge"></i><span data-i18n="nav.aiCases">Casos de uso</span></a></li>
+                <li><a class="dropdown-item" href="ai.html#ai-security"><i class="bi bi-shield-lock"></i><span data-i18n="nav.aiSec">Ciberseguridad con IA</span></a></li>
+                <li><a class="dropdown-item" href="ai.html#ai-cib"><i class="bi bi-bank"></i><span data-i18n="nav.aiCib">Banca · CIB</span></a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item item-page" href="ai.html"><i class="bi bi-box-arrow-up-right"></i><span data-i18n="nav.aiFull">Página de IA y Automatización</span></a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="data.html" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-section="data" data-i18n="nav.data">Data y ML</a>
+              <ul class="dropdown-menu dropdown-glass">
+                <li><a class="dropdown-item" href="data.html#data-python"><i class="bi bi-filetype-py"></i><span data-i18n="nav.dataPy">Analítica con Python</span></a></li>
+                <li><a class="dropdown-item" href="data.html#data-bi"><i class="bi bi-bar-chart-line"></i><span>Power BI</span></a></li>
+                <li><a class="dropdown-item" href="data.html#data-ml"><i class="bi bi-graph-up-arrow"></i><span>Machine Learning</span></a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item item-page" href="data.html"><i class="bi bi-box-arrow-up-right"></i><span data-i18n="nav.dataFull">Página de Data y ML</span></a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="iot.html" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-section="iot">IoT · ESP32</a>
+              <ul class="dropdown-menu dropdown-glass">
+                <li><a class="dropdown-item" href="iot.html#iot-projects"><i class="bi bi-grid-1x2"></i><span data-i18n="nav.iotProjects">Proyectos ESP32</span></a></li>
+                <li><a class="dropdown-item" href="iot.html#iot-architecture"><i class="bi bi-diagram-3"></i><span data-i18n="nav.iotArch">Arquitectura IoT</span></a></li>
+                <li><a class="dropdown-item" href="iot.html#iot-stack"><i class="bi bi-cpu"></i><span data-i18n="nav.iotStack">Sensores y stack</span></a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item item-page" href="iot.html"><i class="bi bi-box-arrow-up-right"></i><span data-i18n="nav.iotFull">Página IoT completa</span></a></li>
+                <li><a class="dropdown-item item-page" href="training-iot-esp32.html"><i class="bi bi-easel"></i><span data-i18n="nav.iotCourse">Curso IoT con ESP32</span></a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="index.html#projects" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-section="projects" data-i18n="nav.projects">Proyectos</a>
+              <ul class="dropdown-menu dropdown-glass">
+                <li><a class="dropdown-item" href="index.html#projects"><i class="bi bi-grid-1x2"></i><span data-i18n="nav.projectsAll">Proyectos destacados</span></a></li>
+                <li><a class="dropdown-item" href="index.html#skills"><i class="bi bi-stack"></i><span>Tech Stack</span></a></li>
+                <li><a class="dropdown-item" href="index.html#creative"><i class="bi bi-palette"></i><span data-i18n="nav.creative">Diseño y Marketing</span></a></li>
+                <li><a class="dropdown-item" href="index.html#experience"><i class="bi bi-briefcase"></i><span data-i18n="nav.experience">Experiencia</span></a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="index.html#education" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-section="education" data-i18n="nav.education">Formación</a>
+              <ul class="dropdown-menu dropdown-menu-xl-end dropdown-glass dropdown-courses">
+                <li><a class="dropdown-item" href="index.html#education"><i class="bi bi-mortarboard"></i><span data-i18n="nav.eduAcademic">Formación académica</span></a></li>
+                <li><a class="dropdown-item" href="index.html#certifications"><i class="bi bi-patch-check"></i><span data-i18n="nav.certs">Certificaciones y cursos</span></a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><h6 class="dropdown-header" data-i18n="nav.trainerHead">Como formadora</h6></li>
+                <li><a class="dropdown-item" href="index.html#training"><i class="bi bi-person-video3"></i><span data-i18n="exp.trainTitle">Formación que imparto</span></a></li>
+                <li><a class="dropdown-item item-page" href="training.html"><i class="bi bi-easel"></i><span data-i18n="nav.trainingCatalog">Catálogo de formación</span></a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><h6 class="dropdown-header" data-i18n="nav.coursesHead">Cursos</h6></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-digital-transformation.html"><i class="bi bi-arrow-repeat"></i><span data-i18n="nav.trainingDT">Transformación digital</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-microsoft-365.html"><i class="bi bi-microsoft"></i><span data-i18n="nav.c.m365">Microsoft 365 y Copilot</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-ai-automation.html"><i class="bi bi-robot"></i><span data-i18n="nav.c.ai">IA y Automatización</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-odoo.html"><i class="bi bi-box-seam"></i><span data-i18n="nav.c.odoo">Odoo ERP</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-programming.html"><i class="bi bi-code-slash"></i><span data-i18n="nav.c.prog">Programación y Web</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-iot-esp32.html"><i class="bi bi-broadcast"></i><span data-i18n="nav.c.iot">IoT con ESP32</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-git-devops.html"><i class="bi bi-git"></i><span data-i18n="nav.c.dev">Git, DevOps y Docs</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-data-bi.html"><i class="bi bi-bar-chart-line"></i><span data-i18n="nav.c.data">Análisis de Datos y BI</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-marketing-seo.html"><i class="bi bi-megaphone"></i><span data-i18n="nav.c.mk">Marketing Digital y SEO</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-graphic-design.html"><i class="bi bi-palette"></i><span data-i18n="nav.c.ds">Diseño Gráfico y Adobe</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-video.html"><i class="bi bi-camera-video"></i><span data-i18n="nav.c.vd">Vídeo y Multimedia</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-google-workspace.html"><i class="bi bi-google"></i><span data-i18n="nav.c.gw">Google Workspace</span></a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="contact.html" data-section="contact" data-i18n="nav.contact">Contacto</a></li>
+          </ul>
+
+          <div class="topbar-actions">
+            <div class="dropdown lang-switch">
+              <button class="icon-btn lang-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" data-i18n-attr="aria-label|nav.lang" aria-label="Idioma">
+                <span class="lang-flag" id="currentLangFlag">🇪🇸</span>
+                <span class="lang-code" id="currentLangCode">ES</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end dropdown-glass" id="langMenu">
+                <li><button class="dropdown-item" type="button" data-lang="en"><span class="lang-flag">🇬🇧</span> English <span class="ms-auto lang-short">EN</span></button></li>
+                <li><button class="dropdown-item" type="button" data-lang="es"><span class="lang-flag">🇪🇸</span> Español <span class="ms-auto lang-short">ES</span></button></li>
+                <li><button class="dropdown-item" type="button" data-lang="pt"><span class="lang-flag">🇧🇷</span> Português <span class="ms-auto lang-short">PT</span></button></li>
+                <li><button class="dropdown-item" type="button" data-lang="fr"><span class="lang-flag">🇫🇷</span> Français <span class="ms-auto lang-short">FR</span></button></li>
+              </ul>
+            </div>
+            <a class="icon-btn" data-link="github" href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
+            <a class="icon-btn" data-link="linkedin" href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a class="icon-btn" href="mailto:lupinheiro.dev@gmail.com" aria-label="Email"><i class="bi bi-envelope"></i></a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <a class="floating-linkedin d-xl-none" data-link="linkedin" href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="page-hero section" id="top">
+      <div class="container-xl">
+        <nav class="crumbs reveal" aria-label="breadcrumb">
+          <a href="index.html#home" data-i18n="nav.home">Inicio</a><i class="bi bi-chevron-right"></i><span data-i18n="nav.data">Data y ML</span>
+        </nav>
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-7 reveal">
+            <span class="eyebrow"><i class="bi bi-bar-chart"></i> Data Analytics · Business Intelligence · Machine Learning</span>
+            <h1 class="hero-title mt-3" data-i18n-html="dp.title">Analítica de Datos y <span class="text-grad">Machine Learning</span></h1>
+            <p class="lead hero-lead" data-i18n="dp.lead">Convierto datos dispersos en información útil: limpieza, integración multi-fuente, análisis exploratorio, dashboards de KPIs y modelos predictivos evaluados con métricas.</p>
+            <div class="hero-points">
+              <span class="badge-soft"><i class="bi bi-filetype-py"></i> Python · Pandas</span><span class="badge-soft"><i class="bi bi-bar-chart-line"></i> Power BI</span><span class="badge-soft"><i class="bi bi-graph-up-arrow"></i> Scikit-learn</span><span class="badge-soft"><i class="bi bi-eye"></i> Visión artificial</span><span class="badge-soft"><i class="bi bi-database"></i> SQL</span>
+            </div>
+            <div class="hero-ctas">
+              <a class="btn btn-glow" href="#data-projects"><i class="bi bi-grid-1x2"></i><span data-i18n="dp.ctaProjects">Ver proyectos de datos</span></a>
+              <a class="btn btn-outline-glow" href="#data-learning"><i class="bi bi-mortarboard"></i><span data-i18n="dp.ctaLearn">Formación y roadmaps</span></a>
+            </div>
+          </div>
+          <div class="col-lg-5 reveal">
+            <div class="mini-card glow-card">
+              <h3 class="mt-0" data-i18n="dp.applyTitle">Qué hago con los datos</h3>
+              <ul class="check-list" data-i18n-html="dp.applyList">
+                <li>Limpieza e integración de datos de varias fuentes.</li>
+                <li>Análisis exploratorio (EDA) y visualización.</li>
+                <li>Dashboards de KPIs e informes de negocio.</li>
+                <li>Modelos de Machine Learning y evaluación con métricas.</li>
+                <li>Visión artificial para detección y conteo de objetos.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="page-subnav" aria-label="Data y ML">
+      <div class="container-xl">
+        <a href="#data-areas" data-i18n="dp.nav.areas">Áreas</a>
+        <a href="#data-projects" data-i18n="nav.projects">Proyectos</a>
+        <a href="#data-stack">Stack</a>
+        <a href="#data-cv" data-i18n="cv.nav">Visión Artificial</a>
+        <a href="#data-learning" data-i18n="ap.navLearn">Formación</a>
+      </div>
+    </nav>
+
+    <!-- ============ AREAS ============ -->
+    <section class="section section-tight" id="data-areas">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i class="bi bi-diagram-3"></i> <span data-i18n="dp.areas.eyebrow">Áreas de trabajo</span></span>
+          <h2 class="section-title" data-i18n="dp.areas.title">Del dato en bruto a la decisión</h2>
+        </header>
+        <div class="row g-3 g-lg-4">
+          <div class="col-lg-4 reveal" id="data-python"><div class="detail-block glow-card h-100">
+            <h3><i class="bi bi-filetype-py"></i> <span data-i18n="nav.dataPy">Analítica con Python</span></h3>
+            <ul class="check-list" data-i18n-html="dp.a1"><li>Integración de CSV, JSON y SQLite.</li><li>Limpieza de datos y merges.</li><li>Análisis exploratorio (EDA) con Pandas y NumPy.</li><li>Visualización con Matplotlib y Seaborn.</li></ul>
+          </div></div>
+          <div class="col-lg-4 reveal" id="data-bi"><div class="detail-block glow-card h-100">
+            <h3><i class="bi bi-bar-chart-line"></i> Power BI</h3>
+            <ul class="check-list" data-i18n-html="dp.a2"><li>Cuadros de mando e informes interactivos.</li><li>Modelado de datos y medidas DAX.</li><li>Seguimiento de KPIs para la toma de decisiones.</li><li>Conexión a ERP y bases de datos.</li></ul>
+          </div></div>
+          <div class="col-lg-4 reveal" id="data-ml"><div class="detail-block glow-card h-100">
+            <h3><i class="bi bi-graph-up-arrow"></i> Machine Learning</h3>
+            <ul class="check-list" data-i18n-html="dp.a3"><li>Modelos con Scikit-learn, TensorFlow y PyTorch.</li><li>Entrenamiento, validación y métricas.</li><li>Visión artificial con OpenCV y YOLO (Ultralytics).</li><li>Etiquetado y datasets con Roboflow.</li></ul>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section section-alt" id="data-projects">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i class="bi bi-grid-1x2"></i> Portfolio</span>
+          <h2 class="section-title" data-i18n="dp.proj.title">Proyectos de datos y Machine Learning</h2>
+          <p class="section-intro" data-i18n="dp.proj.intro">Una selección de trabajos reales de analítica, modelado y visualización con Python.</p>
+        </header>
+        <div class="row g-3 g-lg-4">
+          <div class="col-lg-6 reveal">
+            <article class="feature-card glow-card h-100">
+              <span class="eyebrow"><i class="bi bi-star"></i> <span data-i18n="ap.proj.featured">Proyecto destacado</span></span>
+              <h3><i class="bi bi-table"></i> <span data-i18n="dp.p1t">Análisis de Datos con Python (Pandas &amp; NumPy)</span></h3>
+              <p data-i18n="dp.p1">Integración multi-fuente (CSV, JSON y SQLite), limpieza de datos, merges LEFT y análisis exploratorio con una galería de gráficos.</p>
+              <div class="chip-row mb-4"><span class="badge-soft">Python</span><span class="badge-soft">Pandas</span><span class="badge-soft">NumPy</span><span class="badge-soft">SQLite</span><span class="badge-soft">EDA</span></div>
+              <a class="btn btn-glow" data-repo="librerias_pandas_numpy_python" href="#" target="_blank" rel="noopener"><i class="bi bi-github"></i><span>Pandas &amp; NumPy</span></a>
+            </article>
+          </div>
+          <div class="col-lg-6">
+            <div class="row g-3 g-lg-4 h-100">
+              <div class="col-12 reveal">
+                <article class="mini-card glow-card h-100">
+                  <span class="project-cat">Machine Learning</span>
+                  <h3 class="mt-2"><i class="bi bi-music-note-beamed"></i> <span data-i18n="dp.p2t">Modelado y Predicción — Spotify Tracks</span></h3>
+                  <p data-i18n="dp.p2">Proyecto de Machine Learning con Scikit-learn: análisis exploratorio del dataset, entrenamiento de modelos y evaluación de métricas predictivas.</p>
+                  <div class="chip-row mb-3"><span class="badge-soft">Python</span><span class="badge-soft">Scikit-learn</span><span class="badge-soft">EDA</span></div>
+                  <a class="link-glow" data-repo="modelado-prediccion-python-spotify-tracks" href="#" target="_blank" rel="noopener"><i class="bi bi-github"></i> GitHub</a>
+                </article>
+              </div>
+              <div class="col-12 reveal">
+                <article class="mini-card glow-card h-100">
+                  <span class="project-cat" data-i18n="ap.proj.label">Proyecto</span>
+                  <h3 class="mt-2"><i class="bi bi-graph-up-arrow"></i> Forecast Dashboard</h3>
+                  <p data-i18n="dp.p3">Dashboard de analítica para previsión de demanda o ventas con Python, Pandas, visualización y resúmenes asistidos por IA.</p>
+                  <div class="chip-row"><span class="badge-soft">Python</span><span class="badge-soft">Data Analytics</span><span class="badge-soft">Forecasting</span></div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="section-cta"><a class="btn btn-outline-glow" href="index.html#projects"><i class="bi bi-grid-1x2"></i><span data-i18n="dp.allProjects">Ver todos los proyectos</span></a></div>
+      </div>
+    </section>
+
+    <!-- ============ STACK ============ -->
+    <section class="section" id="data-stack">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i class="bi bi-stack"></i> Data &amp; ML Stack</span>
+          <h2 class="section-title" data-i18n="dp.stack.title">Herramientas de datos, visualización y modelado</h2>
+          <p class="section-intro" data-i18n="dp.stack.intro">Librerías, frameworks y plataformas que uso para analizar datos, crear modelos y comunicar resultados.</p>
+        </header>
+
+        <div class="tool-group reveal">
+          <h3><i class="bi bi-filetype-py text-grad"></i> <span data-i18n="dp.g1">Python y análisis de datos</span></h3>
+          <div class="tool-grid">
+            <div class="tool-card"><i class="bi bi-table"></i><div><strong>Pandas</strong><small data-i18n="dp.t.df">DataFrames</small></div></div>
+            <div class="tool-card"><i class="bi bi-calculator"></i><div><strong>NumPy</strong><small data-i18n="dp.t.num">Cálculo numérico</small></div></div>
+            <div class="tool-card"><i class="bi bi-bar-chart"></i><div><strong>Matplotlib</strong><small data-i18n="dp.t.viz">Visualización</small></div></div>
+            <div class="tool-card"><i class="bi bi-graph-up"></i><div><strong>Seaborn</strong><small data-i18n="dp.t.statviz">Gráficos estadísticos</small></div></div>
+            <div class="tool-card"><i class="bi bi-journal-code"></i><div><strong>Jupyter</strong><small data-i18n="dp.t.nb">Notebooks</small></div></div>
+          </div>
+        </div>
+
+        <div class="tool-group reveal">
+          <h3><i class="bi bi-cpu"></i> <span data-i18n="dp.g2">Machine Learning y visión artificial</span></h3>
+          <div class="tool-grid">
+            <div class="tool-card"><i class="bi bi-diagram-2"></i><div><strong>Scikit-learn</strong><small>Machine Learning</small></div></div>
+            <div class="tool-card"><i class="bi bi-cpu"></i><div><strong>TensorFlow</strong><small>Deep Learning</small></div></div>
+            <div class="tool-card"><i class="bi bi-fire"></i><div><strong>PyTorch</strong><small>Deep Learning</small></div></div>
+            <div class="tool-card"><i class="bi bi-eye"></i><div><strong>OpenCV</strong><small data-i18n="dp.t.cv">Visión artificial</small></div></div>
+            <div class="tool-card"><i class="bi bi-bounding-box"></i><div><strong>YOLO</strong><small>Ultralytics</small></div></div>
+            <div class="tool-card"><i class="bi bi-bounding-box-circles"></i><div><strong>Roboflow</strong><small data-i18n="dp.t.label">Datasets y etiquetado</small></div></div>
+            <div class="tool-card"><i class="bi bi-emoji-smile"></i><div><strong>Hugging Face</strong><small data-i18n="dp.t.models">Modelos</small></div></div>
+          </div>
+        </div>
+
+        <div class="tool-group reveal">
+          <h3><i class="bi bi-database"></i> <span data-i18n="dp.g3">BI, bases de datos y cloud</span></h3>
+          <div class="tool-grid">
+            <div class="tool-card"><i class="bi bi-bar-chart-line"></i><div><strong>Power BI</strong><small data-i18n="dp.t.bi">Dashboards · DAX</small></div></div>
+            <div class="tool-card"><i class="bi bi-file-earmark-excel"></i><div><strong>Excel</strong><small data-i18n="dp.t.xls">Analítica y tablas dinámicas</small></div></div>
+            <div class="tool-card"><i class="bi bi-database"></i><div><strong>PostgreSQL</strong><small>SQL</small></div></div>
+            <div class="tool-card"><i class="bi bi-database"></i><div><strong>MySQL</strong><small>SQL</small></div></div>
+            <div class="tool-card"><i class="bi bi-filetype-sql"></i><div><strong>SQLite</strong><small>SQL</small></div></div>
+            <div class="tool-card"><i class="bi bi-hdd-network"></i><div><strong>MongoDB</strong><small>NoSQL</small></div></div>
+            <div class="tool-card"><i class="bi bi-file-earmark-richtext"></i><div><strong>Azure Document Intelligence</strong><small>OCR</small></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMPUTER VISION ============ -->
+    <section class="section section-alt" id="data-cv">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i class="bi bi-eye"></i> COMPUTER VISION · DEEP LEARNING</span>
+          <h2 class="section-title" data-i18n="cv.title">Visión Artificial en Tiempo Real</h2>
+          <p class="section-intro" data-i18n="cv.sub">Desarrollo de pipelines completos de detección, seguimiento y análisis de vídeo automatizado, desde el etiquetado de datasets hasta la inferencia en producción.</p>
+          <div class="chip-row justify-content-center"><span class="badge-soft badge-cv">COMPUTER VISION</span><span class="badge-soft badge-cv">OBJECT DETECTION</span><span class="badge-soft badge-cv">REAL-TIME</span></div>
+        </header>
+
+        <div class="row g-3 g-lg-4">
+          <div class="col-lg-4 reveal"><div class="detail-block glow-card h-100">
+            <h3><i class="bi bi-bounding-box-circles"></i> Roboflow</h3>
+            <p class="text-muted-2 mb-0" data-i18n="cv.s1">Gestión, aumento (data augmentation) y versionado de datasets etiquetados.</p>
+          </div></div>
+          <div class="col-lg-4 reveal"><div class="detail-block glow-card h-100">
+            <h3><i class="bi bi-bounding-box"></i> Ultralytics YOLO</h3>
+            <p class="text-muted-2 mb-0" data-i18n="cv.s2">Entrenamiento y optimización de modelos de detección y pose de alta velocidad.</p>
+          </div></div>
+          <div class="col-lg-4 reveal"><div class="detail-block glow-card h-100">
+            <h3><i class="bi bi-camera-video"></i> OpenCV</h3>
+            <p class="text-muted-2 mb-0" data-i18n="cv.s3">Captura de vídeo, procesamiento de fotogramas, conteo por zonas y visualización en tiempo real.</p>
+          </div></div>
+        </div>
+
+        <div class="row g-3 g-lg-4 mt-1">
+          <div class="col-12 reveal">
+            <article class="feature-card glow-card">
+              <div class="row g-4 align-items-center">
+                <div class="col-lg-7">
+                  <span class="eyebrow"><i class="bi bi-star"></i> <span data-i18n="ap.proj.featured">Proyecto destacado</span></span>
+                  <h3><i class="bi bi-eye"></i> <span data-i18n="cv.projTitle">Pipeline de Detección de Objetos con YOLO, OpenCV y Roboflow</span></h3>
+                  <p data-i18n="cv.projDesc">Arquitectura modular en Python para descargar datasets mediante API, entrenar modelos personalizados de Ultralytics YOLO y ejecutar inferencia en tiempo real sobre webcam o flujos de vídeo.</p>
+                  <div class="chip-row mb-4"><span class="badge-soft">Python</span><span class="badge-soft">YOLOv11</span><span class="badge-soft">OpenCV</span><span class="badge-soft">Roboflow</span></div>
+                  <a class="btn btn-glow" data-repo="computer-vision-yolo-pipeline" href="#" target="_blank" rel="noopener"><i class="bi bi-github"></i><span data-i18n="cv.projBtn">Ver código en GitHub</span></a>
+                </div>
+                <div class="col-lg-5">
+                  <div class="cv-cover"><img src="assets/img/projects/computer-vision-yolo-cover.svg" alt="Computer Vision YOLO Pipeline" loading="lazy" width="800" height="450"></div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LEARNING ============ -->
+    <section class="section" id="data-learning">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i class="bi bi-mortarboard"></i> <span data-i18n="dp.learn.eyebrow">Formación y recursos</span></span>
+          <h2 class="section-title" data-i18n="dp.learn.title">Formación en datos y roadmaps abiertos</h2>
+        </header>
+        <div class="row g-3 g-lg-4">
+          <div class="col-lg-6 reveal"><div class="detail-block glow-card h-100">
+            <h3><i class="bi bi-patch-check"></i> <span data-i18n="dp.learn.cert">Formación relacionada</span></h3>
+            <ul class="check-list" data-i18n-html="dp.certs"><li>Fundamentos de Data Science con Python.</li><li>Machine Learning aplicado usando Python.</li><li>Power BI y Fundamentos de Power BI — Santander Open Academy.</li><li>Arquitectura Big Data.</li></ul>
+          </div></div>
+          <div class="col-lg-6 reveal"><div class="detail-block glow-card h-100 d-flex flex-column">
+            <h3><i class="bi bi-book"></i> <span data-i18n="dp.road.t">Roadmaps de aprendizaje</span></h3>
+            <p class="text-muted-2" data-i18n="dp.road.intro">Repositorios educativos abiertos sobre IA, Machine Learning y Big Data.</p>
+            <div class="d-flex flex-wrap gap-2 mt-auto">
+              <a class="btn btn-outline-glow" data-repo="artificial-intelligence-roadmap" href="#" target="_blank" rel="noopener"><i class="bi bi-github"></i><span data-i18n="tr.aiRoad">Roadmap de IA</span></a>
+              <a class="btn btn-outline-glow" data-repo="big-data-roadmap" href="#" target="_blank" rel="noopener"><i class="bi bi-github"></i><span data-i18n="tr.bdRoad">Roadmap de Big Data</span></a>
+              <a class="btn btn-glow" href="training-data-bi.html"><i class="bi bi-easel"></i><span data-i18n="dp.courseCta">Curso de Datos y BI</span></a>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="cta-band glow-card mt-5 reveal">
+          <div>
+            <span class="eyebrow"><i class="bi bi-chat-dots"></i> <span data-i18n="nav.contact">Contacto</span></span>
+            <h2 data-i18n="dp.cta.title">¿Tienes datos que quieres aprovechar?</h2>
+            <p data-i18n="dp.cta.text">Puedo ayudarte con análisis de datos, dashboards de KPIs o modelos de Machine Learning para tu negocio.</p>
+          </div>
+          <a class="btn btn-glow" href="contact.html"><i class="bi bi-send"></i><span data-i18n="contact.form">Formulario de contacto</span></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container-xl d-flex flex-column flex-md-row gap-2 justify-content-between align-items-center">
+      <span>© <span id="year">2026</span> Luciana Pinheiro. <span data-i18n="footer.rights">Todos los derechos reservados.</span></span>
+      <span class="footer-built" data-i18n="footer.built">Hecho con HTML, CSS, Bootstrap y JavaScript vanilla.</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="assets/js/pages/data.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" width="1000" height="300" role="img" aria-label="PySpark Credit Exposure Pipeline">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#0a0f1f"/><stop offset="1" stop-color="#0b1124"/></linearGradient>
+    <radialGradient id="glow" cx="0.12" cy="0.95" r="0.85"><stop offset="0" stop-color="#2ea0ff" stop-opacity="0.2"/><stop offset="1" stop-color="#2ea0ff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1000" height="300" fill="url(#bg)"/>
+  <rect width="1000" height="300" fill="url(#glow)"/>
+  <!-- distributed nodes + risk bars -->
+  <g transform="translate(748,52)" fill="none" stroke-linecap="round">
+    <g stroke="#2ea0ff" stroke-opacity="0.4" stroke-width="2"><path d="M30 30 L110 20"/><path d="M30 30 L95 95"/><path d="M110 20 L95 95"/><path d="M110 20 L170 70"/><path d="M95 95 L170 70"/></g>
+    <g fill="#2ea0ff"><circle cx="30" cy="30" r="9" fill-opacity="0.85"/><circle cx="110" cy="20" r="9" fill-opacity="0.7"/><circle cx="95" cy="95" r="9" fill-opacity="0.7"/><circle cx="170" cy="70" r="9" fill-opacity="0.55"/></g>
+    <!-- risk bars -->
+    <g transform="translate(30,150)"><rect x="0" y="-18" width="16" height="18" rx="3" fill="#20e3b2" fill-opacity="0.7"/><rect x="24" y="-40" width="16" height="40" rx="3" fill="#ffb547" fill-opacity="0.8"/><rect x="48" y="-28" width="16" height="28" rx="3" fill="#2ea0ff" fill-opacity="0.7"/><rect x="72" y="-52" width="16" height="52" rx="3" fill="#ff6b6b" fill-opacity="0.75"/><rect x="96" y="-22" width="16" height="22" rx="3" fill="#2ea0ff" fill-opacity="0.6"/><rect x="120" y="-34" width="16" height="34" rx="3" fill="#20e3b2" fill-opacity="0.6"/></g>
+  </g>
+  <rect x="60" y="78" width="38" height="3" rx="1.5" fill="#2ea0ff"/>
+  <text x="60" y="132" font-family="'Space Grotesk','Segoe UI',Arial,sans-serif" font-weight="700" font-size="44" fill="#EAF0FF">PySpark Credit</text>
+  <text x="60" y="180" font-family="'Space Grotesk','Segoe UI',Arial,sans-serif" font-weight="700" font-size="44" fill="#9fb3d1">Exposure Pipeline</text>
+  <text x="60" y="226" font-family="Inter,'Segoe UI',Arial,sans-serif" font-weight="700" font-size="15" letter-spacing="2.2" fill="#2ea0ff">PYSPARK · BIG DATA · RIESGO DE CRÉDITO</text>
+</svg>

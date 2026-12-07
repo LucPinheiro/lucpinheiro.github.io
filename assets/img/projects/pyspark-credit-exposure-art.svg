@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="PySpark Credit Exposure Pipeline — ingesta, clúster Spark, agregación de exposición y concentración de riesgo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#070b16"/><stop offset="0.55" stop-color="#0a0f20"/><stop offset="1" stop-color="#0b1330"/></linearGradient>
+    <radialGradient id="gA" cx="0.45" cy="0.3" r="0.5"><stop offset="0" stop-color="#2ea0ff" stop-opacity="0.2"/><stop offset="1" stop-color="#2ea0ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gB" cx="0.9" cy="0.9" r="0.6"><stop offset="0" stop-color="#ffb547" stop-opacity="0.1"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0 H0 V48" fill="none" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1"/></pattern>
+    <linearGradient id="ti" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#EAF0FF"/><stop offset="1" stop-color="#2ea0ff"/></linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/><rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#gB)"/><rect width="1200" height="675" fill="url(#gA)"/>
+
+  <!-- sources -->
+  <g transform="translate(92,120)">
+    <text x="0" y="-14" font-family="Inter,Arial" font-size="12" letter-spacing="1.5" fill="#9fb3d1" fill-opacity="0.8">FUENTES</text>
+    <g font-family="Inter,Arial" font-size="12" fill="#cdd8ef">
+      <g transform="translate(0,0)"><rect width="150" height="46" rx="10" fill="#2ea0ff" fill-opacity="0.08" stroke="#2ea0ff" stroke-opacity="0.4" stroke-width="1.6"/><ellipse cx="26" cy="23" rx="12" ry="6" fill="none" stroke="#2ea0ff" stroke-opacity="0.8" stroke-width="2"/><path d="M14 23 v10 a12 6 0 0 0 24 0 v-10" fill="none" stroke="#2ea0ff" stroke-opacity="0.8" stroke-width="2"/><text x="48" y="28">Préstamos</text></g>
+      <g transform="translate(0,62)"><rect width="150" height="46" rx="10" fill="#20e3b2" fill-opacity="0.08" stroke="#20e3b2" stroke-opacity="0.4" stroke-width="1.6"/><ellipse cx="26" cy="23" rx="12" ry="6" fill="none" stroke="#20e3b2" stroke-opacity="0.8" stroke-width="2"/><path d="M14 23 v10 a12 6 0 0 0 24 0 v-10" fill="none" stroke="#20e3b2" stroke-opacity="0.8" stroke-width="2"/><text x="48" y="28">Garantías</text></g>
+      <g transform="translate(0,124)"><rect width="150" height="46" rx="10" fill="#9d93ff" fill-opacity="0.08" stroke="#9d93ff" stroke-opacity="0.4" stroke-width="1.6"/><ellipse cx="26" cy="23" rx="12" ry="6" fill="none" stroke="#9d93ff" stroke-opacity="0.8" stroke-width="2"/><path d="M14 23 v10 a12 6 0 0 0 24 0 v-10" fill="none" stroke="#9d93ff" stroke-opacity="0.8" stroke-width="2"/><text x="48" y="28">Contrapartes</text></g>
+    </g>
+  </g>
+
+  <g fill="none" stroke="#2ea0ff" stroke-width="2.4" stroke-opacity="0.4" stroke-linecap="round"><path d="M242 143 C 320 143, 340 220, 410 220"/><path d="M242 205 H 410"/><path d="M242 267 C 320 267, 340 220, 410 220"/></g>
+
+  <!-- spark cluster -->
+  <g transform="translate(410,130)">
+    <rect width="300" height="200" rx="18" fill="#0e1326" stroke="#2ea0ff" stroke-opacity="0.55" stroke-width="2"/>
+    <rect width="300" height="32" rx="18" fill="#2ea0ff" fill-opacity="0.1"/><rect y="16" width="300" height="16" fill="#0e1326"/>
+    <text x="16" y="21" font-family="Inter,Arial" font-size="12" letter-spacing="1" fill="#2ea0ff">CLÚSTER PYSPARK</text>
+    <!-- driver -->
+    <g transform="translate(120,54)"><rect width="60" height="30" rx="7" fill="#ffb547" fill-opacity="0.18" stroke="#ffb547" stroke-opacity="0.6" stroke-width="1.8"/><text x="30" y="20" text-anchor="middle" font-family="Inter,Arial" font-size="11" fill="#ffb547">driver</text></g>
+    <!-- executors -->
+    <g fill="none" stroke="#2ea0ff" stroke-opacity="0.35" stroke-width="2"><path d="M150 84 L60 120"/><path d="M150 84 L150 120"/><path d="M150 84 L240 120"/></g>
+    <g font-family="Inter,Arial" font-size="10" fill="#9fb3d1">
+      <g transform="translate(30,120)"><rect width="60" height="56" rx="8" fill="#2ea0ff" fill-opacity="0.1" stroke="#2ea0ff" stroke-opacity="0.4"/><text x="30" y="20" text-anchor="middle">exec</text><rect x="12" y="30" width="36" height="5" rx="2.5" fill="#2ea0ff" fill-opacity="0.5"/><rect x="12" y="40" width="26" height="5" rx="2.5" fill="#2ea0ff" fill-opacity="0.3"/></g>
+      <g transform="translate(120,120)"><rect width="60" height="56" rx="8" fill="#2ea0ff" fill-opacity="0.1" stroke="#2ea0ff" stroke-opacity="0.4"/><text x="30" y="20" text-anchor="middle">exec</text><rect x="12" y="30" width="36" height="5" rx="2.5" fill="#2ea0ff" fill-opacity="0.5"/><rect x="12" y="40" width="30" height="5" rx="2.5" fill="#2ea0ff" fill-opacity="0.3"/></g>
+      <g transform="translate(210,120)"><rect width="60" height="56" rx="8" fill="#2ea0ff" fill-opacity="0.1" stroke="#2ea0ff" stroke-opacity="0.4"/><text x="30" y="20" text-anchor="middle">exec</text><rect x="12" y="30" width="36" height="5" rx="2.5" fill="#2ea0ff" fill-opacity="0.5"/><rect x="12" y="40" width="22" height="5" rx="2.5" fill="#2ea0ff" fill-opacity="0.3"/></g>
+    </g>
+  </g>
+
+  <g fill="none" stroke="#ffb547" stroke-width="2.4" stroke-opacity="0.45" stroke-linecap="round"><path d="M710 230 H 800"/></g>
+  <path d="M786 223 l16 7 l-16 7" fill="none" stroke="#ffb547" stroke-width="2.4" stroke-opacity="0.75"/>
+
+  <!-- risk concentration -->
+  <g transform="translate(800,120)">
+    <rect width="300" height="220" rx="18" fill="#0e1326" stroke="#ffb547" stroke-opacity="0.45" stroke-width="2"/>
+    <text x="18" y="30" font-family="Inter,Arial" font-size="12" letter-spacing="1" fill="#ffb547">CONCENTRACIÓN DE RIESGO</text>
+    <text x="18" y="50" font-family="Inter,Arial" font-size="11" fill="#9fb3d1">Exposición por contraparte</text>
+    <g transform="translate(26,190)">
+      <line x1="0" y1="0" x2="248" y2="0" stroke="#9fb3d1" stroke-opacity="0.25" stroke-width="1.5"/>
+      <rect x="4" y="-54" width="30" height="54" rx="4" fill="#20e3b2" fill-opacity="0.7"/>
+      <rect x="44" y="-84" width="30" height="84" rx="4" fill="#2ea0ff" fill-opacity="0.7"/>
+      <rect x="84" y="-120" width="30" height="120" rx="4" fill="#ff6b6b" fill-opacity="0.8"/>
+      <rect x="124" y="-70" width="30" height="70" rx="4" fill="#2ea0ff" fill-opacity="0.6"/>
+      <rect x="164" y="-96" width="30" height="96" rx="4" fill="#ffb547" fill-opacity="0.8"/>
+      <rect x="204" y="-44" width="30" height="44" rx="4" fill="#20e3b2" fill-opacity="0.55"/>
+      <text x="99" y="-128" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#ff6b6b">⚠ límite</text>
+    </g>
+  </g>
+
+  <!-- title -->
+  <rect x="96" y="470" width="54" height="4" rx="2" fill="#2ea0ff"/>
+  <text x="96" y="528" font-family="'Space Grotesk','Segoe UI',Arial,sans-serif" font-weight="700" font-size="54" fill="url(#ti)">PySpark Credit Exposure</text>
+  <text x="96" y="586" font-family="'Space Grotesk','Segoe UI',Arial,sans-serif" font-weight="700" font-size="54" fill="#9fb3d1">Pipeline · CIB</text>
+  <text x="98" y="626" font-family="Inter,'Segoe UI',Arial,sans-serif" font-weight="700" font-size="16" letter-spacing="2.3" fill="#2ea0ff" fill-opacity="0.95">PYSPARK · SQL · BIG DATA · RIESGO DE CRÉDITO · SPEC-FIRST</text>
+</svg>

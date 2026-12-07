@@ -1,1237 +1,921 @@
 <!doctype html>
-<html lang="en" data-bs-theme="dark">
+<html lang="es">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Luciana Pinheiro · One‑Page CV</title>
-  <link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luciana Pinheiro · Python, IA, Odoo ERP y Data Analytics</title>
+  <meta name="description" content="Portafolio de Luciana Pinheiro: Consultora TIC, Formadora y Desarrolladora Python especializada en Odoo (v8–v20), Ingeniería de IA (LLMs, agentes, RAG + SDD), Analítica de Datos e IoT con ESP32.">
+  <meta name="keywords" content="Luciana Pinheiro, Odoo developer, Odoo consultant, Python, FastAPI, RAG, LLM, AI engineering, Spec-Driven Development, Data Analytics, Power BI, Machine Learning, Vigo">
+  <meta name="author" content="Luciana Pinheiro">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#050512">
+  <script>document.documentElement.classList.add('js');</script>
 
-  <meta name="description" content="One‑page CV · Odoo · Data · React · Java" />
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Luciana Pinheiro · Python, IA, Odoo ERP y Data Analytics">
+  <meta property="og:description" content="Odoo Community/Enterprise (v8–v20), Ingeniería de IA (LLMs, RAG + SDD), Analítica de Datos e IoT con ESP32.">
+  <meta property="og:image" content="https://lucpinheiro.github.io/assets/img/profile.jpg">
+  <meta property="og:url" content="https://lucpinheiro.github.io/">
+  <link rel="canonical" href="https://lucpinheiro.github.io/">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Bootstrap + Icons -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2320e3b2'/%3E%3Cstop offset='.5' stop-color='%232ea0ff'/%3E%3Cstop offset='1' stop-color='%236a5cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23050512'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='32' y='41' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23EAF0FF'%3ELP%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/styles.css" rel="stylesheet">
 
-  <link href="assets/css/style.css" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Luciana Pinheiro",
+    "jobTitle": "Python Developer · Odoo Consultant · AI Software Engineer",
+    "email": "mailto:lupinheiro.dev@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Vigo", "addressRegion": "Pontevedra", "addressCountry": "ES" },
+    "knowsAbout": ["Odoo", "Python", "FastAPI", "RAG", "LLMs", "Spec-Driven Development", "Data Analytics", "Power BI", "Machine Learning"]
+  }
+  </script>
 </head>
 
-<body data-bs-spy="scroll" data-bs-target="#topNav" tabindex="-1">
-  <div class="noise"></div>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="fx" aria-hidden="true" style="--fx1:#2ea0ff;--fx2:#20e3b2">
+    <span class="fx-orb fx-orb-1"></span>
+    <span class="fx-orb fx-orb-2"></span>
+    <span class="fx-orb fx-orb-3"></span>
+    <div class="fx-side fx-left"><i class="bi bi-box-seam"></i><i class="bi bi-cpu"></i><i class="bi bi-bar-chart"></i><i class="bi bi-broadcast"></i></div>
+    <div class="fx-side fx-right"><i class="bi bi-code-slash"></i><i class="bi bi-robot"></i><i class="bi bi-graph-up-arrow"></i><i class="bi bi-diagram-3"></i></div>
+  </div>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Saltar al contenido</a>
 
+  <!-- ============ TOPBAR ============ -->
+  <header class="topbar" id="topbar">
+    <nav class="navbar navbar-expand-xl" aria-label="Main">
+      <div class="container-xl">
+        <a class="brand" href="#home" aria-label="Luciana Pinheiro – Home">
+          <span class="brand-mark">LP</span>
+          <span class="brand-name">Luciana Pinheiro</span>
+        </a>
 
+        <button class="navbar-toggler icon-btn" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Menu">
+          <i class="bi bi-list"></i>
+        </button>
 
-<!-- NAV -->
-<nav id="topNav" class="navbar navbar-expand-lg topbar sticky-top">
-  <div class="container-fluid px-4 px-xl-5 py-2">
-    <a class="navbar-brand fw-bold text-white" href="#home">LP</a>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item"><a class="nav-link" href="#home" data-i18n="nav.home">Inicio</a></li>
 
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks" aria-label="Open menu">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-
-    <div id="navLinks" class="collapse navbar-collapse">
-      <ul class="navbar-nav ms-auto align-items-lg-center">
-
-        <li class="nav-item">
-          <a class="nav-link" href="#home" data-i18n="nav.home">Home</a>
-        </li>
-
-        <!-- Odoo dropdown -->
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#odoo" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-i18n="nav.odoo">
-            Odoo
-          </a>
-          <ul class="dropdown-menu dropdown-menu-dark">
-            <li><a class="dropdown-item" href="#odoo">Consulting</a></li>
-            <li><a class="dropdown-item" href="#odoo">Development</a></li>
-            <li><a class="dropdown-item" href="#odoo">Integrations</a></li>
-            <li><a class="dropdown-item" href="odoo.html">Portfolio</a></li>
-          </ul>
-        </li>
-
-        <!-- AI & Automation dropdown -->
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#ai" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-i18n="nav.ai">
-            AI & Automation
-          </a>
-          <ul class="dropdown-menu dropdown-menu-dark">
-            <li><a class="dropdown-item" href="#ai">Copilot</a></li>
-            <li><a class="dropdown-item" href="#ai">AI Agents</a></li>
-            <li><a class="dropdown-item" href="#ai">Automation</a></li>
-            <li><a class="dropdown-item" href="ai.html">Case Studies</a></li>
-          </ul>
-        </li>
-
-        <!-- Data Analytics dropdown -->
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#data_analytics" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-i18n="nav.data_analytics">
-            Data Analytics
-          </a>
-          <ul class="dropdown-menu dropdown-menu-dark">
-            <li><a class="dropdown-item" href="#data_analytics">BI & Dashboards</a></li>
-            <li><a class="dropdown-item" href="#data_analytics">Python Analytics</a></li>
-            <li><a class="dropdown-item" href="#data_analytics">Machine Learning</a></li>
-          </ul>
-        </li>
-
-        <!-- Training dropdown -->
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#training" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-i18n="nav.training">
-            Training
-          </a>
-          <ul class="dropdown-menu dropdown-menu-dark">
-            <li><a class="dropdown-item" href="#training">AI & Automation</a></li>
-            <li><a class="dropdown-item" href="#training">Microsoft 365 & Copilot</a></li>
-             <li><a class="dropdown-item" href="#training">Learning Resources</a></li>
-            <li><a class="dropdown-item" href="#training">Data Analytics</a></li>
-            <li><a class="dropdown-item" href="#training">Odoo Training</a></li>
-             <li><a class="dropdown-item" href="#training">Programming</a></li>
-          </ul>
-        </li>
-
-        <!-- Creative dropdown -->
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#design_market" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Creative
-          </a>
-          <ul class="dropdown-menu dropdown-menu-dark">
-            <li><a class="dropdown-item" href="#design_market">Graphic Design</a></li>
-            <li><a class="dropdown-item" href="#design_market">SEO</a></li>
-            <li><a class="dropdown-item" href="#design_market">Video Production</a></li>
-            <li><a class="dropdown-item" href="design.html">Portfolio</a></li>
-          </ul>
-        </li>
-
-        <li class="nav-item">
-          <a class="nav-link" href="#projects" data-i18n="nav.projects">Projects</a>
-        </li>
-
-        <!-- More dropdown -->
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            More
-          </a>
-          <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
-            <li><a class="dropdown-item" href="#tech" data-i18n="nav.tech">Technologies</a></li>
-            <li><a class="dropdown-item" href="#experience" data-i18n="nav.experience">Experience</a></li>
-            <li><a class="dropdown-item" href="#education" data-i18n="nav.education">Education</a></li>
-            <li><a class="dropdown-item" href="#contact" data-i18n="nav.contact">Contact</a></li>
-          </ul>
-        </li>
-      </ul>
-
-      <!-- Right actions: language + social -->
-      <div class="nav-actions d-flex align-items-center gap-2 ms-lg-3 mt-3 mt-lg-0">
-
-        <!-- Language dropdown -->
-        <div class="dropdown">
-          <button class="lang-btn dropdown-toggle active" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language" title="Language">
-            EN
-          </button>
-
-          <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end lang-dropdown">
-            <li>
-              <button class="dropdown-item lang-option" type="button" data-lang="en" aria-label="English" title="English">
-                🇬🇧 English
-              </button>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#odoo" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-section="odoo" data-i18n="nav.odoo">Odoo</a>
+              <ul class="dropdown-menu dropdown-glass">
+                <li><a class="dropdown-item" href="#odoo-consulting"><i class="bi bi-people"></i><span data-i18n="nav.odooConsulting">Consultoría</span></a></li>
+                <li><a class="dropdown-item" href="#odoo-dev"><i class="bi bi-code-slash"></i><span data-i18n="nav.odooDev">Desarrollo</span></a></li>
+                <li><a class="dropdown-item" href="#odoo-integrations"><i class="bi bi-diagram-3"></i><span data-i18n="nav.odooInt">Integraciones</span></a></li>
+                <li><a class="dropdown-item" href="#odoo-addons"><i class="bi bi-boxes"></i><span data-i18n="nav.odooAddons">Portfolio de Addons</span></a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item item-page" href="odoo.html"><i class="bi bi-box-arrow-up-right"></i><span data-i18n="nav.odooFull">Portfolio Odoo completo</span></a></li>
+              </ul>
             </li>
-            <li>
-              <button class="dropdown-item lang-option" type="button" data-lang="es" aria-label="Español" title="Español">
-                🇪🇸 Español
-              </button>
+
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#ai" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-section="ai" data-i18n="nav.ai">IA y Automatización</a>
+              <ul class="dropdown-menu dropdown-glass">
+                <li><a class="dropdown-item" href="#ai-eng"><i class="bi bi-cpu"></i><span data-i18n="nav.aiEng">Ingeniería IA y RAG/SDD</span></a></li>
+                <li><a class="dropdown-item" href="#ai-agents"><i class="bi bi-robot"></i><span data-i18n="nav.aiAgents">Stack de Coding Agents</span></a></li>
+                <li><a class="dropdown-item" href="#ai-cases"><i class="bi bi-lightning-charge"></i><span data-i18n="nav.aiCases">Casos de uso</span></a></li>
+                <li><a class="dropdown-item" href="ai.html#ai-security"><i class="bi bi-shield-lock"></i><span data-i18n="nav.aiSec">Ciberseguridad con IA</span></a></li>
+                <li><a class="dropdown-item" href="ai.html#ai-cib"><i class="bi bi-bank"></i><span data-i18n="nav.aiCib">Banca · CIB</span></a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item item-page" href="ai.html"><i class="bi bi-box-arrow-up-right"></i><span data-i18n="nav.aiFull">Página de IA y Automatización</span></a></li>
+              </ul>
             </li>
-            <li>
-              <button class="dropdown-item lang-option" type="button" data-lang="pt" aria-label="Português" title="Português">
-                🇧🇷 Português
-              </button>
+
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="data.html" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-section="data" data-i18n="nav.data">Data y ML</a>
+              <ul class="dropdown-menu dropdown-glass">
+                <li><a class="dropdown-item" href="data.html#data-python"><i class="bi bi-filetype-py"></i><span data-i18n="nav.dataPy">Analítica con Python</span></a></li>
+                <li><a class="dropdown-item" href="data.html#data-bi"><i class="bi bi-bar-chart-line"></i><span>Power BI</span></a></li>
+                <li><a class="dropdown-item" href="data.html#data-ml"><i class="bi bi-graph-up-arrow"></i><span>Machine Learning</span></a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item item-page" href="data.html"><i class="bi bi-box-arrow-up-right"></i><span data-i18n="nav.dataFull">Página de Data y ML</span></a></li>
+              </ul>
             </li>
-            <li>
-              <button class="dropdown-item lang-option" type="button" data-lang="fr" aria-label="Français" title="Français">
-                🇫🇷 Français
-              </button>
+
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="iot.html" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-section="iot">IoT · ESP32</a>
+              <ul class="dropdown-menu dropdown-glass">
+                <li><a class="dropdown-item" href="iot.html#iot-projects"><i class="bi bi-grid-1x2"></i><span data-i18n="nav.iotProjects">Proyectos ESP32</span></a></li>
+                <li><a class="dropdown-item" href="iot.html#iot-architecture"><i class="bi bi-diagram-3"></i><span data-i18n="nav.iotArch">Arquitectura IoT</span></a></li>
+                <li><a class="dropdown-item" href="iot.html#iot-stack"><i class="bi bi-cpu"></i><span data-i18n="nav.iotStack">Sensores y stack</span></a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item item-page" href="iot.html"><i class="bi bi-box-arrow-up-right"></i><span data-i18n="nav.iotFull">Página IoT completa</span></a></li>
+                <li><a class="dropdown-item item-page" href="training-iot-esp32.html"><i class="bi bi-easel"></i><span data-i18n="nav.iotCourse">Curso IoT con ESP32</span></a></li>
+              </ul>
             </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#projects" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-section="projects" data-i18n="nav.projects">Proyectos</a>
+              <ul class="dropdown-menu dropdown-glass">
+                <li><a class="dropdown-item" href="#projects"><i class="bi bi-grid-1x2"></i><span data-i18n="nav.projectsAll">Proyectos destacados</span></a></li>
+                <li><a class="dropdown-item" href="#skills"><i class="bi bi-stack"></i><span>Tech Stack</span></a></li>
+                <li><a class="dropdown-item" href="#creative"><i class="bi bi-palette"></i><span data-i18n="nav.creative">Diseño y Marketing</span></a></li>
+                <li><a class="dropdown-item" href="#experience"><i class="bi bi-briefcase"></i><span data-i18n="nav.experience">Experiencia</span></a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#education" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-section="education" data-i18n="nav.education">Formación</a>
+              <ul class="dropdown-menu dropdown-menu-xl-end dropdown-glass dropdown-courses">
+                <li><a class="dropdown-item" href="#education"><i class="bi bi-mortarboard"></i><span data-i18n="nav.eduAcademic">Formación académica</span></a></li>
+                <li><a class="dropdown-item" href="#certifications"><i class="bi bi-patch-check"></i><span data-i18n="nav.certs">Certificaciones y cursos</span></a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><h6 class="dropdown-header" data-i18n="nav.trainerHead">Como formadora</h6></li>
+                <li><a class="dropdown-item" href="#training"><i class="bi bi-person-video3"></i><span data-i18n="exp.trainTitle">Formación que imparto</span></a></li>
+                <li><a class="dropdown-item item-page" href="training.html"><i class="bi bi-easel"></i><span data-i18n="nav.trainingCatalog">Catálogo de formación</span></a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><h6 class="dropdown-header" data-i18n="nav.coursesHead">Cursos</h6></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-digital-transformation.html"><i class="bi bi-arrow-repeat"></i><span data-i18n="nav.trainingDT">Transformación digital</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-microsoft-365.html"><i class="bi bi-microsoft"></i><span data-i18n="nav.c.m365">Microsoft 365 y Copilot</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-ai-automation.html"><i class="bi bi-robot"></i><span data-i18n="nav.c.ai">IA y Automatización</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-odoo.html"><i class="bi bi-box-seam"></i><span data-i18n="nav.c.odoo">Odoo ERP</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-programming.html"><i class="bi bi-code-slash"></i><span data-i18n="nav.c.prog">Programación y Web</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-iot-esp32.html"><i class="bi bi-broadcast"></i><span data-i18n="nav.c.iot">IoT con ESP32</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-git-devops.html"><i class="bi bi-git"></i><span data-i18n="nav.c.dev">Git, DevOps y Docs</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-data-bi.html"><i class="bi bi-bar-chart-line"></i><span data-i18n="nav.c.data">Análisis de Datos y BI</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-marketing-seo.html"><i class="bi bi-megaphone"></i><span data-i18n="nav.c.mk">Marketing Digital y SEO</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-graphic-design.html"><i class="bi bi-palette"></i><span data-i18n="nav.c.ds">Diseño Gráfico y Adobe</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-video.html"><i class="bi bi-camera-video"></i><span data-i18n="nav.c.vd">Vídeo y Multimedia</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-google-workspace.html"><i class="bi bi-google"></i><span data-i18n="nav.c.gw">Google Workspace</span></a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="contact.html" data-section="contact" data-i18n="nav.contact">Contacto</a></li>
           </ul>
+
+          <div class="topbar-actions">
+            <div class="dropdown lang-switch">
+              <button class="icon-btn lang-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" data-i18n-attr="aria-label|nav.lang" aria-label="Idioma">
+                <span class="lang-flag" id="currentLangFlag">🇪🇸</span>
+                <span class="lang-code" id="currentLangCode">ES</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end dropdown-glass" id="langMenu">
+                <li><button class="dropdown-item" type="button" data-lang="en"><span class="lang-flag">🇬🇧</span> English <span class="ms-auto lang-short">EN</span></button></li>
+                <li><button class="dropdown-item" type="button" data-lang="es"><span class="lang-flag">🇪🇸</span> Español <span class="ms-auto lang-short">ES</span></button></li>
+                <li><button class="dropdown-item" type="button" data-lang="pt"><span class="lang-flag">🇧🇷</span> Português <span class="ms-auto lang-short">PT</span></button></li>
+                <li><button class="dropdown-item" type="button" data-lang="fr"><span class="lang-flag">🇫🇷</span> Français <span class="ms-auto lang-short">FR</span></button></li>
+              </ul>
+            </div>
+            <a class="icon-btn" data-link="github" href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
+            <a class="icon-btn" data-link="linkedin" href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a class="icon-btn" href="mailto:lupinheiro.dev@gmail.com" aria-label="Email"><i class="bi bi-envelope"></i></a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <a class="floating-linkedin d-xl-none" data-link="linkedin" href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero section" id="home">
+      <div class="container-xl">
+        <div class="row align-items-center g-4 g-lg-5">
+          <div class="col-lg-8 reveal">
+            <span class="status-pill"><span class="pulse"></span><span data-i18n="hero.badge">Disponible para nuevos proyectos</span></span>
+            <p class="kicker">Python · AI Software Engineering (RAG + SDD) · AI Bots &amp; Automation · Odoo ERP · Data Analytics · IoT (ESP32)</p>
+            <h1 class="hero-title">Luciana <span class="text-grad">Pinheiro</span></h1>
+            <p class="lead hero-lead" data-i18n-html="hero.lead">Consultora TIC, Formadora y Desarrolladora Python especializada en <strong>Odoo Community/Enterprise (v8–v20)</strong>, <strong>Ingeniería de IA</strong> (LLMs, Agentes, RAG + Spec-Driven Development), <strong>Analítica de Datos</strong> e <strong>IoT con ESP32</strong> (sensores digitales, analógicos e I2C conectados a Arduino Cloud / Blynk). Construyo soluciones escalables, integraciones API, <strong>bots de mensajería y automatización con IA</strong> (WhatsApp, Telegram) y automatización inteligente.</p>
+
+            <div class="hero-ctas">
+              <a href="#projects" class="btn btn-glow"><i class="bi bi-grid-1x2"></i><span data-i18n="hero.ctaProjects">Ver Proyectos</span></a>
+              <a href="#odoo" class="btn btn-odoo"><i class="bi bi-box-seam"></i><span data-i18n="hero.ctaOdoo">Trabajo en Odoo</span></a>
+              <a href="assets/cv/Luciana_Pinheiro_CV.pdf" class="btn btn-outline-glow" download><i class="bi bi-download"></i><span data-i18n="hero.ctaCv">Descargar CV</span></a>
+              <a href="assets/cv/Luciana_Pinheiro_CV_Formadora_TIC.pdf" class="btn btn-outline-glow" download><i class="bi bi-mortarboard"></i><span data-i18n="tp.ctaCv">CV de formadora</span></a>
+            </div>
+          </div>
+
+          <div class="col-lg-4 reveal">
+            <div class="profile-wrap">
+              <div class="profile-ring">
+                <img src="assets/img/profile.jpg" alt="Luciana Pinheiro" class="profile-img" id="profileImg" width="220" height="220">
+                <span class="profile-fallback" aria-hidden="true">LP</span>
+              </div>
+              <div class="profile-tags">
+                <span class="badge-soft"><i class="bi bi-box-seam"></i> Odoo v8–v20</span>
+                <span class="badge-soft"><i class="bi bi-cpu"></i> LLMs · RAG</span>
+                <span class="badge-soft"><i class="bi bi-bank"></i> FinTech · CIB</span>
+                <span class="badge-soft"><i class="bi bi-robot"></i> Bots IA</span>
+                <span class="badge-soft"><i class="bi bi-filetype-py"></i> Python</span>
+                <span class="badge-soft"><i class="bi bi-broadcast"></i> IoT · ESP32</span>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <!-- Social -->
-        <a class="icon-btn" href="https://github.com/LucPinheiro" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub">
-          <i class="bi bi-github"></i>
-        </a>
-
-        <a class="icon-btn" href="https://www.linkedin.com/in/lupinheiroofficial/" target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn">
-          <i class="bi bi-linkedin"></i>
-        </a>
-
-        <a class="icon-btn" href="mailto:lupinheiro.dev@gmail.com" aria-label="Email" title="Email">
-          <i class="bi bi-envelope"></i>
-        </a>
-      </div>
-    </div>
-  </div>
-</nav>
-
-
-
-  <!-- HERO -->
-  <header id="home">
-    <section class="pt-5">
-      <div class="container  ps-0">
-        <div class="row align-items-center g-4">
-          <div class="col-12 col-lg-7">
-            <div class="reveal">
-              <div class="kicker mb-2" data-i18n="hero.kicker">One‑Page CV · Odoo · Data · Frontend</div>
-
-              <div class="d-flex align-items-center gap-3 flex-wrap mb-2">
-                <img src="assets/img/profile.png" alt="Profile photo" class="hero-avatar">
-                <h1 class="display-4 display-tight mb-3">Luciana Pinheiro</h1>
-              </div>
-
-              <p class="lead mb-4" data-i18n="hero.lead">
-                Full‑stack profile with strong Odoo background, plus Data (Pandas/NumPy) and React. I build clean, maintainable solutions focused on business value.
-              </p>
-
-              <div class="d-flex flex-wrap gap-2">
-                <a class="btn btn-glow px-4" href="#projects">
-                  <span data-i18n="cta.projects">View projects</span> <i class="bi bi-arrow-right ms-1"></i>
-                </a>
-                <a class="btn btn-outline-glow px-4" href="#odoo">
-                  <span data-i18n="cta.odoo">Odoo work</span> <i class="bi bi-box-arrow-in-down ms-1"></i>
-                </a>
-                <a class="btn btn-outline-glow px-4" href="curriculo/Luciana-Pinheiro-CV-2026.pdf" target="_blank" rel="noreferrer">
-                  <span data-i18n="cta.cv">Download CV</span> <i class="bi bi-file-earmark-text ms-1"></i>
-                </a>
-              </div>
-
-              <div class="d-flex flex-wrap gap-2 mt-4">
-                <span class="badge-soft c1">Odoo · Python · PostgreSQL</span>
-                <span class="badge-soft c2">React · UX · Bootstrap</span>
-                <span class="badge-soft c3">Data · Pandas · NumPy</span>
-              </div>
+        <div class="row g-3 g-lg-4 mt-4 stats-row">
+          <div class="col-md-4 reveal">
+            <div class="stat glow-card">
+              <div class="stat-value text-grad">10+</div>
+              <div class="stat-label" data-i18n="stat1.label">Proyectos Destacados</div>
+              <div class="stat-sub">Odoo · IA · Python · Data · React · IoT</div>
             </div>
           </div>
-
-          <div class="col-12 col-lg-5">
-            <div class="glow-card reveal">
-              <div class="glow-inner">
-                <div class="d-flex align-items-center justify-content-between">
-                  <div>
-                    <div class="kicker mb-1" data-i18n="summary.kicker">Quick overview</div>
-                    <div class="h4 fw-bold mb-0" data-i18n="summary.title">What I deliver</div>
-                  </div>
-                  <i class="bi bi-stars fs-3" style="color: rgba(32,227,178,.9)"></i>
-                </div>
-
-                <hr class="my-4" style="border-color: rgba(255,255,255,.10)">
-
-                <div class="row g-3">
-                  <div class="col-6">
-                    <div class="stat">
-                      <div class="num">3</div>
-                      <div class="label" data-i18n="summary.projectsLabel">Highlighted projects</div>
-                      <p class="hint" data-i18n="summary.projectsHint">Odoo · Data · React · Java</p>
-                    </div>
-                  </div>
-                  <div class="col-6">
-                    <div class="stat">
-                      <div class="num" data-i18n="summary.yearsNum">3+</div>
-                      <div class="label" data-i18n="summary.yearsLabel">Years in IT</div>
-                      <p class="hint" data-i18n="summary.yearsHint">Development & support</p>
-                    </div>
-                  </div>
-
-                  <div class="col-12">
-                    <div class="stat">
-                      <div class="label mb-1" data-i18n="summary.locationLabel">Location</div>
-                      <p class="hint mb-0"><i class="bi bi-geo-alt me-1"></i><span data-i18n="summary.locationValue">Spain / Remote</span></p>
-                    </div>
-                  </div>
-                </div>
-
-              </div>
+          <div class="col-md-4 reveal">
+            <div class="stat glow-card">
+              <div class="stat-value text-grad">4+</div>
+              <div class="stat-label" data-i18n="stat2.label">Años en IT y Consultoría</div>
+              <div class="stat-sub" data-i18n="stat2.sub">Desarrollo, Soporte N1/N2 y Formación</div>
             </div>
           </div>
-
+          <div class="col-md-4 reveal">
+            <div class="stat glow-card">
+              <div class="stat-value text-grad stat-value-sm" data-i18n="stat3.value">España / Remoto</div>
+              <div class="stat-label" data-i18n="stat3.label">Ubicación</div>
+              <div class="stat-sub" data-i18n="stat3.sub">Vigo, Pontevedra · Disponibilidad global</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
-  </header>
 
-<!-- ODOO -->
-<section id="odoo">
-  <div class="container">
-    <div class="row g-3">
+    <!-- ============ ODOO ============ -->
+    <section class="section" id="odoo">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow eyebrow-odoo"><i class="bi bi-box-seam"></i> Odoo ERP</span>
+          <h2 class="section-title" data-i18n="odoo.title">Consultoría, desarrollo, migraciones e integraciones multiplataforma en Odoo</h2>
+          <p class="section-intro" data-i18n-html="odoo.intro">Experiencia real en <strong>Odoo Community y Enterprise (v8–v20)</strong>: instalación, configuración, desarrollo de módulos a medida (Python, XML, PostgreSQL, QWeb, OWL y SASS en Odoo Website), <strong>migraciones entre versiones mayores con OpenUpgrade (OCA)</strong> y despliegues en Odoo.sh / SaaS.</p>
+          <div class="chip-row">
+            <span class="badge-soft">Python</span><span class="badge-soft">XML</span><span class="badge-soft">PostgreSQL</span><span class="badge-soft">QWeb</span><span class="badge-soft">OWL</span><span class="badge-soft">SASS</span><span class="badge-soft">JSON-RPC</span><span class="badge-soft">Odoo.sh</span>
+          </div>
+        </header>
 
-      <div class="col-12 col-lg-7">
-        <div class="glow-card reveal">
-          <div class="glow-inner">
+        <div class="row g-3 g-lg-4 justify-content-center">
+          <div class="col-md-6 col-lg-4 reveal" id="odoo-consulting">
+            <article class="mini-card glow-card h-100">
+              <div class="mini-icon odoo"><i class="bi bi-people"></i></div>
+              <h3 data-i18n="odoo.p1.title">Consultoría</h3>
+              <p data-i18n="odoo.p1.text">Análisis funcional, configuración de módulos, testing y soporte a usuarios.</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4 reveal" id="odoo-dev">
+            <article class="mini-card glow-card h-100">
+              <div class="mini-icon odoo"><i class="bi bi-code-slash"></i></div>
+              <h3 data-i18n="odoo.p2.title">Desarrollo a medida</h3>
+              <p data-i18n="odoo.p2.text">Modelos Python, vistas, reglas de seguridad, wizards y reportes QWeb.</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4 reveal" id="odoo-migrations">
+            <article class="mini-card glow-card h-100">
+              <div class="mini-icon odoo"><i class="bi bi-arrow-repeat"></i></div>
+              <h3 data-i18n="odoo.p5.title">Migraciones y actualizaciones</h3>
+              <p data-i18n="odoo.p5.text">Migraciones de Odoo entre versiones mayores (v8–v19) con OpenUpgrade (OCA): bitácora real de incidencias, estrategia de núcleo limpio y despliegues en Odoo.sh / SaaS.</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4 reveal" id="odoo-integrations">
+            <article class="mini-card glow-card h-100">
+              <div class="mini-icon odoo"><i class="bi bi-diagram-3"></i></div>
+              <h3 data-i18n="odoo.p3.title">Integraciones multiplataforma</h3>
+              <p data-i18n="odoo.p3.text">APIs REST / JSON-RPC conectando Odoo con apps móviles (React Native + Expo), escritorio (Electron) y frontends modernos (React / Next.js / TypeScript).</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4 reveal">
+            <article class="mini-card glow-card h-100">
+              <div class="mini-icon odoo"><i class="bi bi-trophy"></i></div>
+              <h3 data-i18n="odoo.p4.title">Implementaciones destacadas</h3>
+              <p data-i18n-html="odoo.p4.text">Tiendas online con <strong>Odoo Website</strong> (eCommerce con app de devoluciones RMA en OWL), gestión de stock e implantaciones en <strong>Odoo Community, Enterprise y SaaS</strong>.</p>
+            </article>
+          </div>
+        </div>
 
-            <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
-              <div>
-                <div class="kicker mb-2">ERP · BUSINESS SOLUTIONS</div>
-                <h2 class="h2 fw-bold mb-2">Odoo Consulting & Development</h2>
-
-                <p class="text-muted-2 mb-0">
-                  Functional and technical Odoo support: process analysis,
-                  custom modules, integrations, migrations and business reporting.
-                </p>
-              </div>
-
-              <div class="d-flex gap-2">
-                <a class="btn btn-outline-glow btn-sm"
-                   href="https://github.com/LucPinheiro/ModulosOdoo"
-                   target="_blank"
-                   rel="noreferrer">
-                  <i class="bi bi-github me-1"></i> ModulosOdoo
-                </a>
-              </div>
+        <div class="subsection reveal" id="odoo-addons">
+          <h3 class="subsection-title"><i class="bi bi-boxes"></i> <span data-i18n="odoo.modsTitle">Módulos reales desarrollados</span></h3>
+          <div class="row g-3 g-lg-4 justify-content-center">
+            <div class="col-md-6">
+              <article class="module-card glow-card h-100">
+                <div class="module-head"><h4>MesaFlow · Food Delivery + Odoo 18 POS</h4><span class="version-tag">Odoo 18 POS</span></div>
+                <p data-i18n="odoo.mod2.text">Plataforma headless de food delivery integrada en tiempo real con el TPV (POS) de Odoo 18: middleware en NestJS que sincroniza productos e inyecta pedidos vía JSON-RPC.</p>
+                <a class="link-glow" href="https://github.com/LucPinheiro/mesaflow-delivery-api-odoo" target="_blank" rel="noopener"><i class="bi bi-github"></i> <span data-i18n="common.github">Ver en GitHub</span></a>
+              </article>
             </div>
-
-            <div class="row g-3 mt-3">
-
-              <!-- Consulting -->
-              <div class="col-12 col-md-6">
-                <div class="mini-card h-100">
-                  <div class="fw-semibold mb-2">
-                    <i class="bi bi-diagram-3 me-2"></i>
-                    Consulting
-                  </div>
-
-                  <div class="small text-muted-2">
-                    Process analysis, module configuration,
-                    user support, functional testing and workflow improvement.
-                  </div>
-
-                  <a class="mini-link" href="odoo.html#odoo-consulting">
-                    Learn more
-                    <i class="bi bi-arrow-right"></i>
-                  </a>
-                </div>
-              </div>
-
-              <!-- Development -->
-              <div class="col-12 col-md-6">
-                <div class="mini-card h-100">
-                  <div class="fw-semibold mb-2">
-                    <i class="bi bi-code-slash me-2"></i>
-                    Development
-                  </div>
-
-                  <div class="small text-muted-2">
-                    Python models, views, security rules,
-                    wizards, QWeb reports, automated actions and business logic.
-                  </div>
-
-                  <a class="mini-link" href="odoo.html#odoo-development">
-                    Learn more
-                    <i class="bi bi-arrow-right"></i>
-                  </a>
-                </div>
-              </div>
-
-              <!-- Integrations -->
-              <div class="col-12 col-md-6">
-                <div class="mini-card h-100">
-                  <div class="fw-semibold mb-2">
-                    <i class="bi bi-plug me-2"></i>
-                    Integrations
-                  </div>
-
-                  <div class="small text-muted-2">
-                    API connections, CSV/Excel imports,
-                    external systems, CRM workflows,
-                    reporting flows and automation.
-                  </div>
-
-                  <a class="mini-link" href="odoo.html#odoo-integrations">
-                    Learn more
-                    <i class="bi bi-arrow-right"></i>
-                  </a>
-                </div>
-              </div>
-
-              <!-- Portfolio -->
-              <div class="col-12 col-md-6">
-                <div class="mini-card h-100">
-                  <div class="fw-semibold mb-2">
-                    <i class="bi bi-box-seam me-2"></i>
-                    Portfolio
-                  </div>
-
-                  <div class="small text-muted-2">
-                    Real examples in sales, inventory,
-                    MRP, accounting, reports, logistics,
-                    website and business processes.
-                  </div>
-
-                  <a class="mini-link" href="odoo.html#odoo-portfolio">
-                    Open portfolio
-                    <i class="bi bi-arrow-right"></i>
-                  </a>
-                </div>
-              </div>
-
+            <div class="col-md-6">
+              <article class="module-card glow-card h-100">
+                <div class="module-head"><h4>Agro-GIS · ArcGIS + Odoo</h4><span class="version-tag">Odoo 18</span></div>
+                <p data-i18n="odoo.mod5.text">Integración geoespacial bidireccional entre Esri ArcGIS y Odoo ERP para infraestructuras hidráulicas, catastro y recursos agrícolas: ETL en Python (GeoPandas, XML-RPC), visor web de activos y facturación por teledetección (NDVI).</p>
+                <a class="link-glow" href="https://github.com/LucPinheiro/agro-gis-odoo-integration" target="_blank" rel="noopener"><i class="bi bi-github"></i> <span data-i18n="common.github">Ver en GitHub</span></a>
+              </article>
+            </div>            <div class="col-md-6">
+              <article class="module-card glow-card h-100">
+                <div class="module-head"><h4 data-i18n="odoo.mod3.title">Tienda online con RMA</h4><span class="version-tag">Odoo 17 Enterprise</span></div>
+                <p data-i18n="odoo.mod3.text">eCommerce en Odoo Website con una app de devoluciones (RMA) desarrollada en OWL: los clientes solicitan la devolución desde su cuenta, con seguimiento de estados, aprobación y gestión integrada en el backend de Odoo 17 Enterprise.</p>
+                <a class="link-glow" href="https://github.com/LucPinheiro/ModulosOdoo/tree/main/owl_website_rma" target="_blank" rel="noopener"><i class="bi bi-github"></i> <span data-i18n="common.github">Ver en GitHub</span></a>
+              </article>
             </div>
-
-            <div class="d-flex flex-wrap gap-2 mt-4">
-
-              <a class="btn btn-odoo px-4"
-                 href="odoo.html#odoo-portfolio">
-                Open Odoo Portfolio
-                <i class="bi bi-arrow-right ms-1"></i>
-              </a>
-
-              <a class="btn btn-outline-glow px-4"
-                 href="odoo.html#odoo-consulting">
-                See Odoo Consulting
-                <i class="bi bi-briefcase ms-1"></i>
-              </a>
-
+            <div class="col-md-6">
+              <article class="module-card glow-card h-100">
+                <div class="module-head"><h4>SNK Vendor Bill OCR</h4><span class="version-tag">Odoo 16</span></div>
+                <p data-i18n="odoo.mod1.text">Digitalización asíncrona de facturas con Azure AI Document Intelligence, detección de duplicados SHA-256, reglas por proveedor y revisión humana obligatoria.</p>
+                <a class="link-glow" data-repo="snk_vendor_bill_ocr" href="#" target="_blank" rel="noopener"><i class="bi bi-github"></i> <span data-i18n="common.github">Ver en GitHub</span></a>
+              </article>
             </div>
-
+            <div class="col-md-6">
+              <article class="module-card glow-card h-100">
+                <div class="module-head"><h4 data-i18n="odoo.mod4.title">Sector pesquero y MRP</h4><span class="version-tag">Odoo 14/15</span></div>
+                <p data-i18n="odoo.mod4.text">Captura QR de órdenes de compra/pesca (Customers Product Code Inherit), trazabilidad de lotes y zonas (FCD), control de báscula en empaquetado (FCD Weight Scale MRP), autorización contable de pagos, fechas previstas de entrega, pie RGPD en PDFs QWeb y filtros de asistencia de RR. HH.</p>
+                <a class="link-glow" data-repo="ModulosOdoo" href="#" target="_blank" rel="noopener"><i class="bi bi-github"></i> <span data-i18n="common.github">Ver en GitHub</span></a>
+              </article>
+            </div>
+          </div>
+          <div class="section-cta">
+            <a href="odoo.html" class="btn btn-odoo"><i class="bi bi-box-arrow-up-right"></i><span data-i18n="odoo.more">Ver el portfolio Odoo completo</span></a>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- RIGHT PANEL -->
-      <div class="col-12 col-lg-5">
-        <div class="glow-card reveal">
-          <div class="glow-inner">
+    <!-- ============ AI ============ -->
+    <section class="section section-alt" id="ai">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i class="bi bi-stars"></i> <span data-i18n="ai.eyebrow">IA aplicada</span></span>
+          <h2 class="section-title" data-i18n="ai.title">AI Software Engineering, Agentes y Automatización</h2>
+          <p class="section-intro" data-i18n="ai.intro">Diseño y construyo software con IA de forma estructurada: especificaciones claras, arquitectura verificable y agentes que aceleran el desarrollo sin perder control de calidad.</p>
+        </header>
 
-            <div class="kicker mb-2">
-              Selected Odoo Work
+        <div class="sdd glow-card reveal" id="ai-eng">
+          <div class="sdd-head">
+            <h3>Spec-Driven Development <span class="text-grad">(SDD)</span></h3>
+            <p data-i18n="ai.sddText">La especificación es la fuente de verdad: cada funcionalidad se define, planifica y verifica antes y después de implementarse, también cuando trabajo con agentes de IA.</p>
+          </div>
+          <ol class="sdd-flow">
+            <li><span class="sdd-num">1</span><i class="bi bi-file-earmark-text"></i><span data-i18n="sdd.s1">Especificar</span></li>
+            <li><span class="sdd-num">2</span><i class="bi bi-signpost-split"></i><span data-i18n="sdd.s2">Planificar</span></li>
+            <li><span class="sdd-num">3</span><i class="bi bi-list-check"></i><span data-i18n="sdd.s3">Tareas</span></li>
+            <li><span class="sdd-num">4</span><i class="bi bi-code-square"></i><span data-i18n="sdd.s4">Implementar</span></li>
+            <li><span class="sdd-num">5</span><i class="bi bi-patch-check"></i><span data-i18n="sdd.s5">Verificar</span></li>
+            <li><span class="sdd-num">6</span><i class="bi bi-arrow-repeat"></i><span data-i18n="sdd.s6">Iterar</span></li>
+          </ol>
+        </div>
+
+        <div class="row g-3 g-lg-4 mt-1">
+          <div class="col-md-6 reveal">
+            <article class="mini-card glow-card h-100">
+              <div class="mini-icon"><i class="bi bi-robot"></i></div>
+              <h3 data-i18n="ai.c1.title">Soluciones de IA y Agentes</h3>
+              <p data-i18n="ai.c1.text">Aplicaciones con LLMs, agentes autónomos y asistentes conversacionales conectados a APIs y bases de datos.</p>
+            </article>
+          </div>
+          <div class="col-md-6 reveal">
+            <article class="mini-card glow-card h-100">
+              <div class="mini-icon"><i class="bi bi-hdd-network"></i></div>
+              <h3 data-i18n="ai.c2.title">Backend y APIs (FastAPI)</h3>
+              <p data-i18n="ai.c2.text">Microservicios Python de alto rendimiento con FastAPI, validación Pydantic e integración con OpenAI / Anthropic.</p>
+            </article>
+          </div>
+          <div class="col-md-6 reveal">
+            <article class="mini-card glow-card h-100">
+              <div class="mini-icon"><i class="bi bi-search"></i></div>
+              <h3 data-i18n="ai.c3.title">RAG y búsqueda semántica</h3>
+              <p data-i18n="ai.c3.text">Pipelines de recuperación semántica con bases de datos vectoriales conectadas a documentación corporativa.</p>
+            </article>
+          </div>
+          <div class="col-md-6 reveal" id="ai-agents">
+            <article class="mini-card glow-card h-100">
+              <div class="mini-icon"><i class="bi bi-terminal"></i></div>
+              <h3 data-i18n="ai.c4.title">AI Coding Agents y flujo de desarrollo</h3>
+              <p data-i18n="ai.c4.text">Desarrollo asistido por contexto con un stack de agentes de código:</p>
+              <div class="chip-row">
+                <span class="badge-soft">Claude Code</span><span class="badge-soft">OpenCode</span><span class="badge-soft">Codex</span><span class="badge-soft">Cursor</span><span class="badge-soft">GitHub Copilot</span><span class="badge-soft">CodeRabbit</span><span class="badge-soft">v0</span><span class="badge-soft">Warp</span><span class="badge-soft">Gemini Antigravity</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="subsection reveal" id="ai-cases">
+          <div class="cases glow-card">
+            <div class="row g-4 align-items-center">
+              <div class="col-lg-5">
+                <h3 class="subsection-title mb-2"><i class="bi bi-lightning-charge"></i> <span data-i18n="ai.autoTitle">Automatización y casos de uso</span></h3>
+                <p class="text-muted-2 mb-3" data-i18n="ai.autoText">Orquesto flujos que conectan ERP, documentos, correo y modelos de IA para eliminar trabajo manual repetitivo.</p>
+                <div class="chip-row">
+                  <span class="badge-soft">n8n</span><span class="badge-soft">Power Automate</span><span class="badge-soft">Make</span><span class="badge-soft">Zapier</span><span class="badge-soft">Azure Document Intelligence</span><span class="badge-soft">Ollama</span><span class="badge-soft">Hugging Face</span>
+                </div>
+              </div>
+              <div class="col-lg-7">
+                <ul class="case-list">
+                  <li><i class="bi bi-receipt"></i><span data-i18n="ai.case1">Lectura OCR de facturas con validación y revisión humana antes de contabilizar.</span></li>
+                  <li><i class="bi bi-chat-square-text"></i><span data-i18n="ai.case2">Asistentes internos que responden sobre documentación corporativa mediante RAG.</span></li>
+                  <li><i class="bi bi-envelope-paper"></i><span data-i18n="ai.case3">Redacción asistida de propuestas, emails y seguimientos comerciales conectados al CRM.</span></li>
+                  <li><i class="bi bi-shield-lock"></i><span data-i18n="ai.case4">LLMs locales con Ollama cuando los datos no pueden salir de la empresa.</span></li>
+                  <li><i class="bi bi-bank"></i><span data-i18n-html="ai.case5">IA on-premise para Banca Corporativa y de Inversión (CIB) con <strong>Zero Data Leakage</strong>: triaje de contratos sin que la información sensible salga de la organización.</span></li>
+                  <li><i class="bi bi-person-check"></i><span data-i18n-html="ai.case6">Gobernanza <strong>Human-in-the-loop</strong> obligatoria y validación con citación literal a la fuente para controlar las alucinaciones.</span></li>
+                </ul>
+              </div>
             </div>
-
-            <h3 class="h5 fw-bold mb-3">
-              What I Have Built
-            </h3>
-
-            <div class="mini-card mb-3">
-              <div class="fw-semibold">
-                <i class="bi bi-qr-code-scan me-2"></i>
-                Document Capture
-              </div>
-              <div class="small text-muted-2">
-                QR-based capture for purchase and fishing documents.
-              </div>
-            </div>
-
-            <div class="mini-card mb-3">
-              <div class="fw-semibold">
-                <i class="bi bi-boxes me-2"></i>
-                Inventory & Quality
-              </div>
-              <div class="small text-muted-2">
-                Inventory models, quality control tests
-                and product traceability.
-              </div>
-            </div>
-
-            <div class="mini-card mb-3">
-              <div class="fw-semibold">
-                <i class="bi bi-speedometer2 me-2"></i>
-                Manufacturing Support
-              </div>
-              <div class="small text-muted-2">
-                Weight scale checkpoint for packaging
-                and MRP processes.
-              </div>
-            </div>
-
-            <div class="mini-card mb-3">
-              <div class="fw-semibold">
-                <i class="bi bi-shield-check me-2"></i>
-                Accounting & Security
-              </div>
-              <div class="small text-muted-2">
-                Authorization fields, security groups
-                and controlled access.
-              </div>
-            </div>
-
-            <div class="mini-card">
-              <div class="fw-semibold">
-                <i class="bi bi-file-earmark-text me-2"></i>
-                Sales Reports
-              </div>
-              <div class="small text-muted-2">
-                Expected delivery dates,
-                GDPR footer reports and QWeb customization.
-              </div>
-            </div>
-
+          </div>
+          <div class="section-cta">
+            <a href="ai.html" class="btn btn-glow"><i class="bi bi-stars"></i><span data-i18n="ai.more">Explorar IA y Automatización</span></a>
           </div>
         </div>
       </div>
+    </section>
 
-    </div>
-  </div>
-</section>
-
-  <!-- DATA ANALYTICS -->
-<section id="data_analytics" class="section">
-  <div class="container">
-    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3 reveal">
-      <div>
-        <div class="kicker mb-2" data-i18n="data.kicker">DATA</div>
-        <h2 class="h2 fw-bold mb-1" data-i18n="data.title">Data Analytics</h2>
-        <p class="text-muted-2 mb-0" data-i18n="data.subtitle">
-          Data analysis, reporting and dashboards to transform business information into clear decisions.
-        </p>
-      </div>
-    </div>
-
-    <div class="glow-card reveal">
-      <div class="glow-inner">
-        <div class="row g-3">
-          <div class="col-12 col-lg-7">
-            <ul class="mb-0 text-muted-2">
-              <li data-i18n="data.1">Data cleaning and transformation with Python, Pandas and NumPy.</li>
-              <li data-i18n="data.2">Excel and Power BI reports for business monitoring.</li>
-              <li data-i18n="data.3">Dashboards, KPIs and visual summaries for decision-making.</li>
-              <li data-i18n="data.4">Data import/export processes connected with Odoo and business tools.</li>
-            </ul>
+    <!-- ============ DATA & ML ============ -->
+    <section class="section" id="data">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i class="bi bi-bar-chart"></i> Data &amp; ML</span>
+          <h2 class="section-title" data-i18n="data.title">Analítica de Datos y Machine Learning</h2>
+          <p class="section-intro" data-i18n="data.intro">Convierto datos dispersos en información útil: limpieza, integración multi-fuente, visualización y modelos predictivos evaluados con métricas.</p>
+        </header>
+        <div class="row g-3 g-lg-4">
+          <div class="col-md-4 reveal" id="data-python">
+            <article class="mini-card glow-card h-100">
+              <div class="mini-icon"><i class="bi bi-filetype-py"></i></div>
+              <h3 data-i18n="data.d1.title">Analítica con Python</h3>
+              <p data-i18n="data.d1.text">Integración de CSV, JSON y SQLite, limpieza, merges y análisis exploratorio (EDA) con Pandas, NumPy, Matplotlib y Seaborn.</p>
+            </article>
           </div>
-
-          <div class="col-12 col-lg-5">
-            <div class="mini-card h-100">
-              <div class="fw-semibold mb-2" data-i18n="data.toolsTitle">Tools</div>
-              <p class="small text-muted-2 mb-0" data-i18n="data.toolsDesc">
-                Python · Pandas · NumPy · Excel · Power BI · PostgreSQL · CSV/JSON workflows
-              </p>
-            </div>
+          <div class="col-md-4 reveal" id="data-bi">
+            <article class="mini-card glow-card h-100">
+              <div class="mini-icon"><i class="bi bi-bar-chart-line"></i></div>
+              <h3>Power BI</h3>
+              <p data-i18n="data.d2.text">Cuadros de mando e informes interactivos para seguimiento de KPIs y toma de decisiones, conectados a ERP y bases de datos.</p>
+            </article>
           </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TRAINING -->
-<section id="training">
-  <div class="container">
-
-    <div class="reveal mb-4">
-      <div class="kicker mb-2">TRAINING</div>
-
-      <h2 class="h2 fw-bold mb-2">
-        Training
-      </h2>
-
-      <p class="text-muted-2 mb-0">
-        Professional ICT training for companies, digital transformation,
-        Artificial Intelligence, Microsoft 365, Odoo and private programming lessons.
-      </p>
-    </div>
-
-    <div class="row g-4">
-
-      <!-- CORPORATE TRAINING -->
-      <div class="col-12 col-lg-6">
-        <div class="glow-card reveal h-100">
-          <div class="glow-inner">
-
-            <div class="d-flex align-items-center justify-content-between gap-3 mb-3">
-              <h3 class="h3 fw-bold mb-0">
-                Corporate Training
-              </h3>
-
-              <a class="mini-link"
-                 href="training.html#training-experience">
-                Experience
-                <i class="bi bi-arrow-right"></i>
-              </a>
-            </div>
-
-            <ul class="mb-4 text-muted-2">
-              <li>Artificial Intelligence and AI tools for business.</li>
-              <li>Microsoft 365 and Copilot for productivity.</li>
-              <li>Digital transformation and process improvement.</li>
-              <li>Data analysis, Excel and practical reporting.</li>
-            </ul>
-
-            <div class="d-flex flex-wrap gap-2">
-              <a class="btn btn-glow"
-                 href="training.html#training-ai">
-                AI & Automation
-              </a>
-
-              <a class="btn btn-outline-glow"
-                 href="training.html#training-m365">
-                Microsoft 365
-              </a>
-
-              <a class="btn btn-outline-glow"
-                 href="training.html#training-data">
-                Data Analytics
-              </a>
-
-              <a class="btn btn-outline-glow"
-                 href="training.html#training-digital">
-                Digital Skills
-              </a>
-            </div>
-
+          <div class="col-md-4 reveal" id="data-ml">
+            <article class="mini-card glow-card h-100">
+              <div class="mini-icon"><i class="bi bi-graph-up-arrow"></i></div>
+              <h3>Machine Learning</h3>
+              <p data-i18n="data.d3.text">Modelos con Scikit-learn, TensorFlow y PyTorch, y visión artificial con OpenCV, YOLO (Ultralytics) y Roboflow.</p>
+            </article>
+          </div>
+          <div class="col-md-4 reveal" id="data-bigdata">
+            <article class="mini-card glow-card h-100">
+              <div class="mini-icon"><i class="bi bi-diagram-3"></i></div>
+              <h3 data-i18n="data.d4.title">Big Data · PySpark</h3>
+              <p data-i18n="data.d4.text">Pipelines de datos distribuidos con PySpark y SQL para grandes volúmenes: cálculo de exposición crediticia en Banca de Inversión (CIB), agregación de garantías por contraparte y detección de concentración de riesgo.</p>
+            </article>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- PRIVATE LESSONS -->
-      <div class="col-12 col-lg-6">
-        <div class="glow-card reveal h-100">
-          <div class="glow-inner">
+    <!-- ============ PROJECTS ============ -->
+    <section class="section section-alt" id="projects">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i class="bi bi-grid-1x2"></i> Portfolio</span>
+          <h2 class="section-title" data-i18n="projects.title">Proyectos destacados</h2>
+          <p class="section-intro" data-i18n="projects.intro">Una selección de trabajos reales en Odoo, IA, datos y desarrollo web/móvil. Pulsa en cualquier proyecto para ver los detalles.</p>
+        </header>
 
-            <div class="d-flex align-items-center justify-content-between gap-3 mb-3">
-              <h3 class="h3 fw-bold mb-0">
-                Private Lessons
-              </h3>
+        <div class="filter-bar reveal" role="group" aria-label="Filter">
+          <button class="filter-btn active" type="button" data-filter="all" data-i18n="filter.all">Todos</button>
+          <button class="filter-btn" type="button" data-filter="odoo">Odoo</button>
+          <button class="filter-btn" type="button" data-filter="ai" data-i18n="filter.ai">IA y Data</button>
+          <button class="filter-btn" type="button" data-filter="cib" data-i18n="filter.cib">Banca · CIB</button>
+          <button class="filter-btn" type="button" data-filter="web" data-i18n="filter.web">Web y Móvil</button>
+          <button class="filter-btn" type="button" data-filter="iot" data-i18n="filter.iot">IoT</button>
+        </div>
 
-              <a class="mini-link"
-                 href="training.html#training-certifications">
-                Certifications
-                <i class="bi bi-arrow-right"></i>
-              </a>
+        <div class="row g-3 g-lg-4" id="projectsGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section" id="skills">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i class="bi bi-stack"></i> Tech Stack</span>
+          <h2 class="section-title" data-i18n="skills.title">Tecnologías y habilidades</h2>
+        </header>
+        <div class="row g-3 g-lg-4">
+          <div class="col-md-6 reveal">
+            <div class="skill-card glow-card h-100">
+              <h3><i class="bi bi-code"></i> <span data-i18n="skills.langs">Lenguajes</span></h3>
+              <div class="chip-row">
+                <span class="badge-soft">Python</span><span class="badge-soft">JavaScript</span><span class="badge-soft">TypeScript</span><span class="badge-soft">Java</span><span class="badge-soft">C++</span><span class="badge-soft">SQL</span><span class="badge-soft">HTML5</span><span class="badge-soft">CSS3</span>
+              </div>
             </div>
-
-            <ul class="mb-4 text-muted-2">
-              <li>Programming fundamentals and practical exercises.</li>
-              <li>Python, Java, JavaScript and web development.</li>
-              <li>Support for students, projects and portfolio preparation.</li>
-              <li>Personalized learning adapted to each student.</li>
-            </ul>
-
-            <div class="d-flex flex-wrap gap-2">
-              <a class="btn btn-glow"
-                 href="training.html#training-programming">
-                Programming
-              </a>
-
-              <a class="btn btn-outline-glow"
-                 href="training.html#training-odoo">
-                Odoo Training
-              </a>
-
-              <a class="btn btn-outline-glow"
-                 href="training.html#training-experience">
-                Experience
-              </a>
-
-              <a class="btn btn-outline-glow"
-                 href="training.html#training-certifications">
-                Certifications
-              </a>
-            </div>
-
           </div>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="col-12">
-  <div class="glow-card reveal">
-    <div class="glow-inner">
-
-      <h3 class="h4 fw-bold mb-3">
-        Learning Resources
-      </h3>
-
-      <p class="text-muted-2 mb-4">
-        Open educational roadmaps and study materials covering
-        Artificial Intelligence, Machine Learning, Big Data,
-        Data Analytics and modern software development.
-      </p>
-
-      <div class="d-flex flex-wrap gap-2">
-
-   <a class="btn btn-glow"
-   href="training.html#training-resources">
-  AI Roadmap
-</a>
-
-<a class="btn btn-outline-glow"
-   href="training.html#training-resources">
-  Big Data Roadmap
-</a>
-
-      </div>
-
-    </div>
-  </div>
-</div>
-
-    <div class="text-center mt-4">
-      <a class="mini-link justify-content-center"
-         href="training.html">
-        Explore all training courses, workshops and certifications
-        <i class="bi bi-arrow-right"></i>
-      </a>
-    </div>
-
-  </div>
-</section>
-
-  <!-- PROJECTS -->
-  <section id="projects">
-    <div class="container">
-      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3 reveal">
-        <div>
-          <div class="kicker mb-2" data-i18n="projects.kicker">Portfolio</div>
-          <h2 class="h2 fw-bold mb-1" data-i18n="projects.title">Highlighted projects</h2>
-          <p class="text-muted-2 mb-0" data-i18n="projects.subtitle">Cards + modal details (gallery where available).</p>
-        </div>
-
-        <div class="btn-group" role="group" aria-label="Project filter">
-          <button class="btn btn-outline-glow btn-sm active" data-filter="all" data-i18n="projects.filterAll">All</button>
-          <button class="btn btn-outline-glow btn-sm" data-filter="odoo">Odoo</button>
-          <button class="btn btn-outline-glow btn-sm" data-filter="data">Data</button>
-          <button class="btn btn-outline-glow btn-sm" data-filter="web" data-i18n="projects.filterWeb">Web</button>
-        </div>
-      </div>
-
-      <div id="projectsGrid" class="row g-3"></div>
-    </div>
-  </section>
-
-<!-- TECH (Programming stack) -->
-<section id="tech" class="section">
-  <div class="container">
-    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3 reveal">
-      <div>
-        <div class="kicker mb-2" data-i18n="tech.kicker">TECHNOLOGIES</div>
-        <h2 class="h2 fw-bold mb-1" data-i18n="tech.title">Programming stack</h2>
-        <p class="text-muted-2 mb-0" data-i18n="tech.subtitle">
-          Languages, frameworks, databases and dev tools used in real projects.
-        </p>
-      </div>
-
-      <a class="btn btn-outline-glow" href="tech.html">
-        <span data-i18n="tech.cta">Open tech page</span>
-        <i class="bi bi-arrow-right ms-1"></i>
-      </a>
-    </div>
-
-    <div class="row g-3">
-      <div class="col-12 col-lg-6">
-        <div class="glow-card reveal">
-          <div class="glow-inner">
-            <h3 class="h5 fw-bold mb-3" data-i18n="tech.block1">Core development</h3>
-
-            <div class="row g-3">
-              <div class="col-12 col-md-6">
-                <div class="mini-card">
-                  <div class="fw-semibold" data-i18n="tech.front.title">Frontend</div>
-                  <div class="small text-muted-2" data-i18n="tech.front.items">
-                    HTML5 · CSS3 · Bootstrap 5 · React
-                  </div>
-                </div>
+          <div class="col-md-6 reveal">
+            <div class="skill-card glow-card h-100">
+              <h3><i class="bi bi-layers"></i> <span data-i18n="skills.fw">Frameworks y librerías</span></h3>
+              <div class="chip-row">
+                <span class="badge-soft">FastAPI</span><span class="badge-soft">Django 5</span><span class="badge-soft">Odoo (ORM / OWL / QWeb)</span><span class="badge-soft">React</span><span class="badge-soft">React Native (Expo)</span><span class="badge-soft">Electron</span><span class="badge-soft">Node.js</span><span class="badge-soft">Express</span><span class="badge-soft">Bootstrap 5</span>
               </div>
-
-              <div class="col-12 col-md-6">
-                <div class="mini-card">
-                  <div class="fw-semibold" data-i18n="tech.back.title">Backend</div>
-                  <div class="small text-muted-2" data-i18n="tech.back.items">
-                    Python · Java · JavaScript
-                  </div>
-                </div>
+            </div>
+          </div>
+          <div class="col-md-6 reveal">
+            <div class="skill-card glow-card h-100">
+              <h3><i class="bi bi-cpu"></i> <span data-i18n="skills.ai">IA, Data y ML</span></h3>
+              <div class="chip-row">
+                <span class="badge-soft">Pandas</span><span class="badge-soft">NumPy</span><span class="badge-soft">Matplotlib</span><span class="badge-soft">Seaborn</span><span class="badge-soft">Scikit-learn</span><span class="badge-soft">TensorFlow</span><span class="badge-soft">PyTorch</span><span class="badge-soft">OpenCV</span><span class="badge-soft">YOLO (Ultralytics)</span><span class="badge-soft">Roboflow</span><span class="badge-soft">Hugging Face</span><span class="badge-soft">Power BI</span><span class="badge-soft">Azure Document Intelligence</span>
               </div>
-
-              <div class="col-12 col-md-6">
-                <div class="mini-card">
-                  <div class="fw-semibold" data-i18n="tech.db.title">Databases</div>
-                  <div class="small text-muted-2" data-i18n="tech.db.items">
-                    PostgreSQL · MySQL
-                  </div>
-                </div>
+            </div>
+          </div>
+          <div class="col-md-6 reveal">
+            <div class="skill-card glow-card h-100">
+              <h3><i class="bi bi-database"></i> <span data-i18n="skills.db">Bases de datos y Cloud</span></h3>
+              <div class="chip-row">
+                <span class="badge-soft">PostgreSQL</span><span class="badge-soft">MySQL</span><span class="badge-soft">SQLite</span><span class="badge-soft">MongoDB</span><span class="badge-soft">Docker</span><span class="badge-soft">Azure</span><span class="badge-soft">AWS</span><span class="badge-soft">Google Cloud</span><span class="badge-soft">Odoo.sh</span>
               </div>
-
-              <div class="col-12 col-md-6">
-                <div class="mini-card">
-                  <div class="fw-semibold" data-i18n="tech.cloud.title">Cloud</div>
-                  <div class="small text-muted-2" data-i18n="tech.cloud.items">
-                    AWS · Azure · Google Cloud
-                  </div>
-                </div>
+            </div>
+          </div>
+          <div class="col-md-6 reveal">
+            <div class="skill-card glow-card h-100">
+              <h3><i class="bi bi-tools"></i> <span data-i18n="skills.tools">Herramientas de desarrollo</span></h3>
+              <div class="chip-row">
+                <span class="badge-soft">Git</span><span class="badge-soft">GitHub</span><span class="badge-soft">Linux</span><span class="badge-soft">Postman</span><span class="badge-soft">VS Code</span><span class="badge-soft">PyCharm</span><span class="badge-soft">IntelliJ</span><span class="badge-soft">Eclipse</span><span class="badge-soft">NetBeans</span><span class="badge-soft">DBeaver</span><span class="badge-soft">phpMyAdmin</span><span class="badge-soft">XAMPP</span>
               </div>
-
-              <div class="col-12">
-                <div class="mini-card">
-                  <div class="fw-semibold" data-i18n="tech.tools.title">Dev tools</div>
-                  <div class="small text-muted-2" data-i18n="tech.tools.items">
-                    Git · Postman · VS Code · IntelliJ · Eclipse · NetBeans · PyCharm · DBeaver · PhpMyAdmin · XAMPP
-                  </div>
-                </div>
+            </div>
+          </div>
+          <div class="col-md-6 reveal">
+            <div class="skill-card glow-card h-100">
+              <h3><i class="bi bi-window-stack"></i> <span data-i18n="skills.platforms">Plataformas web y CMS</span></h3>
+              <div class="chip-row">
+                <span class="badge-soft">WordPress</span><span class="badge-soft">WooCommerce</span><span class="badge-soft">PrestaShop</span><span class="badge-soft">Moodle</span><span class="badge-soft">Odoo Website &amp; eCommerce</span>
               </div>
-
-              <div class="col-12">
-                <div class="mini-card">
-                  <div class="fw-semibold" data-i18n="tech.platforms.title">Web platforms</div>
-                  <div class="small text-muted-2" data-i18n="tech.platforms.items">
-                    WordPress · WooCommerce · PrestaShop · Moodle
-                  </div>
-                </div>
+            </div>
+          </div>
+          <div class="col-12 reveal">
+            <div class="skill-card glow-card h-100">
+              <h3><i class="bi bi-broadcast"></i> <span data-i18n="skills.iot">IoT y sistemas embebidos</span></h3>
+              <div class="chip-row">
+                <span class="badge-soft">ESP32 DevKit V1</span><span class="badge-soft">C++ (Arduino)</span><span class="badge-soft">MicroPython</span><span class="badge-soft">Arduino IDE</span><span class="badge-soft">PlatformIO</span><span class="badge-soft">Arduino Cloud</span><span class="badge-soft">Blynk IoT</span><span class="badge-soft">MQTT</span><span class="badge-soft">HTTP/REST</span><span class="badge-soft">I2C</span><span class="badge-soft">One-Wire</span><span class="badge-soft">ADC</span><span class="badge-soft">DHT11 / DHT22</span><span class="badge-soft">BME280</span><span class="badge-soft">MQ-135</span><span class="badge-soft">PIR HC-SR501</span><span class="badge-soft">Relés</span>
               </div>
-
+              <a class="project-more mt-3" data-repo="esp32-cloud-sensors-portfolio" href="#" target="_blank" rel="noopener"><i class="bi bi-github"></i> <span data-i18n="common.github">Ver en GitHub</span></a>
             </div>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="col-12 col-lg-6">
-        <div class="glow-card reveal">
-          <div class="glow-inner">
-            <h3 class="h5 fw-bold mb-3" data-i18n="tech.block2">Examples</h3>
-
-            <div class="mini-card mb-3">
-              <div class="fw-semibold" data-i18n="tech.examplesTitle">Projects that prove the stack</div>
-              <div class="small text-muted-2" data-i18n="tech.examplesDesc">
-                Each page includes examples, repo links and a short explanation of what was built.
+    <!-- ============ CREATIVE ============ -->
+    <section class="section section-alt" id="creative">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i class="bi bi-palette"></i> <span data-i18n="cr.eyebrow">Creatividad</span></span>
+          <h2 class="section-title" data-i18n="nav.creative">Diseño y Marketing</h2>
+          <p class="section-intro" data-i18n="cr.intro">Diseño de interfaces, identidad visual, materiales de marketing y vídeo, con 8 años de trayectoria como diseñadora gráfica y web antes de dedicarme al desarrollo.</p>
+        </header>
+        <div class="row g-3 g-lg-4">
+          <div class="col-lg-6 reveal">
+            <div class="skill-card glow-card h-100">
+              <h3><i class="bi bi-brush"></i> <span data-i18n="cr.stack">Herramientas creativas</span></h3>
+              <div class="row g-3">
+                <div class="col-sm-6"><div class="cert-card tall"><h4>Web / UI</h4><p>Figma · Draw.io · Ant Design · Responsive</p></div></div>
+                <div class="col-sm-6"><div class="cert-card tall"><h4>Adobe Creative Suite</h4><p>Photoshop · Illustrator · InDesign · Lightroom</p></div></div>
+                <div class="col-sm-6"><div class="cert-card tall"><h4 data-i18n="cr.video">Vídeo / Motion</h4><p>Premiere Pro · After Effects · Final Cut · CapCut</p></div></div>
+                <div class="col-sm-6"><div class="cert-card tall"><h4 data-i18n="cr.audio">Audio / Música</h4><p>Cubase · Finale · Dorico</p></div></div>
               </div>
             </div>
-
-            <div class="d-grid gap-2">
-              <a class="btn btn-outline-glow" href="odoo.html">
-                <i class="bi bi-box-seam me-1"></i> <span data-i18n="tech.linkOdoo">Odoo portfolio</span>
-              </a>
-              <a class="btn btn-outline-glow" href="https://github.com/LucPinheiro/librerias_pandas_numpy_python" target="_blank" rel="noreferrer">
-                <i class="bi bi-github me-1"></i> <span data-i18n="tech.linkData">Data (Pandas/NumPy) repo</span>
-              </a>
-              <a class="btn btn-outline-glow" href="https://github.com/LucPinheiro/OjeadorDeportivo_React" target="_blank" rel="noreferrer">
-                <i class="bi bi-github me-1"></i> <span data-i18n="tech.linkReact">React project repo</span>
-              </a>
-              <a class="btn btn-outline-glow" href="https://github.com/LucPinheiro/SistemaControlVacuna_Java" target="_blank" rel="noreferrer">
-                <i class="bi bi-github me-1"></i> <span data-i18n="tech.linkJava">Java project repo</span>
-              </a>
-            </div>
-
-            <div class="d-flex flex-wrap gap-2 mt-3">
-              <a class="btn btn-outline-glow" href="tech.html">
-                <span data-i18n="tech.cta2">See full tech page</span> <i class="bi bi-arrow-right ms-1"></i>
-              </a>
-              <a class="btn btn-outline-glow" href="#projects">
-                <span data-i18n="tech.cta3">Go to projects</span> <i class="bi bi-grid ms-1"></i>
-              </a>
-            </div>
-
           </div>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-  <!-- AI -->
-<section id="ai" class="section">
-  <div class="container">
-    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3 reveal">
-      <div>
-        <div class="kicker mb-2" data-i18n="ai.kicker">AI</div>
-        <h2 class="h2 fw-bold mb-1" data-i18n="ai.title">AI & Automation</h2>
-        <p class="text-muted-2 mb-0" data-i18n="ai.subtitle">
-          Generative AI + automation tools to speed up operations, reporting and support.
-        </p>
-      </div>
-
-      <a class="btn btn-outline-glow" href="ai.html">
-        <span data-i18n="ai.cta">Open AI page</span>
-        <i class="bi bi-arrow-right ms-1"></i>
-      </a>
-    </div>
-
-    <div class="glow-card reveal">
-      <div class="glow-inner">
-        <div class="row g-3">
-          <div class="col-12 col-lg-7">
-            <ul class="mb-0 text-muted-2">
-              <li data-i18n="ai.1">ChatGPT / Copilot / Gemini / Claude — writing, reports, customer support and technical help.</li>
-              <li data-i18n="ai.2">Power Automate / Make / Zapier — admin & logistics automation; integrations (Odoo, CRM, communication).</li>
-              <li data-i18n="ai.3">Notion AI / ClickUp Brain / Airtable AI — smarter task & project management.</li>
-              <li data-i18n="ai.4">OCR — digitization and automated data extraction.</li>
-              <li data-i18n="ai.5">DALL·E / Midjourney / Leonardo.ai — visual assets and marketing creatives.</li>
-              <li data-i18n="ai.6">Runway / Pika Labs / Synthesia — explainer videos and presentations.</li>
-              <li data-i18n="ai.7">ChatGPT Code Interpreter / GitHub Copilot — developer assistance.</li>
-              <li data-i18n="ai.8">AI tools for logistics — route optimization, demand forecasting and analytics.</li>
-            </ul>
-          </div>
-
-          <div class="col-12 col-lg-5">
-            <div class="mini-card h-100">
-              <div class="fw-semibold mb-2" data-i18n="ai.usecasesTitle">Example use cases</div>
-              <ul class="mb-0 text-muted-2">
-                <li data-i18n="ai.uc1">Automated customer replies + knowledge base drafts.</li>
-                <li data-i18n="ai.uc2">Odoo/CRM task creation from emails/forms.</li>
-                <li data-i18n="ai.uc3">Weekly KPI reports and dashboards summaries.</li>
-                <li data-i18n="ai.uc4">Document OCR → structured data → Odoo import.</li>
+          <div class="col-lg-6 reveal">
+            <div class="skill-card glow-card h-100">
+              <h3><i class="bi bi-stars"></i> <span data-i18n="cr.deliver">Qué ofrezco</span></h3>
+              <ul class="case-list">
+                <li><i class="bi bi-layout-text-window-reverse"></i><span data-i18n-html="cr.d1"><strong>UI y landing pages:</strong> maquetación, componentes, diseño responsive y coherencia visual.</span></li>
+                <li><i class="bi bi-megaphone"></i><span data-i18n-html="cr.d2"><strong>Materiales de marketing:</strong> banners, publicaciones para redes sociales, presentaciones e identidad de marca.</span></li>
+                <li><i class="bi bi-camera-reels"></i><span data-i18n-html="cr.d3"><strong>Vídeo y motion:</strong> ediciones cortas, animaciones sencillas y vídeos explicativos.</span></li>
+                <li><i class="bi bi-search"></i><span data-i18n-html="cr.d4"><strong>SEO y contenidos:</strong> SEO local, Google Business Profile, Analytics y Search Console.</span></li>
               </ul>
-
-              <a class="btn btn-outline-glow mt-3" href="ai.html">
-                <span data-i18n="ai.cta2">See AI workflows</span> <i class="bi bi-arrow-right ms-1"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-  <!-- DESIGN & MARKETING -->
-<section id="design_market" class="section">
-  <div class="container">
-    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3 reveal">
-      <div>
-        <div class="kicker mb-2" data-i18n="design.kicker">DESIGN</div>
-        <h2 class="h2 fw-bold mb-1" data-i18n="design.title">Design & Marketing</h2>
-        <p class="text-muted-2 mb-0" data-i18n="design.subtitle">
-          UI design, visual identity, marketing assets and motion/video basics.
-        </p>
-      </div>
-
-      <a class="btn btn-outline-glow" href="design.html">
-        <span data-i18n="design.cta">Open design page</span>
-        <i class="bi bi-arrow-right ms-1"></i>
-      </a>
-    </div>
-
-    <div class="row g-3">
-      <div class="col-12 col-lg-6">
-        <div class="glow-card reveal">
-          <div class="glow-inner">
-            <h3 class="h5 fw-bold mb-3" data-i18n="design.block1">Design stack</h3>
-
-            <div class="row g-3">
-              <div class="col-12 col-md-6">
-                <div class="mini-card">
-                  <div class="fw-semibold" data-i18n="design.webui.title">Web / UI</div>
-                  <div class="small text-muted-2" data-i18n="design.webui.items">Figma · Draw.io · Ant Design · Responsive layout</div>
-                </div>
-              </div>
-
-              <div class="col-12 col-md-6">
-                <div class="mini-card">
-                  <div class="fw-semibold" data-i18n="design.adobe.title">Adobe Suite</div>
-                  <div class="small text-muted-2" data-i18n="design.adobe.items">Photoshop · Illustrator · InDesign</div>
-                </div>
-              </div>
-
-              <div class="col-12 col-md-6">
-                <div class="mini-card">
-                  <div class="fw-semibold" data-i18n="design.video.title">Video / Motion</div>
-                  <div class="small text-muted-2" data-i18n="design.video.items">Premiere · After Effects · Final Cut</div>
-                </div>
-              </div>
-
-              <div class="col-12 col-md-6">
-                <div class="mini-card">
-                  <div class="fw-semibold" data-i18n="design.audio.title">Audio / Music</div>
-                  <div class="small text-muted-2" data-i18n="design.audio.items">Cubase · Finale · Dorico</div>
-                </div>
-              </div>
-
-            </div>
-
-            <a class="btn btn-outline-glow mt-3" href="design.html">
-              <span data-i18n="design.cta2">See design work</span> <i class="bi bi-arrow-right ms-1"></i>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-12 col-lg-6">
-        <div class="glow-card reveal">
-          <div class="glow-inner">
-            <h3 class="h5 fw-bold mb-3" data-i18n="design.block2">What I deliver</h3>
-
-            <div class="mini-card mb-3">
-              <div class="fw-semibold" data-i18n="design.deliver1.title">UI & landing pages</div>
-              <div class="small text-muted-2" data-i18n="design.deliver1.desc">Layouts, components, responsive design and visual consistency.</div>
-            </div>
-
-            <div class="mini-card mb-3">
-              <div class="fw-semibold" data-i18n="design.deliver2.title">Marketing assets</div>
-              <div class="small text-muted-2" data-i18n="design.deliver2.desc">Banners, social media posts, presentations and brand visuals.</div>
-            </div>
-
-            <div class="mini-card">
-              <div class="fw-semibold" data-i18n="design.deliver3.title">Video & motion basics</div>
-              <div class="small text-muted-2" data-i18n="design.deliver3.desc">Short edits, simple animations and explainer-style videos.</div>
-            </div>
-
-            <div class="d-flex flex-wrap gap-2 mt-3">
-              <a class="btn btn-outline-glow" href="design.html">
-                <span data-i18n="design.cta3">Open gallery</span> <i class="bi bi-images ms-1"></i>
-              </a>
-              <a class="btn btn-outline-glow" href="#contact">
-                <span data-i18n="design.cta4">Contact</span> <i class="bi bi-send ms-1"></i>
-              </a>
-            </div>
-
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-
-  <!-- EXPERIENCE -->
-  <section id="experience">
-    <div class="container">
-      <div class="reveal mb-3">
-        <div class="kicker mb-2" data-i18n="exp.kicker">Experience</div>
-        <h2 class="h2 fw-bold mb-1" data-i18n="exp.title">Work history</h2>
-        <p class="text-muted-2 mb-0" data-i18n="exp.subtitle">Roles focused on Odoo development, web production and teaching.</p>
-      </div>
-
-      <div class="glow-card reveal">
-        <div class="glow-inner">
-          <div class="timeline">
-            <div class="tl-item">
-              <div class="tl-dot"></div>
-              <div>
-                <div class="fw-bold" data-i18n="exp.i1.title">Odoo Consultant & Developer — I2T Consultors</div>
-                <div class="small text-muted-2" data-i18n="exp.i1.meta">Manresa, Catalonia · 2023–2024</div>
-              </div>
-            </div>
-
-            <div class="tl-item">
-              <div class="tl-dot"></div>
-              <div>
-                <div class="fw-bold" data-i18n="exp.i2.title">Odoo Developer — Solvos</div>
-                <div class="small text-muted-2" data-i18n="exp.i2.meta">Vigo, Pontevedra · 2022–2023</div>
-              </div>
-            </div>
-
-            <div class="tl-item">
-              <div class="tl-dot"></div>
-              <div>
-                <div class="fw-bold" data-i18n="exp.i3.title">Web Developer & Layout Designer — Ide Comunicación</div>
-                <div class="small text-muted-2" data-i18n="exp.i3.meta">Vigo, Pontevedra · 2021–2022</div>
-              </div>
-            </div>
-
-            <div class="tl-item">
-              <div class="tl-dot"></div>
-              <div>
-                <div class="fw-bold" data-i18n="exp.i4.title">Private teacher (current)</div>
-                <div class="small text-muted-2" data-i18n="exp.i4.meta">Video editing · Graphic design · Systems · Web programming</div>
-              </div>
-            </div>
-
-            <div class="tl-item">
-              <div class="tl-dot"></div>
-              <div>
-                <div class="fw-bold" data-i18n="exp.i5.title">Graphic designer & merchandising sales — BRASILú</div>
-                <div class="small text-muted-2" data-i18n="exp.i5.meta">Rio de Janeiro, Brazil · 2013–2014</div>
-              </div>
-            </div>
-
-            <div class="tl-item">
-              <div class="tl-dot"></div>
-              <div>
-                <div class="fw-bold" data-i18n="exp.i6.title">Graphic & web designer — Brasilú / Luso Print / COLORGRAF</div>
-                <div class="small text-muted-2" data-i18n="exp.i6.meta">Portugal & Brazil · 2011–2012 / 2006</div>
+              <div class="section-cta mt-4">
+                <a class="btn btn-outline-glow" href="training.html#training-design"><i class="bi bi-easel"></i><span data-i18n="cr.cta">Formación en diseño y vídeo</span></a>
               </div>
             </div>
           </div>
         </div>
       </div>
+    </section>
 
-    </div>
-  </section>
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section section-alt" id="experience">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i class="bi bi-briefcase"></i> <span data-i18n="exp.eyebrow">Trayectoria</span></span>
+          <h2 class="section-title" data-i18n="exp.title">Experiencia profesional</h2>
+        </header>
+        <div class="row g-3 g-lg-4">
+          <div class="col-lg-6 reveal">
+            <article class="exp-card compact glow-card highlight h-100">
+              <div class="exp-icon odoo"><i class="bi bi-box-seam"></i></div>
+              <div>
+                <h3 data-i18n="exp.e1.role">Consultora y Programadora Odoo</h3>
+                <p class="exp-meta" data-i18n="exp.e1.meta">2024 – Actualidad · Empresa confidencial</p>
+                <p data-i18n="exp.e1.text">Implantación de soluciones Odoo para optimizar procesos, aplicación de IA en la gestión logística y administrativa, automatización de procesos y asesoramiento en transformación digital.</p>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-6 reveal">
+            <article class="exp-card compact glow-card highlight h-100">
+              <div class="exp-icon"><i class="bi bi-microsoft"></i></div>
+              <div>
+                <h3 data-i18n="exp.e2.role">Formadora TIC · Microsoft 365 + Copilot</h3>
+                <p class="exp-meta">2026 · Humano 360 &amp; Compass Group</p>
+                <p data-i18n="exp.e2.text">Talleres prácticos de productividad con Outlook, Teams, Word, Excel y OneDrive, uso de Copilot en entornos corporativos y diseño de materiales didácticos.</p>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-6 reveal">
+            <article class="exp-card compact glow-card h-100">
+              <div class="exp-icon"><i class="bi bi-cpu"></i></div>
+              <div>
+                <h3 data-i18n="exp.e3.role">Consultora TIC y Formadora IA</h3>
+                <p class="exp-meta">2026 · VitalTech</p>
+                <p data-i18n="exp.e3.text">Aplicación de la IA en la gestión logística y administrativa: IA generativa, Power Automate, Make, Zapier y transformación digital para pymes.</p>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-6 reveal">
+            <article class="exp-card compact glow-card h-100">
+              <div class="exp-icon iot"><i class="bi bi-broadcast"></i></div>
+              <div>
+                <h3 data-i18n="exp.e11.role">Desarrolladora IoT · ESP32 y sensores en la nube</h3>
+                <p class="exp-meta" data-i18n="exp.e11.meta">2026 – Actualidad · Proyecto propio</p>
+                <p data-i18n="exp.e11.text">Portfolio progresivo de proyectos IoT con ESP32: sensores digitales, analógicos e I2C (DHT22, PIR, BME280, MQ-135), telemetría WiFi hacia Arduino Cloud y Blynk, alertas push y automatización con relés.</p>
+                <a class="project-more" data-repo="esp32-cloud-sensors-portfolio" href="#" target="_blank" rel="noopener"><i class="bi bi-github"></i> <span data-i18n="common.github">Ver en GitHub</span></a>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-6 reveal">
+            <article class="exp-card compact glow-card h-100">
+              <div class="exp-icon odoo"><i class="bi bi-calendar-check"></i></div>
+              <div>
+                <h3 data-i18n="exp.e4.role">Desarrolladora Odoo</h3>
+                <p class="exp-meta" data-i18n="exp.e4.meta">Abr 2025 – Jul 2025 · Academia Postal</p>
+                <p data-i18n="exp.e4.text">Módulos entrepreneurs y em_appointment_system para la gestión de emprendedores y la reserva de citas.</p>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-6 reveal">
+            <article class="exp-card compact glow-card h-100">
+              <div class="exp-icon odoo"><i class="bi bi-cup-hot"></i></div>
+              <div>
+                <h3 data-i18n="exp.e5.role">Desarrolladora Odoo</h3>
+                <p class="exp-meta" data-i18n="exp.e5.meta">May 2024 – Feb 2025 · Grupo Gastronómico Fogar do Santiso</p>
+                <p data-i18n="exp.e5.text">Módulo food_allergens_product: conecta productos con alérgenos y muestra la información en el TPV y en la carta.</p>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-6 reveal">
+            <article class="exp-card compact glow-card h-100">
+              <div class="exp-icon odoo"><i class="bi bi-diagram-3"></i></div>
+              <div>
+                <h3 data-i18n="exp.e6.role">Consultora y Desarrolladora Odoo</h3>
+                <p class="exp-meta">2023 – 2024 · I2t Consultants, Manresa</p>
+                <p data-i18n="exp.e6.text">Consultoría funcional y desarrollo de módulos Odoo para proyectos de clientes.</p>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-6 reveal">
+            <article class="exp-card compact glow-card h-100">
+              <div class="exp-icon odoo"><i class="bi bi-water"></i></div>
+              <div>
+                <h3 data-i18n="exp.e7.role">Desarrolladora Odoo</h3>
+                <p class="exp-meta">2022 – 2023 · Solvos, Vigo</p>
+                <p data-i18n="exp.e7.text">Addons para pesca, inventario, MRP, contabilidad, ventas y RR. HH. en Odoo 14/15, incluida una solución integral de pesaje.</p>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-6 reveal">
+            <article class="exp-card compact glow-card h-100">
+              <div class="exp-icon"><i class="bi bi-code-slash"></i></div>
+              <div>
+                <h3 data-i18n="exp.e8.role">Desarrolladora y Maquetadora Web</h3>
+                <p class="exp-meta">2021 – 2022 · Ide Comunicación, Vigo</p>
+                <p data-i18n="exp.e8.text">Desarrollo y maquetación de sitios web.</p>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-6 reveal">
+            <article class="exp-card compact glow-card h-100">
+              <div class="exp-icon"><i class="bi bi-person-video3"></i></div>
+              <div>
+                <h3 data-i18n="exp.e9.role">Consultora, Formadora y Profesora particular</h3>
+                <p class="exp-meta">2022 – 2025 · Freelance</p>
+                <p data-i18n="exp.e9.text">Consultoría y formación en Odoo, y clases de Java, Python, JavaScript, edición de vídeo, diseño gráfico y programación web.</p>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-6 reveal">
+            <article class="exp-card compact glow-card h-100">
+              <div class="exp-icon"><i class="bi bi-palette"></i></div>
+              <div>
+                <h3 data-i18n="exp.e10.role">Diseñadora gráfica y web</h3>
+                <p class="exp-meta" data-i18n="exp.e10.meta">2006 – 2014 · Brasil y Portugal</p>
+                <p data-i18n="exp.e10.text">Diseño gráfico, comercial y web en Brasilú, Luso Print y Colorgraf.</p>
+              </div>
+            </article>
+          </div>
+        </div>
 
+      </div>
+    </section>
 
-<section id="education" class="section">
-  <div class="container">
-    <div class="reveal mb-4">
-      <div class="kicker mb-2" data-i18n="edu.kicker">Education & Training</div>
-      <h2 class="h1 fw-bold mb-0" data-i18n="edu.title">Education & Training</h2>
-    </div>
+    <!-- ============ TRAINING (as trainer) ============ -->
+    <section class="section" id="training">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i class="bi bi-easel"></i> <span data-i18n="nav.trainerHead">Como formadora</span></span>
+          <h2 class="section-title" data-i18n="exp.trainTitle">Formación que imparto</h2>
+          <p class="section-intro" data-i18n="tr.intro">Formación TIC profesional para empresas, transformación digital, Inteligencia Artificial, Microsoft 365, Odoo y clases particulares de programación.</p>
+        </header>
+        <div class="row g-3 g-lg-4">
+          <div class="col-lg-6 reveal">
+            <article class="detail-block glow-card d-flex flex-column">
+              <h3><i class="bi bi-building"></i> <span data-i18n="tr.corp">Formación para empresas</span></h3>
+              <ul class="check-list mb-4" data-i18n-html="tr.corpList"><li>Inteligencia Artificial y herramientas de IA para empresas.</li><li>Microsoft 365 y Copilot para la productividad.</li><li>Transformación digital y mejora de procesos.</li><li>Análisis de datos, Excel e informes prácticos.</li></ul>
+              <div class="d-flex flex-wrap gap-2 mt-auto">
+                <a class="btn btn-glow" href="training.html#training-ai"><span data-i18n="nav.ai">IA y Automatización</span></a>
+                <a class="btn btn-outline-glow" href="training.html#training-m365"><span>Microsoft 365</span></a>
+                <a class="btn btn-outline-glow" href="training-digital-transformation.html"><span data-i18n="nav.trainingDT">Transformación digital</span></a>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-6 reveal">
+            <article class="detail-block glow-card d-flex flex-column">
+              <h3><i class="bi bi-person-workspace"></i> <span data-i18n="tr.private">Clases particulares</span></h3>
+              <ul class="check-list mb-4" data-i18n-html="tr.privList"><li>Fundamentos de programación y ejercicios prácticos.</li><li>Python, Java, JavaScript y desarrollo web.</li><li>Apoyo en proyectos y preparación del portfolio.</li><li>Aprendizaje personalizado adaptado a cada estudiante.</li></ul>
+              <div class="d-flex flex-wrap gap-2 mt-auto">
+                <a class="btn btn-glow" href="training.html#training-programming"><span data-i18n="tr.prog">Programación</span></a>
+                <a class="btn btn-outline-glow" href="training.html#training-odoo"><span data-i18n="tr.odoo">Formación Odoo</span></a>
+                <a class="btn btn-outline-glow" href="training-iot-esp32.html"><span data-i18n="tr.iot">IoT con ESP32</span></a>
+                <a class="btn btn-outline-glow" href="training.html#training-experience"><span data-i18n="exp.title">Experiencia profesional</span></a>
+              </div>
+            </article>
+          </div>
+        </div>
 
-    <div class="edu-timeline reveal">
-      <!-- Item 1 (left) -->
-      <div class="edu-item left">
-        <div class="edu-card">
-          <div class="edu-year" data-i18n="edu.items.0.year">2025–2026</div>
-          <div class="edu-title" data-i18n="edu.items.0.title">Specialization Course in Python App Development</div>
-          <div class="edu-meta" data-i18n="edu.items.0.meta">Instituto de Teis, Vigo · 430 hours</div>
+        <div class="cta-band glow-card mt-4 reveal">
+          <div>
+            <span class="eyebrow"><i class="bi bi-book"></i> <span data-i18n="tr.resEyebrow">Recursos abiertos</span></span>
+            <h2 data-i18n="tr.resTitle">Roadmaps de aprendizaje</h2>
+            <p data-i18n="tr.resText">Roadmaps educativos abiertos sobre Inteligencia Artificial, Machine Learning, Big Data y analítica de datos.</p>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-outline-glow" data-repo="artificial-intelligence-roadmap" href="#" target="_blank" rel="noopener"><i class="bi bi-github"></i><span data-i18n="tr.aiRoad">Roadmap de IA</span></a>
+            <a class="btn btn-outline-glow" data-repo="big-data-roadmap" href="#" target="_blank" rel="noopener"><i class="bi bi-github"></i><span data-i18n="tr.bdRoad">Roadmap de Big Data</span></a>
+            <a class="btn btn-glow" href="training.html"><i class="bi bi-journal-richtext"></i><span data-i18n="exp.trainCta">Ver catálogo de formación</span></a>
+          </div>
         </div>
       </div>
+    </section>
 
-      <!-- Item 2 (right) -->
-      <div class="edu-item right">
-        <div class="edu-card">
-          <div class="edu-year" data-i18n="edu.items.1.year">2019–2022</div>
-          <div class="edu-title" data-i18n="edu.items.1.title">Higher Technician in Multiplatform Application Development (DAM)</div>
-          <div class="edu-meta" data-i18n="edu.items.1.meta">Instituto de Teis, Vigo · 2000 hours</div>
+    <!-- ============ EDUCATION ============ -->
+    <section class="section" id="education">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i class="bi bi-mortarboard"></i> <span data-i18n="edu.eyebrow">Aprendizaje continuo</span></span>
+          <h2 class="section-title" data-i18n="edu.title">Formación y certificaciones</h2>
+        </header>
+
+        <div class="edu-timeline">
+          <div class="edu-item reveal"><div class="edu-card glow-card">
+            <span class="edu-year">2025 – 2026</span>
+            <h3 data-i18n="edu.i1.title">Curso de especialización en Desarrollo de Aplicaciones en Python</h3>
+            <p class="edu-meta" data-i18n="edu.i1.meta">Instituto de Teis, Vigo · 430 horas</p>
+          </div></div>
+          <div class="edu-item reveal"><div class="edu-card glow-card">
+            <span class="edu-year">2023</span>
+            <h3 data-i18n="edu.i2.title">Operaciones Auxiliares de Montaje y Mantenimiento de Sistemas Microinformáticos</h3>
+            <p class="edu-meta" data-i18n="edu.i2.meta">Academia Liderak · 448 horas</p>
+          </div></div>
+          <div class="edu-item reveal"><div class="edu-card glow-card">
+            <span class="edu-year">2019 – 2022</span>
+            <h3 data-i18n="edu.i3.title">Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (DAM)</h3>
+            <p class="edu-meta" data-i18n="edu.i3.meta">Instituto de Teis, Vigo · 2000 horas</p>
+          </div></div>
+          <div class="edu-item reveal"><div class="edu-card glow-card">
+            <span class="edu-year">2021</span>
+            <h3 data-i18n="edu.i4.title">Programadora Full Stack</h3>
+            <p class="edu-meta" data-i18n="edu.i4.meta">Academia Hack a Boss · 400 horas</p>
+          </div></div>
+          <div class="edu-item reveal"><div class="edu-card glow-card">
+            <span class="edu-year">2006 – 2010</span>
+            <h3 data-i18n="edu.i5.title">Licenciatura en Ciencias Biológicas</h3>
+            <p class="edu-meta" data-i18n="edu.i5.meta">Universidade Estadual do Maranhão (UEMA), São Luís, Brasil</p>
+          </div></div>
+          <div class="edu-item reveal"><div class="edu-card glow-card">
+            <span class="edu-year">2005 – 2009</span>
+            <h3 data-i18n="edu.i6.title">Técnico profesional en Piano</h3>
+            <p class="edu-meta" data-i18n="edu.i6.meta">Escuela de Música Lilah Lisboa de Araújo, Maranhão, Brasil</p>
+          </div></div>
+          <div class="edu-item reveal"><div class="edu-card glow-card">
+            <span class="edu-year">2001 – 2004</span>
+            <h3 data-i18n="edu.i7.title">Técnico de Magisterio en Enseñanza Primaria</h3>
+            <p class="edu-meta" data-i18n="edu.i7.meta">Escuela Politécnica de Vargem Grande, Brasil</p>
+          </div></div>
         </div>
-      </div>
 
-      <!-- Item 3 (left) -->
-      <div class="edu-item left">
-        <div class="edu-card">
-          <div class="edu-year" data-i18n="edu.items.2.year">2021</div>
-          <div class="edu-title" data-i18n="edu.items.2.title">Full-Stack Developer</div>
-          <div class="edu-meta" data-i18n="edu.items.2.meta">Hack a Boss Academy · 400 hours</div>
-        </div>
-      </div>
-
-      <!-- Item 4 (right) -->
-      <div class="edu-item right">
-        <div class="edu-card">
-          <div class="edu-year" data-i18n="edu.items.3.year">2006–2010</div>
-          <div class="edu-title" data-i18n="edu.items.3.title">BSc in Biological Sciences</div>
-          <div class="edu-meta" data-i18n="edu.items.3.meta">Universidade Estadual do Maranhão (UEMA), São Luís, Brazil</div>
-        </div>
-      </div>
-
-      <!-- Item 5 (left) -->
-      <div class="edu-item left">
-        <div class="edu-card">
-          <div class="edu-year" data-i18n="edu.items.4.year">2005–2009</div>
-          <div class="edu-title" data-i18n="edu.items.4.title">Professional Technician in Piano</div>
-          <div class="edu-meta" data-i18n="edu.items.4.meta">Escola de Música Lilah Lisboa de Araújo, Maranhão, Brazil</div>
-        </div>
-      </div>
-
-      <!-- Item 6 (right) -->
-      <div class="edu-item right">
-        <div class="edu-card">
-          <div class="edu-year" data-i18n="edu.items.5.year">2001–2004</div>
-          <div class="edu-title" data-i18n="edu.items.5.title">Primary Education Teaching Technician</div>
-          <div class="edu-meta" data-i18n="edu.items.5.meta">Escola Politécnica de Vargem Grande, Brazil</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-  
-<!--
-
-  <section id="education">
-    <div class="container">
-      <div class="reveal mb-3">
-        <div class="kicker">Educación</div>
-        <h2 class="display-6 fw-bold display-tight mb-2">Formación</h2>
-        <p class="lead mb-0">EDITA AQUÍ si quieres ajustar nombres/fechas.</p>
-      </div>
-
-      <div class="glow-card reveal">
-        <div class="glow-inner">
+        <div class="subsection reveal" id="certifications">
+          <h3 class="subsection-title"><i class="bi bi-patch-check"></i> <span data-i18n="edu.certTitle">Certificaciones</span></h3>
           <div class="row g-3">
-            <div class="col-12 col-lg-6">
-              <div class="stat">
-                <div class="label">Curso Especialización · Python App Dev</div>
-                <p class="hint mb-0">Instituto de Teis, Vigo · 2025–2026 · 430h</p>
-              </div>
+            <div class="col-md-6 col-xl-4"><div class="cert-card tall glow-card"><i class="bi bi-box-seam"></i><h4>Odoo Certified Developer</h4><p data-i18n="edu.c1.text">Desarrollo y personalización de módulos Odoo: arquitectura, ORM e interfaces de usuario.</p></div></div>
+            <div class="col-md-6 col-xl-4"><div class="cert-card tall glow-card"><i class="bi bi-cup-hot"></i><h4 data-i18n="edu.c2.title">Programadora de Aplicaciones Multiplataforma</h4><p data-i18n="edu.c2.text">Java, POO, bases de datos e integración mediante APIs para soluciones escalables y mantenibles.</p></div></div>
+            <div class="col-md-6 col-xl-4"><div class="cert-card tall glow-card"><i class="bi bi-filetype-jsx"></i><h4 data-i18n="edu.c3.title">Desarrolladora Frontend con React.js</h4><p data-i18n="edu.c3.text">Interfaces modernas, dinámicas y responsive integradas con APIs y backends.</p></div></div>
+            <div class="col-md-6 col-xl-4"><div class="cert-card tall glow-card"><i class="bi bi-bar-chart-line"></i><h4 data-i18n="edu.c4.title">Fundamentos de Data Science con Python</h4><p data-i18n="edu.c4.text">Limpieza de datos, análisis exploratorio y visualización con Pandas y Matplotlib.</p></div></div>
+            <div class="col-md-6 col-xl-4"><div class="cert-card tall glow-card"><i class="bi bi-robot"></i><h4 data-i18n="edu.c5.title">Desarrollo con IA · Programar con Agentes</h4><p data-i18n="edu.c5.text">BIG School · 2026. LLMs, IDEs AI-first, MCP, RAG, SDD y flujos multiagente.</p></div></div>
+          </div>
+
+          <h3 class="subsection-title mt-5"><i class="bi bi-journal-check"></i> <span data-i18n="edu.coursesTitle">Cursos complementarios</span></h3>
+          <ul class="course-list">
+            <li><i class="bi bi-check2-circle"></i><span data-i18n="edu.k1">Máster en Digitalización de Empresas con IA — IOE Business School, 2025 · 150 h</span></li>
+            <li><i class="bi bi-check2-circle"></i><span data-i18n="edu.k2">Programación de dispositivos móviles: Android y HTML5 — Aspasia, 2025 · 150 h</span></li>
+            <li><i class="bi bi-check2-circle"></i><span data-i18n="edu.k3">Power BI y Fundamentos de Power BI — Santander Open Academy, 2025 · 100 h</span></li>
+            <li><i class="bi bi-check2-circle"></i><span data-i18n="edu.k4">Machine Learning aplicado usando Python — Infoser New Technologies, 2024 · 150 h</span></li>
+            <li><i class="bi bi-check2-circle"></i><span data-i18n="edu.k5">Contabilidad Odoo — AEODOO, 2024 · 12 h</span></li>
+            <li><i class="bi bi-check2-circle"></i><span data-i18n="edu.k6">Arquitectura Big Data — Instituto Europa, 2022 · 165 h</span></li>
+            <li><i class="bi bi-check2-circle"></i><span data-i18n="edu.k7">Docencia de Formación Profesional — Centro de Formación ICA, Vigo, 2018</span></li>
+            <li><i class="bi bi-check2-circle"></i><span data-i18n="edu.k8">Desarrollo de aplicaciones web con PHP y Java — Universidad de Vigo, 2015–2017</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section section-alt" id="contact">
+      <div class="container-xl">
+        <div class="contact-card glow-card reveal">
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-7">
+              <span class="eyebrow"><i class="bi bi-chat-heart"></i> <span data-i18n="nav.contact">Contacto</span></span>
+              <h2 class="section-title" data-i18n="contact.title">¿Hablamos de tu proyecto?</h2>
+              <p class="section-intro mb-0" data-i18n="contact.text">Implantación o desarrollo en Odoo, una solución con IA o un proyecto de datos: cuéntame qué necesitas y te respondo lo antes posible.</p>
             </div>
-            <div class="col-12 col-lg-6">
-              <div class="stat">
-                <div class="label">Técnico Superior · DAM</div>
-                <p class="hint mb-0">Instituto de Teis, Vigo · 2019–2022 · 2000h</p>
+            <div class="col-lg-5">
+              <div class="email-box">
+                <i class="bi bi-envelope-at"></i>
+                <a href="mailto:lupinheiro.dev@gmail.com" class="email-text">lupinheiro.dev@gmail.com</a>
+                <button class="icon-btn" type="button" id="copyEmailBtn" data-i18n-attr="aria-label|contact.copy;title|contact.copy" aria-label="Copiar email" title="Copiar email"><i class="bi bi-clipboard"></i></button>
               </div>
-            </div>
-            <div class="col-12 col-lg-6">
-              <div class="stat">
-                <div class="label">Full Stack Developer</div>
-                <p class="hint mb-0">Hack a Boss Academy · 2021 · 400h</p>
+              <div class="contact-actions">
+                <a href="contact.html" class="btn btn-glow"><i class="bi bi-ui-checks"></i><span data-i18n="contact.form">Formulario de contacto</span></a>
+                <a href="contact.html" class="btn btn-outline-glow"><i class="bi bi-send"></i><span data-i18n="contact.cta">Escríbeme</span></a>
+                <a data-link="linkedin" href="https://www.linkedin.com" target="_blank" rel="noopener" class="btn btn-outline-glow"><i class="bi bi-linkedin"></i><span>LinkedIn</span></a>
+                <a data-link="github" href="https://github.com" target="_blank" rel="noopener" class="btn btn-outline-glow"><i class="bi bi-github"></i><span>GitHub</span></a>
               </div>
-            </div>
-            <div class="col-12 col-lg-6">
-              <div class="stat">
-                <div class="label">Bachelor · Biological Sciences</div>
-                <p class="hint mb-0">UEMA · 2006–2010</p>
-              </div>
+              <p class="contact-loc"><i class="bi bi-geo-alt"></i> <span data-i18n="stat3.sub">Vigo, Pontevedra · Disponibilidad global</span></p>
             </div>
           </div>
         </div>
       </div>
+    </section>
+  </main>
 
+  <footer class="footer">
+    <div class="container-xl d-flex flex-column flex-md-row gap-2 justify-content-between align-items-center">
+      <span>© <span id="year">2026</span> Luciana Pinheiro. <span data-i18n="footer.rights">Todos los derechos reservados.</span></span>
+      <span class="footer-built" data-i18n="footer.built">Hecho con HTML, CSS, Bootstrap y JavaScript vanilla.</span>
     </div>
-  </section> -->
+  </footer>
 
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="container">
-      <div class="row g-3">
-        <div class="col-12 col-lg-7">
-          <div class="glow-card reveal">
-            <div class="glow-inner">
-              <div class="kicker mb-2" data-i18n="contact.kicker">Contact</div>
-              <h2 class="h2 fw-bold mb-2" data-i18n="contact.title">Let’s talk</h2>
-              <p class="text-muted-2 mb-4" data-i18n="contact.subtitle">
-                If you have an Odoo project, a role, or a collaboration idea — feel free to reach out.
-              </p>
-
-              <div class="d-flex flex-wrap gap-2">
-                <a class="btn btn-glow px-4" href="mailto:lupinheiro.dev@gmail.com">
-                  <span data-i18n="contact.emailBtn">Email me</span> <i class="bi bi-envelope ms-1"></i>
-                </a>
-                <a class="btn btn-outline-glow px-4" href="https://www.linkedin.com/in/lupinheiroofficial/" target="_blank" rel="noreferrer">
-                  LinkedIn <i class="bi bi-linkedin ms-1"></i>
-                </a>
-                <a class="btn btn-outline-glow px-4" href="https://github.com/LucPinheiro" target="_blank" rel="noreferrer">
-                  GitHub <i class="bi bi-github ms-1"></i>
-                </a>
-              </div>
-
-              <hr class="my-4" style="border-color: rgba(255,255,255,.10)">
-
-              <div class="small text-muted-2">
-                © <span id="year"></span> Luciana Pinheiro
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-lg-5">
-          <div class="glow-card reveal">
-            <div class="glow-inner">
-              <div class="fw-bold mb-2" data-i18n="contact.links">Quick links</div>
-              <div class="d-grid gap-2">
-                <a class="btn btn-outline-glow" href="odoo.html">
-                  <i class="bi bi-box-seam me-1"></i> <span data-i18n="contact.odooPage">Odoo portfolio page</span>
-                </a>
-                <a class="btn btn-outline-glow" href="curriculo/CV-Luciana-Pinheiro.pdf" target="_blank" rel="noreferrer">
-                  <i class="bi bi-file-earmark-text me-1"></i> <span data-i18n="contact.cv">CV (PDF)</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Project Modal -->
-  <div class="modal fade" id="projectModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
-      <div class="modal-content modal-glow">
+  <!-- ============ PROJECT MODAL ============ -->
+  <div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content modal-glass">
         <div class="modal-header">
-          <h5 class="modal-title fw-bold" id="pmTitle">Project</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          <div>
+            <span class="project-cat" id="projectModalCat"></span>
+            <h3 class="modal-title" id="projectModalTitle"></h3>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" data-i18n-attr="aria-label|modal.close" aria-label="Cerrar"></button>
         </div>
         <div class="modal-body">
-          <img id="pmImg" class="thumb mb-3" alt="Project image" loading="lazy">
-          <p class="text-muted-2" id="pmDesc"></p>
-          <div class="d-flex flex-wrap gap-2 mb-3" id="pmTags"></div>
-          <div id="pmGallery" class="row g-2"></div>
+          <div id="projectGallery" class="carousel slide project-gallery" data-bs-ride="false">
+            <div class="carousel-inner" id="projectGalleryInner"></div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#projectGallery" data-bs-slide="prev" aria-label="Previous"><span class="carousel-control-prev-icon"></span></button>
+            <button class="carousel-control-next" type="button" data-bs-target="#projectGallery" data-bs-slide="next" aria-label="Next"><span class="carousel-control-next-icon"></span></button>
+          </div>
+          <p class="modal-desc" id="projectModalDesc"></p>
+          <h4 class="modal-sub" data-i18n="modal.tech">Tecnologías</h4>
+          <div class="chip-row" id="projectModalTags"></div>
         </div>
         <div class="modal-footer">
-          <a id="pmLink" class="btn btn-glow" href="#" target="_blank" rel="noreferrer"><span data-i18n="projects.open">Open</span></a>
-          <button class="btn btn-outline-glow" data-bs-dismiss="modal" data-i18n="projects.close">Close</button>
+          <button type="button" class="btn btn-outline-glow" data-bs-dismiss="modal" data-i18n="modal.close">Cerrar</button>
+          <a class="btn btn-glow" id="projectModalLink" href="#" target="_blank" rel="noopener"><i class="bi bi-github"></i><span data-i18n="modal.github">Ver repositorio en GitHub</span></a>
         </div>
       </div>
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/app.js"></script>
+  <!-- Toast -->
+  <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
+    <div id="copyToast" class="toast toast-glass" role="status" aria-live="polite" aria-atomic="true" data-bs-delay="2200">
+      <div class="toast-body"><i class="bi bi-check2-circle"></i> <span data-i18n="contact.copied">¡Email copiado al portapapeles!</span></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
 </body>
 </html>

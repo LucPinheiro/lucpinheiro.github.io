@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="ESP32 Cloud Sensors — placa ESP32, sensores, señal y nube">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#070b16"/><stop offset="0.55" stop-color="#0a0f20"/><stop offset="1" stop-color="#0c1230"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.62" cy="0.38" r="0.5">
+      <stop offset="0" stop-color="#ffb547" stop-opacity="0.26"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.1" cy="0.95" r="0.6">
+      <stop offset="0" stop-color="#2ea0ff" stop-opacity="0.16"/><stop offset="1" stop-color="#2ea0ff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0 H0 V48" fill="none" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#EAF0FF"/><stop offset="1" stop-color="#ffb547"/>
+    </linearGradient>
+    <linearGradient id="board" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#141a30"/><stop offset="1" stop-color="#0d1222"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#glowB)"/>
+  <rect width="1200" height="675" fill="url(#glowA)"/>
+
+  <!-- particles -->
+  <g fill="#ffb547">
+    <circle cx="520" cy="110" r="2" fill-opacity="0.35"/><circle cx="1130" cy="250" r="2.5" fill-opacity="0.25"/>
+    <circle cx="980" cy="520" r="2" fill-opacity="0.3"/><circle cx="640" cy="560" r="1.8" fill-opacity="0.25"/>
+    <circle cx="1080" cy="430" r="1.6" fill-opacity="0.2"/><circle cx="560" cy="360" r="1.6" fill-opacity="0.2"/>
+  </g>
+
+  <!-- ===== data-flow connectors (behind) ===== -->
+  <g fill="none" stroke="#ffb547" stroke-width="2" stroke-opacity="0.35" stroke-dasharray="2 8" stroke-linecap="round">
+    <path d="M770 250 C 850 210, 880 180, 930 165"/>
+    <path d="M980 215 C 1010 260, 1010 300, 995 345"/>
+  </g>
+
+  <!-- ===== ESP32 board ===== -->
+  <g transform="translate(560,185)">
+    <rect x="0" y="0" width="210" height="140" rx="14" fill="url(#board)" stroke="#ffb547" stroke-opacity="0.5" stroke-width="2"/>
+    <!-- pin headers -->
+    <g fill="#ffb547" fill-opacity="0.55">
+      <rect x="14" y="-6" width="8" height="12" rx="2"/><rect x="34" y="-6" width="8" height="12" rx="2"/><rect x="54" y="-6" width="8" height="12" rx="2"/><rect x="74" y="-6" width="8" height="12" rx="2"/><rect x="94" y="-6" width="8" height="12" rx="2"/><rect x="114" y="-6" width="8" height="12" rx="2"/><rect x="134" y="-6" width="8" height="12" rx="2"/><rect x="154" y="-6" width="8" height="12" rx="2"/><rect x="174" y="-6" width="8" height="12" rx="2"/>
+      <rect x="14" y="134" width="8" height="12" rx="2"/><rect x="34" y="134" width="8" height="12" rx="2"/><rect x="54" y="134" width="8" height="12" rx="2"/><rect x="74" y="134" width="8" height="12" rx="2"/><rect x="94" y="134" width="8" height="12" rx="2"/><rect x="114" y="134" width="8" height="12" rx="2"/><rect x="134" y="134" width="8" height="12" rx="2"/><rect x="154" y="134" width="8" height="12" rx="2"/><rect x="174" y="134" width="8" height="12" rx="2"/>
+    </g>
+    <!-- chip -->
+    <rect x="66" y="46" width="78" height="54" rx="8" fill="#ffb547" fill-opacity="0.16" stroke="#ffb547" stroke-opacity="0.7" stroke-width="2"/>
+    <text x="105" y="79" text-anchor="middle" font-family="'Space Grotesk',Arial,sans-serif" font-weight="700" font-size="18" fill="#ffd79a">ESP32</text>
+    <!-- usb + led -->
+    <rect x="-8" y="52" width="10" height="36" rx="3" fill="#ffb547" fill-opacity="0.4"/>
+    <circle cx="188" cy="30" r="5" fill="#20e3b2" fill-opacity="0.9"/>
+    <!-- wifi antenna arcs -->
+    <g transform="translate(176,24)" fill="none" stroke="#ffb547" stroke-width="2.5" stroke-linecap="round">
+      <path d="M0 18 a 22 22 0 0 1 26 0" stroke-opacity="0.75"/>
+      <path d="M-8 24 a 34 34 0 0 1 42 0" stroke-opacity="0.45"/>
+      <path d="M-16 30 a 46 46 0 0 1 58 0" stroke-opacity="0.25"/>
+    </g>
+  </g>
+
+  <!-- ===== sensors wired to the board (top-left column, clear of the title) ===== -->
+  <g fill="none" stroke="#ffb547" stroke-opacity="0.5" stroke-width="2">
+    <path d="M560 215 C 520 150, 500 132, 465 126"/>
+    <path d="M560 248 C 515 224, 500 205, 465 201"/>
+    <path d="M560 288 C 515 300, 500 282, 465 276"/>
+  </g>
+  <g font-family="Inter,Arial,sans-serif" font-size="13" fill="#9fb3d1">
+    <!-- sensor 1: temp/humidity -->
+    <g transform="translate(385,102)">
+      <rect width="80" height="48" rx="10" fill="#0e1326" stroke="#ffb547" stroke-opacity="0.55" stroke-width="2"/>
+      <circle cx="22" cy="24" r="9" fill="none" stroke="#ffb547" stroke-width="2.5" stroke-opacity="0.8"/><line x1="22" y1="24" x2="22" y2="17" stroke="#ffb547" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="40" y="29" fill="#cdd8ef">DHT</text>
+    </g>
+    <!-- sensor 2: light/soil (analog) -->
+    <g transform="translate(385,177)">
+      <rect width="80" height="48" rx="10" fill="#0e1326" stroke="#ffb547" stroke-opacity="0.55" stroke-width="2"/>
+      <path d="M16 32 Q 24 14 32 32" fill="none" stroke="#ffb547" stroke-width="2.5" stroke-opacity="0.8"/>
+      <text x="42" y="29" fill="#cdd8ef">ADC</text>
+    </g>
+    <!-- sensor 3: i2c -->
+    <g transform="translate(385,252)">
+      <rect width="80" height="48" rx="10" fill="#0e1326" stroke="#ffb547" stroke-opacity="0.55" stroke-width="2"/>
+      <circle cx="18" cy="20" r="3" fill="#ffb547"/><circle cx="18" cy="30" r="3" fill="#ffb547"/><line x1="24" y1="20" x2="40" y2="20" stroke="#ffb547" stroke-width="2" stroke-opacity="0.7"/><line x1="24" y1="30" x2="40" y2="30" stroke="#ffb547" stroke-width="2" stroke-opacity="0.7"/>
+      <text x="46" y="29" fill="#cdd8ef">I2C</text>
+    </g>
+  </g>
+
+  <!-- ===== signal waves rising from the board ===== -->
+  <g fill="none" stroke="#ffb547" stroke-linecap="round">
+    <path d="M790 210 Q 820 170 850 210 T 910 210" stroke-width="3" stroke-opacity="0.75"/>
+    <path d="M800 235 Q 830 205 860 235 T 920 235" stroke-width="2.5" stroke-opacity="0.45"/>
+  </g>
+
+  <!-- ===== cloud (Arduino Cloud / Blynk) ===== -->
+  <g transform="translate(878,110)">
+    <path d="M28 56 a 26 26 0 0 1 4 -51 a 30 30 0 0 1 56 8 a 22 22 0 0 1 -6 43 Z" fill="#2ea0ff" fill-opacity="0.12" stroke="#2ea0ff" stroke-opacity="0.65" stroke-width="2.5"/>
+    <g stroke="#2ea0ff" stroke-width="3" stroke-linecap="round" stroke-opacity="0.9" fill="none">
+      <line x1="52" y1="48" x2="52" y2="22"/><path d="M42 32 L 52 20 L 62 32"/>
+    </g>
+  </g>
+
+  <!-- ===== dashboard / phone with live chart ===== -->
+  <g transform="translate(930,330)">
+    <rect x="0" y="0" width="150" height="170" rx="18" fill="#0e1326" stroke="#ffb547" stroke-opacity="0.45" stroke-width="2"/>
+    <rect x="14" y="16" width="122" height="22" rx="6" fill="#ffb547" fill-opacity="0.12"/>
+    <text x="24" y="31" font-family="Inter,Arial,sans-serif" font-size="12" fill="#ffd79a">LIVE · 24.8°C</text>
+    <!-- chart -->
+    <polyline points="16,120 36,96 56,108 76,74 96,92 116,60 134,78" fill="none" stroke="#ffb547" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.9"/>
+    <g fill="#ffb547"><circle cx="76" cy="74" r="4"/><circle cx="116" cy="60" r="4"/></g>
+    <line x1="16" y1="140" x2="134" y2="140" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5"/>
+    <g fill="#2ea0ff" fill-opacity="0.8"><circle cx="24" cy="155" r="3"/><circle cx="40" cy="155" r="3"/></g>
+  </g>
+
+  <!-- ===== title ===== -->
+  <rect x="80" y="440" width="54" height="4" rx="2" fill="#ffb547"/>
+  <text x="80" y="500" font-family="'Space Grotesk','Segoe UI',Arial,sans-serif" font-weight="700" font-size="64" fill="url(#title)">ESP32</text>
+  <text x="80" y="568" font-family="'Space Grotesk','Segoe UI',Arial,sans-serif" font-weight="700" font-size="64" fill="#9fb3d1">Cloud Sensors</text>
+  <text x="82" y="612" font-family="Inter,'Segoe UI',Arial,sans-serif" font-weight="700" font-size="18" letter-spacing="2.5" fill="#ffb547" fill-opacity="0.95">IOT · MQTT · ARDUINO CLOUD</text>
+</svg>

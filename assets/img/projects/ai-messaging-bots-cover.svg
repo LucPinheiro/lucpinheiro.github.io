@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" width="1000" height="300" role="img" aria-label="AI Messaging Bots">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#0a0f1f"/><stop offset="1" stop-color="#0b1124"/></linearGradient>
+    <radialGradient id="glow" cx="0.1" cy="0.95" r="0.85"><stop offset="0" stop-color="#20e3b2" stop-opacity="0.20"/><stop offset="1" stop-color="#20e3b2" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1000" height="300" fill="url(#bg)"/>
+  <rect width="1000" height="300" fill="url(#glow)"/>
+  <!-- chat bubbles + AI core -->
+  <g transform="translate(760,70)">
+    <!-- incoming bubble -->
+    <g><rect x="0" y="0" width="92" height="40" rx="14" fill="#2ea0ff" fill-opacity="0.14" stroke="#2ea0ff" stroke-opacity="0.5" stroke-width="2"/><path d="M14 40 l0 14 l16 -14 Z" fill="#2ea0ff" fill-opacity="0.14"/><g fill="#2ea0ff" fill-opacity="0.7"><circle cx="24" cy="20" r="4"/><circle cx="40" cy="20" r="4"/><circle cx="56" cy="20" r="4"/></g></g>
+    <!-- AI reply bubble -->
+    <g transform="translate(60,78)"><rect x="0" y="0" width="118" height="44" rx="14" fill="#20e3b2" fill-opacity="0.14" stroke="#20e3b2" stroke-opacity="0.6" stroke-width="2"/><path d="M104 44 l0 14 l-16 -14 Z" fill="#20e3b2" fill-opacity="0.14"/><g stroke="#20e3b2" stroke-opacity="0.8" stroke-width="2.4" stroke-linecap="round"><path d="M18 16 h64"/><path d="M18 28 h40"/></g></g>
+    <!-- AI node spark -->
+    <g transform="translate(16,150)" stroke="#20e3b2" stroke-opacity="0.7" stroke-width="2.2" fill="none"><circle cx="10" cy="10" r="10"/><path d="M10 -2 v-8 M10 22 v8 M-2 10 h-8 M22 10 h8"/><circle cx="10" cy="10" r="3" fill="#20e3b2" stroke="none"/></g>
+  </g>
+  <rect x="60" y="86" width="38" height="3" rx="1.5" fill="#20e3b2"/>
+  <text x="60" y="140" font-family="'Space Grotesk','Segoe UI',Arial,sans-serif" font-weight="700" font-size="46" fill="#EAF0FF">AI Messaging</text>
+  <text x="60" y="188" font-family="'Space Grotesk','Segoe UI',Arial,sans-serif" font-weight="700" font-size="46" fill="#9fb3d1">Bots &amp; Agents</text>
+  <text x="60" y="236" font-family="Inter,'Segoe UI',Arial,sans-serif" font-weight="700" font-size="16" letter-spacing="2.2" fill="#20e3b2">LLM · RAG · ODOO · ESP32</text>
+</svg>

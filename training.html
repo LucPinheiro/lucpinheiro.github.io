@@ -1,873 +1,742 @@
 <!doctype html>
-<html lang="en" data-bs-theme="dark">
+<html lang="es" class="has-subnav">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Training · Luciana Pinheiro</title>
-  <meta name="description" content="Training portfolio · ICT training · Microsoft 365 · Copilot · AI · Programming · Data Analytics" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formación · Luciana Pinheiro</title>
+  <meta name="description" content="Catálogo de formación práctica de Luciana Pinheiro: transformación digital, Microsoft 365 y Copilot, IA, Odoo, programación, datos, marketing y diseño.">
+  <meta name="keywords" content="Luciana Pinheiro, Odoo developer, Odoo consultant, Python, FastAPI, RAG, LLM, AI engineering, Spec-Driven Development, Data Analytics, Power BI, Machine Learning, Vigo">
+  <meta name="author" content="Luciana Pinheiro">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#050512">
+  <script>document.documentElement.classList.add('js');</script>
 
-  <link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg">
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Formación · Luciana Pinheiro">
+  <meta property="og:description" content="Catálogo de formación práctica de Luciana Pinheiro: transformación digital, Microsoft 365 y Copilot, IA, Odoo, programación, datos, marketing y diseño.">
+  <meta property="og:image" content="https://lucpinheiro.github.io/assets/img/profile.jpg">
+  <meta property="og:url" content="https://lucpinheiro.github.io/training.html">
+  <link rel="canonical" href="https://lucpinheiro.github.io/training.html">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Bootstrap + Icons -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2320e3b2'/%3E%3Cstop offset='.5' stop-color='%232ea0ff'/%3E%3Cstop offset='1' stop-color='%236a5cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23050512'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='32' y='41' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23EAF0FF'%3ELP%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-
-  <link href="assets/css/style.css" rel="stylesheet">
-
-  <style>
-    .training-pill{
-      background: rgba(32,227,178,.12);
-      border: 1px solid rgba(32,227,178,.28);
-      color: rgba(234,240,255,.90);
-      border-radius: 999px;
-      padding: .45rem .8rem;
-      font-weight: 700;
-      font-size: .9rem;
-    }
-
-    .training-subnav{
-      top: 72px;
-      z-index: 1010;
-      padding: 12px 0;
-      background: rgba(5,5,18,.58);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(255,255,255,.08);
-    }
-
-    .training-subnav-link{
-      display:inline-flex;
-      align-items:center;
-      padding:.55rem .9rem;
-      border-radius:999px;
-      border:1px solid rgba(255,255,255,.12);
-      background:rgba(255,255,255,.04);
-      color:rgba(234,240,255,.86);
-      text-decoration:none;
-      font-size:.92rem;
-      font-weight:700;
-    }
-
-    .training-subnav-link:hover{
-      color:#fff;
-      border-color:rgba(32,227,178,.45);
-      background:rgba(32,227,178,.12);
-    }
-
-    .course-list{
-      display:grid;
-      gap:10px;
-      margin:0;
-      padding:0;
-      list-style:none;
-    }
-
-    .course-list li{
-      border-radius:14px;
-      border:1px solid rgba(255,255,255,.10);
-      background:rgba(255,255,255,.035);
-      padding:12px 14px;
-      color:rgba(234,240,255,.76);
-    }
-
-    .training-number{
-      width:34px;
-      height:34px;
-      border-radius:999px;
-      display:inline-grid;
-      place-items:center;
-      font-weight:900;
-      color:#07111f;
-      background:linear-gradient(90deg, var(--c1), var(--c2));
-      margin-right:10px;
-    }
-  </style>
+  <link href="assets/css/styles.css" rel="stylesheet">
 </head>
 
-<body>
-  <div class="noise"></div>
+<body data-page="education" class="page-training">
+  <div class="noise" aria-hidden="true"></div>
+  <div class="fx" aria-hidden="true" style="--fx1:#2ea0ff;--fx2:#6a5cff">
+    <span class="fx-orb fx-orb-1"></span>
+    <span class="fx-orb fx-orb-2"></span>
+    <span class="fx-orb fx-orb-3"></span>
+    <div class="fx-side fx-left"><i class="bi bi-easel"></i><i class="bi bi-mortarboard"></i><i class="bi bi-journal-richtext"></i><i class="bi bi-lightbulb"></i></div>
+    <div class="fx-side fx-right"><i class="bi bi-person-video3"></i><i class="bi bi-book"></i><i class="bi bi-braces"></i><i class="bi bi-stars"></i></div>
+  </div>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Saltar al contenido</a>
 
-  <!-- NAV -->
-  <nav id="topNav" class="navbar navbar-expand-lg topbar sticky-top">
-    <div class="container-fluid px-4 px-xl-5 py-2">
-      <a class="navbar-brand fw-bold text-white" href="index.html#home">LP</a>
+  <!-- ============ TOPBAR ============ -->
+  <header class="topbar" id="topbar">
+    <nav class="navbar navbar-expand-xl" aria-label="Main">
+      <div class="container-xl">
+        <a class="brand" href="index.html#home" aria-label="Luciana Pinheiro – Home">
+          <span class="brand-mark">LP</span>
+          <span class="brand-name">Luciana Pinheiro</span>
+        </a>
 
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks" aria-label="Open menu">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+        <button class="navbar-toggler icon-btn" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Menu">
+          <i class="bi bi-list"></i>
+        </button>
 
-      <div id="navLinks" class="collapse navbar-collapse">
-        <ul class="navbar-nav ms-auto align-items-lg-center">
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html#home" data-i18n="nav.home">Inicio</a></li>
 
-          <li class="nav-item">
-            <a class="nav-link" href="index.html#home">Home</a>
-          </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="index.html#odoo" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-section="odoo" data-i18n="nav.odoo">Odoo</a>
+              <ul class="dropdown-menu dropdown-glass">
+                <li><a class="dropdown-item" href="index.html#odoo-consulting"><i class="bi bi-people"></i><span data-i18n="nav.odooConsulting">Consultoría</span></a></li>
+                <li><a class="dropdown-item" href="index.html#odoo-dev"><i class="bi bi-code-slash"></i><span data-i18n="nav.odooDev">Desarrollo</span></a></li>
+                <li><a class="dropdown-item" href="index.html#odoo-integrations"><i class="bi bi-diagram-3"></i><span data-i18n="nav.odooInt">Integraciones</span></a></li>
+                <li><a class="dropdown-item" href="index.html#odoo-addons"><i class="bi bi-boxes"></i><span data-i18n="nav.odooAddons">Portfolio de Addons</span></a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item item-page" href="odoo.html"><i class="bi bi-box-arrow-up-right"></i><span data-i18n="nav.odooFull">Portfolio Odoo completo</span></a></li>
+              </ul>
+            </li>
 
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="odoo.html" role="button" data-bs-toggle="dropdown">
-              Odoo
-            </a>
-            <ul class="dropdown-menu dropdown-menu-dark">
-              <li><a class="dropdown-item" href="odoo.html#odoo-consulting">Consulting</a></li>
-              <li><a class="dropdown-item" href="odoo.html#odoo-development">Development</a></li>
-              <li><a class="dropdown-item" href="odoo.html#odoo-integrations">Integrations</a></li>
-              <li><a class="dropdown-item" href="odoo.html#odoo-portfolio">Portfolio</a></li>
-            </ul>
-          </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="index.html#ai" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-section="ai" data-i18n="nav.ai">IA y Automatización</a>
+              <ul class="dropdown-menu dropdown-glass">
+                <li><a class="dropdown-item" href="index.html#ai-eng"><i class="bi bi-cpu"></i><span data-i18n="nav.aiEng">Ingeniería IA y RAG/SDD</span></a></li>
+                <li><a class="dropdown-item" href="index.html#ai-agents"><i class="bi bi-robot"></i><span data-i18n="nav.aiAgents">Stack de Coding Agents</span></a></li>
+                <li><a class="dropdown-item" href="index.html#ai-cases"><i class="bi bi-lightning-charge"></i><span data-i18n="nav.aiCases">Casos de uso</span></a></li>
+                <li><a class="dropdown-item" href="ai.html#ai-security"><i class="bi bi-shield-lock"></i><span data-i18n="nav.aiSec">Ciberseguridad con IA</span></a></li>
+                <li><a class="dropdown-item" href="ai.html#ai-cib"><i class="bi bi-bank"></i><span data-i18n="nav.aiCib">Banca · CIB</span></a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item item-page" href="ai.html"><i class="bi bi-box-arrow-up-right"></i><span data-i18n="nav.aiFull">Página de IA y Automatización</span></a></li>
+              </ul>
+            </li>
 
-          <li class="nav-item">
-            <a class="nav-link" href="index.html#ai">AI & Automation</a>
-          </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="data.html" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-section="data" data-i18n="nav.data">Data y ML</a>
+              <ul class="dropdown-menu dropdown-glass">
+                <li><a class="dropdown-item" href="data.html#data-python"><i class="bi bi-filetype-py"></i><span data-i18n="nav.dataPy">Analítica con Python</span></a></li>
+                <li><a class="dropdown-item" href="data.html#data-bi"><i class="bi bi-bar-chart-line"></i><span>Power BI</span></a></li>
+                <li><a class="dropdown-item" href="data.html#data-ml"><i class="bi bi-graph-up-arrow"></i><span>Machine Learning</span></a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item item-page" href="data.html"><i class="bi bi-box-arrow-up-right"></i><span data-i18n="nav.dataFull">Página de Data y ML</span></a></li>
+              </ul>
+            </li>
 
-          <li class="nav-item">
-            <a class="nav-link" href="index.html#data_analytics">Data Analytics</a>
-          </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="iot.html" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-section="iot">IoT · ESP32</a>
+              <ul class="dropdown-menu dropdown-glass">
+                <li><a class="dropdown-item" href="iot.html#iot-projects"><i class="bi bi-grid-1x2"></i><span data-i18n="nav.iotProjects">Proyectos ESP32</span></a></li>
+                <li><a class="dropdown-item" href="iot.html#iot-architecture"><i class="bi bi-diagram-3"></i><span data-i18n="nav.iotArch">Arquitectura IoT</span></a></li>
+                <li><a class="dropdown-item" href="iot.html#iot-stack"><i class="bi bi-cpu"></i><span data-i18n="nav.iotStack">Sensores y stack</span></a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item item-page" href="iot.html"><i class="bi bi-box-arrow-up-right"></i><span data-i18n="nav.iotFull">Página IoT completa</span></a></li>
+                <li><a class="dropdown-item item-page" href="training-iot-esp32.html"><i class="bi bi-easel"></i><span data-i18n="nav.iotCourse">Curso IoT con ESP32</span></a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="index.html#projects" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-section="projects" data-i18n="nav.projects">Proyectos</a>
+              <ul class="dropdown-menu dropdown-glass">
+                <li><a class="dropdown-item" href="index.html#projects"><i class="bi bi-grid-1x2"></i><span data-i18n="nav.projectsAll">Proyectos destacados</span></a></li>
+                <li><a class="dropdown-item" href="index.html#skills"><i class="bi bi-stack"></i><span>Tech Stack</span></a></li>
+                <li><a class="dropdown-item" href="index.html#creative"><i class="bi bi-palette"></i><span data-i18n="nav.creative">Diseño y Marketing</span></a></li>
+                <li><a class="dropdown-item" href="index.html#experience"><i class="bi bi-briefcase"></i><span data-i18n="nav.experience">Experiencia</span></a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="index.html#education" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-section="education" data-i18n="nav.education">Formación</a>
+              <ul class="dropdown-menu dropdown-menu-xl-end dropdown-glass dropdown-courses">
+                <li><a class="dropdown-item" href="index.html#education"><i class="bi bi-mortarboard"></i><span data-i18n="nav.eduAcademic">Formación académica</span></a></li>
+                <li><a class="dropdown-item" href="index.html#certifications"><i class="bi bi-patch-check"></i><span data-i18n="nav.certs">Certificaciones y cursos</span></a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><h6 class="dropdown-header" data-i18n="nav.trainerHead">Como formadora</h6></li>
+                <li><a class="dropdown-item" href="index.html#training"><i class="bi bi-person-video3"></i><span data-i18n="exp.trainTitle">Formación que imparto</span></a></li>
+                <li><a class="dropdown-item item-page" href="training.html"><i class="bi bi-easel"></i><span data-i18n="nav.trainingCatalog">Catálogo de formación</span></a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><h6 class="dropdown-header" data-i18n="nav.coursesHead">Cursos</h6></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-digital-transformation.html"><i class="bi bi-arrow-repeat"></i><span data-i18n="nav.trainingDT">Transformación digital</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-microsoft-365.html"><i class="bi bi-microsoft"></i><span data-i18n="nav.c.m365">Microsoft 365 y Copilot</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-ai-automation.html"><i class="bi bi-robot"></i><span data-i18n="nav.c.ai">IA y Automatización</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-odoo.html"><i class="bi bi-box-seam"></i><span data-i18n="nav.c.odoo">Odoo ERP</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-programming.html"><i class="bi bi-code-slash"></i><span data-i18n="nav.c.prog">Programación y Web</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-iot-esp32.html"><i class="bi bi-broadcast"></i><span data-i18n="nav.c.iot">IoT con ESP32</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-git-devops.html"><i class="bi bi-git"></i><span data-i18n="nav.c.dev">Git, DevOps y Docs</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-data-bi.html"><i class="bi bi-bar-chart-line"></i><span data-i18n="nav.c.data">Análisis de Datos y BI</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-marketing-seo.html"><i class="bi bi-megaphone"></i><span data-i18n="nav.c.mk">Marketing Digital y SEO</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-graphic-design.html"><i class="bi bi-palette"></i><span data-i18n="nav.c.ds">Diseño Gráfico y Adobe</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-video.html"><i class="bi bi-camera-video"></i><span data-i18n="nav.c.vd">Vídeo y Multimedia</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-google-workspace.html"><i class="bi bi-google"></i><span data-i18n="nav.c.gw">Google Workspace</span></a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="contact.html" data-section="contact" data-i18n="nav.contact">Contacto</a></li>
+          </ul>
 
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle active" href="#training-page-top" role="button" data-bs-toggle="dropdown">
-              Training
-            </a>
-            <ul class="dropdown-menu dropdown-menu-dark">
-              <li><a class="dropdown-item" href="#training-ai">AI & Automation</a></li>
-              <li><a class="dropdown-item" href="#training-m365">Microsoft 365 & Copilot</a></li>
-              <li><a class="dropdown-item" href="#training-resources">Learning Resources</a></li>
-              <li><a class="dropdown-item" href="#training-data">Data Analytics</a></li>
-              <li><a class="dropdown-item" href="#training-programming">Programming</a></li>
-              <li><a class="dropdown-item" href="#training-odoo">Odoo Training</a></li>
-              <li><a class="dropdown-item" href="#training-digital">Digital Transformation</a></li>
-            </ul>
-          </li>
-
-          <li class="nav-item">
-            <a class="nav-link" href="index.html#design_market">Creative</a>
-          </li>
-
-          <li class="nav-item">
-            <a class="nav-link" href="index.html#projects">Projects</a>
-          </li>
-
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
-              More
-            </a>
-            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
-              <li><a class="dropdown-item" href="index.html#tech">Technologies</a></li>
-              <li><a class="dropdown-item" href="index.html#experience">Experience</a></li>
-              <li><a class="dropdown-item" href="index.html#education">Education</a></li>
-              <li><a class="dropdown-item" href="index.html#contact">Contact</a></li>
-            </ul>
-          </li>
-        </ul>
-
-        <div class="nav-actions d-flex align-items-center gap-2 ms-lg-3 mt-3 mt-lg-0">
-          <div class="dropdown">
-            <button class="lang-btn dropdown-toggle active" type="button" data-bs-toggle="dropdown">
-              EN
-            </button>
-            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end lang-dropdown">
-              <li><button class="dropdown-item lang-option" type="button" data-lang="en">🇬🇧 English</button></li>
-              <li><button class="dropdown-item lang-option" type="button" data-lang="es">🇪🇸 Español</button></li>
-              <li><button class="dropdown-item lang-option" type="button" data-lang="pt">🇧🇷 Português</button></li>
-              <li><button class="dropdown-item lang-option" type="button" data-lang="fr">🇫🇷 Français</button></li>
-            </ul>
+          <div class="topbar-actions">
+            <div class="dropdown lang-switch">
+              <button class="icon-btn lang-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" data-i18n-attr="aria-label|nav.lang" aria-label="Idioma">
+                <span class="lang-flag" id="currentLangFlag">🇪🇸</span>
+                <span class="lang-code" id="currentLangCode">ES</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end dropdown-glass" id="langMenu">
+                <li><button class="dropdown-item" type="button" data-lang="en"><span class="lang-flag">🇬🇧</span> English <span class="ms-auto lang-short">EN</span></button></li>
+                <li><button class="dropdown-item" type="button" data-lang="es"><span class="lang-flag">🇪🇸</span> Español <span class="ms-auto lang-short">ES</span></button></li>
+                <li><button class="dropdown-item" type="button" data-lang="pt"><span class="lang-flag">🇧🇷</span> Português <span class="ms-auto lang-short">PT</span></button></li>
+                <li><button class="dropdown-item" type="button" data-lang="fr"><span class="lang-flag">🇫🇷</span> Français <span class="ms-auto lang-short">FR</span></button></li>
+              </ul>
+            </div>
+            <a class="icon-btn" data-link="github" href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
+            <a class="icon-btn" data-link="linkedin" href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a class="icon-btn" href="mailto:lupinheiro.dev@gmail.com" aria-label="Email"><i class="bi bi-envelope"></i></a>
           </div>
-
-          <a class="icon-btn" href="https://github.com/LucPinheiro" target="_blank" rel="noreferrer" aria-label="GitHub">
-            <i class="bi bi-github"></i>
-          </a>
-          <a class="icon-btn" href="https://www.linkedin.com/in/lupinheiroofficial/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
-            <i class="bi bi-linkedin"></i>
-          </a>
-          <a class="icon-btn" href="mailto:lupinheiro.dev@gmail.com" aria-label="Email">
-            <i class="bi bi-envelope"></i>
-          </a>
         </div>
       </div>
-    </div>
-  </nav>
+    </nav>
+  </header>
 
-  <!-- HERO -->
-  <header id="training-page-top">
-    <section class="pt-5">
-      <div class="container">
-        <div class="row g-3 align-items-center">
-          <div class="col-12 col-lg-8">
-            <div class="reveal">
-              <div class="kicker mb-2">TRAINING · ICT · AI · DIGITAL TRANSFORMATION</div>
-              <h1 class="display-5 fw-bold display-tight mb-3">Training Portfolio</h1>
+  <a class="floating-linkedin d-xl-none" data-link="linkedin" href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
 
-              <p class="lead mb-4">
-                Professional ICT trainer specialized in Artificial Intelligence, Microsoft 365,
-                Copilot, Digital Transformation, Programming, Data Analytics and Odoo.
-              </p>
-
-              <div class="d-flex flex-wrap gap-2">
-                <span class="training-pill">AI & Automation</span>
-                <span class="training-pill">Microsoft 365 & Copilot</span>
-                <span class="training-pill">Learning Resources</span>
-                <span class="training-pill">Programming</span>
-                <span class="training-pill">Data Analytics</span>
-                <span class="training-pill">Odoo Training</span>
-              </div>
-
-              <div class="d-flex flex-wrap gap-2 mt-4">
-                <a class="btn btn-glow px-4" href="#training-m365">
-                  Microsoft 365 Training <i class="bi bi-arrow-right ms-1"></i>
-                </a>
-                <a class="btn btn-outline-glow px-4" href="#training-resources">
-                  Learning Resources <i class="bi bi-journal-code ms-1"></i>
-                </a>
-                <a class="btn btn-outline-glow px-4" href="#training-experience">
-                  Training Experience <i class="bi bi-briefcase ms-1"></i>
-                </a>
-              </div>
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="page-hero section" id="top">
+      <div class="container-xl">
+        <nav class="crumbs reveal" aria-label="breadcrumb">
+          <a href="index.html#home" data-i18n="nav.home">Inicio</a><i class="bi bi-chevron-right"></i><span data-i18n="nav.trainingCatalog">Catálogo de formación</span>
+        </nav>
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-7 reveal">
+            <span class="eyebrow"><i class="bi bi-easel"></i> Training · Digital Transformation · AI · Productivity</span>
+            <h1 class="hero-title mt-3" data-i18n-html="tp.title">Programas de <span class="text-grad">formación</span></h1>
+            <p class="lead hero-lead" data-i18n="tp.lead">Formadora en transformación digital especializada en Microsoft 365, Copilot, Inteligencia Artificial, automatización, análisis de datos, Google Workspace, Odoo ERP y competencias digitales para empresas, profesionales e instituciones educativas.</p>
+            <div class="hero-ctas">
+              <a class="btn btn-glow" href="#training-catalog"><i class="bi bi-journal-richtext"></i><span data-i18n="tp.ctaCatalog">Ver catálogo</span></a>
+              <a class="btn btn-outline-glow" href="assets/cv/Luciana_Pinheiro_CV_Formadora_TIC.pdf" download><i class="bi bi-download"></i><span data-i18n="tp.ctaCv">CV de formadora</span></a>
             </div>
           </div>
-
-          <div class="col-12 col-lg-4">
-            <div class="glow-card reveal">
-              <div class="glow-inner">
-                <div class="fw-bold mb-2">What I teach</div>
-                <ul class="text-muted-2 mb-0">
-                  <li>Microsoft 365, Outlook, Teams, Word, Excel and OneDrive.</li>
-                  <li>Copilot and generative AI for business productivity.</li>
-                  <li>Automation with Power Automate, Make and Zapier.</li>
-                  <li>Programming fundamentals with Python, Java and JavaScript.</li>
-                  <li>Data analysis, Excel, Power BI and Python analytics.</li>
-                  <li>Odoo functional and technical training.</li>
-                </ul>
-              </div>
+          <div class="col-lg-5 reveal">
+            <div class="mini-card glow-card">
+              <h3 class="mt-0" data-i18n="tp.focusTitle">Áreas de formación</h3>
+              <ul class="check-list" data-i18n-html="tp.focusList">
+                <li>Transformación digital</li>
+                <li>Microsoft 365 y Copilot</li>
+                <li>Inteligencia Artificial y automatización</li>
+                <li>Google Workspace</li>
+                <li>Análisis de datos y Power BI</li>
+                <li>Formación en Odoo ERP</li>
+                <li>Talleres para empresas</li>
+              </ul>
             </div>
           </div>
-
         </div>
       </div>
     </section>
-  </header>
 
-  <!-- TRAINING INTERNAL MENU -->
-  <div class="training-subnav sticky-top">
-    <div class="container">
-      <div class="d-flex flex-wrap gap-2 justify-content-center">
-        <a class="training-subnav-link" href="#training-ai">
-          <i class="bi bi-stars me-1"></i> AI & Automation
-        </a>
-        <a class="training-subnav-link" href="#training-m365">
-          <i class="bi bi-microsoft me-1"></i> Microsoft 365
-        </a>
-        <a class="training-subnav-link" href="#training-resources">
-          <i class="bi bi-journal-code me-1"></i> Resources
-        </a>
-        <a class="training-subnav-link" href="#training-data">
-          <i class="bi bi-bar-chart me-1"></i> Data
-        </a>
-        <a class="training-subnav-link" href="#training-programming">
-          <i class="bi bi-code-slash me-1"></i> Programming
-        </a>
-        <a class="training-subnav-link" href="#training-odoo">
-          <i class="bi bi-box-seam me-1"></i> Odoo
-        </a>
-        <a class="training-subnav-link" href="#training-digital">
-          <i class="bi bi-laptop me-1"></i> Digital Skills
-        </a>
+    <nav class="page-subnav" aria-label="Training">
+      <div class="container-xl">
+        <a href="#training-catalog" data-i18n="tp.nav.catalog">Catálogo</a>
+        <a href="#training-digital">Digital</a>
+        <a href="#training-m365">Microsoft 365</a>
+        <a href="#training-ai" data-i18n="tp.nav.ai">IA</a>
+        <a href="#training-odoo">Odoo</a>
+        <a href="#training-programming" data-i18n="tp.nav.prog">Programación</a>
+        <a href="#training-devops">Git &amp; Docs</a>
+        <a href="#training-data" data-i18n="tp.nav.data">Datos</a>
+        <a href="#training-marketing">Marketing</a>
+        <a href="#training-design" data-i18n="tp.nav.design">Diseño</a>
+        <a href="#training-video" data-i18n="tp.nav.video">Vídeo</a>
+        <a href="#training-google">Google Workspace</a>
+        <a href="#training-iot">IoT</a>
+        <a href="#training-resources" data-i18n="tp.nav.res">Recursos</a>
+        <a href="#training-experience" data-i18n="tp.nav.exp">Experiencia</a>
       </div>
-    </div>
-  </div>
+    </nav>
 
-  <!-- AI & AUTOMATION -->
-  <section id="training-ai" class="section">
-    <div class="container">
-
-      <div class="reveal mb-4">
-        <div class="kicker">CORPORATE TRAINING</div>
-
-        <h2 class="h2 fw-bold mb-3">
-          AI & Automation
-        </h2>
-
-        <p class="text-muted-2">
-          Practical training for companies focused on Artificial Intelligence,
-          productivity, business automation and digital transformation.
-        </p>
-      </div>
-
-      <div class="row g-4">
-
-        <div class="col-md-6">
-          <div class="mini-card h-100">
-            <h4 class="fw-bold mb-3">
-              Artificial Intelligence Fundamentals
-            </h4>
-
-            <ul class="text-muted-2 mb-0">
-              <li>Artificial Intelligence, Machine Learning and Deep Learning.</li>
-              <li>How AI systems learn and make predictions.</li>
-              <li>Generative AI and Large Language Models (LLMs).</li>
-              <li>Current trends and business opportunities.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="col-md-6">
-          <div class="mini-card h-100">
-            <h4 class="fw-bold mb-3">
-              Generative AI Tools
-            </h4>
-
-            <ul class="text-muted-2 mb-0">
-              <li>ChatGPT, Microsoft Copilot, Gemini and Claude.</li>
-              <li>Prompt engineering techniques.</li>
-              <li>Content generation and document creation.</li>
-              <li>Knowledge management with NotebookLM.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="col-md-6">
-          <div class="mini-card h-100">
-            <h4 class="fw-bold mb-3">
-              Business Automation
-            </h4>
-
-            <ul class="text-muted-2 mb-0">
-              <li>Process analysis and automation opportunities.</li>
-              <li>Power Automate and workflow automation.</li>
-              <li>Email, approval and reporting automation.</li>
-              <li>Integration with ERP, CRM and Microsoft 365.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="col-md-6">
-          <div class="mini-card h-100">
-            <h4 class="fw-bold mb-3">
-              Data & Intelligent Documents
-            </h4>
-
-            <ul class="text-muted-2 mb-0">
-              <li>OCR and document digitization.</li>
-              <li>Invoice and PDF data extraction.</li>
-              <li>AI-powered information processing.</li>
-              <li>Practical business use cases.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="col-md-6">
-          <div class="mini-card h-100">
-            <h4 class="fw-bold mb-3">
-              Data Analytics & Power BI
-            </h4>
-
-            <ul class="text-muted-2 mb-0">
-              <li>Interactive dashboards.</li>
-              <li>Forecasting and predictive analytics.</li>
-              <li>Business KPIs and reporting.</li>
-              <li>Data-driven decision making.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="col-md-6">
-          <div class="mini-card h-100">
-            <h4 class="fw-bold mb-3">
-              Real Business Use Cases
-            </h4>
-
-            <ul class="text-muted-2 mb-0">
-              <li>Supply chain and logistics optimization.</li>
-              <li>Inventory and demand forecasting.</li>
-              <li>Customer service automation.</li>
-              <li>Administrative and operational efficiency.</li>
-            </ul>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- MICROSOFT 365 -->
-  <section id="training-m365" class="section">
-    <div class="container">
-      <div class="glow-card reveal">
-        <div class="glow-inner">
-          <div class="kicker mb-2">CORPORATE TRAINING</div>
-          <h2 class="h2 fw-bold mb-3">Microsoft 365 & Copilot</h2>
-
-          <p class="text-muted-2">
-            Practical Microsoft 365 training delivered for corporate environments,
-            focused on productivity, collaboration and Copilot.
-          </p>
-
-          <div class="row g-3 mt-2">
-            <div class="col-12 col-lg-4">
-              <div class="mini-card h-100">
-                <h3 class="h5 fw-bold mb-3">Outlook Productivo</h3>
-                <ul class="course-list">
-                  <li>Rules to organize emails.</li>
-                  <li>Quick Steps and categories.</li>
-                  <li>Contact groups, CC and BCC.</li>
-                  <li>Templates, signatures and emojis.</li>
-                  <li>Out of office and scheduled sending.</li>
-                  <li>Advanced search: from:, hasattachment:, etc.</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="col-12 col-lg-4">
-              <div class="mini-card h-100">
-                <h3 class="h5 fw-bold mb-3">Teams & OneDrive</h3>
-                <ul class="course-list">
-                  <li>Join meetings: camera, microphone and screen sharing.</li>
-                  <li>Meeting chat and scheduling.</li>
-                  <li>Teams channels and shared files.</li>
-                  <li>OneDrive folders and file sharing.</li>
-                  <li>Recycle bin and ZIP folders.</li>
-                  <li>Integration with Outlook calendar.</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="col-12 col-lg-4">
-              <div class="mini-card h-100">
-                <h3 class="h5 fw-bold mb-3">Word, Excel & Copilot</h3>
-                <ul class="course-list">
-                  <li>Word: posters, images, lists and PDF export.</li>
-                  <li>Keyboard shortcuts and paste without format.</li>
-                  <li>Excel: SUM, COUNT, TODAY and Flash Fill.</li>
-                  <li>Cell formatting, filters and print area.</li>
-                  <li>Tables, Pivot Tables and Convert to Range.</li>
-                  <li>Copilot for business productivity.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
+    <!-- ============ CATALOG ============ -->
+    <section class="section" id="training-catalog">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i class="bi bi-journal-richtext"></i> <span data-i18n="tp.cat.eyebrow">Catálogo de formación</span></span>
+          <h2 class="section-title" data-i18n="tp.cat.title">Programas de formación</h2>
+          <p class="section-intro" data-i18n="tp.cat.intro">Programas prácticos para empresas, profesionales, estudiantes e instituciones educativas.</p>
+        </header>
+        <div class="row g-3 g-lg-4">
+          <div class="col-md-6 col-xl-4 reveal"><article class="course-card glow-card">
+            <div class="mini-icon"><i class="bi bi-rocket-takeoff"></i></div>
+            <h3 data-i18n="nav.trainingDT">Transformación digital</h3>
+            <p data-i18n="tp.c1.d">Adopción digital, productividad, colaboración y optimización de procesos.</p>
+            <div class="chip-row" data-i18n-html="tp.c1.k"><span class="badge-soft">Puesto de trabajo digital</span><span class="badge-soft">Adopción digital</span><span class="badge-soft">Optimización de procesos</span><span class="badge-soft">Gestión del cambio</span><span class="badge-soft">Colaboración en la nube</span></div>
+            <a class="project-more" href="training-digital-transformation.html"><span data-i18n="tp.details">Ver detalles</span> <i class="bi bi-arrow-right"></i></a>
+          </article></div>
+          <div class="col-md-6 col-xl-4 reveal"><article class="course-card glow-card">
+            <div class="mini-icon"><i class="bi bi-microsoft"></i></div>
+            <h3>Microsoft 365 &amp; Copilot</h3>
+            <p data-i18n="tp.c2.d">Productividad empresarial con Outlook, Teams, OneDrive, apps de Office y Copilot.</p>
+            <div class="chip-row" data-i18n-html="tp.c2.k"><span class="badge-soft">Outlook, Teams y OneDrive</span><span class="badge-soft">Word, Excel y PowerPoint</span><span class="badge-soft">SharePoint, Forms y Planner</span><span class="badge-soft">Microsoft Copilot</span><span class="badge-soft">Productividad corporativa</span></div>
+            <a class="project-more" href="training-microsoft-365.html"><span data-i18n="tp.details">Ver detalles</span> <i class="bi bi-arrow-right"></i></a>
+          </article></div>
+          <div class="col-md-6 col-xl-4 reveal"><article class="course-card glow-card">
+            <div class="mini-icon"><i class="bi bi-robot"></i></div>
+            <h3 data-i18n="nav.ai">IA y Automatización</h3>
+            <p data-i18n="tp.c3.d">IA generativa, prompt engineering, agentes de IA y automatización de flujos.</p>
+            <div class="chip-row"><span class="badge-soft">ChatGPT, Copilot &amp; Gemini</span><span class="badge-soft">Claude &amp; NotebookLM</span><span class="badge-soft">Prompt Engineering</span><span class="badge-soft">AI Agents</span><span class="badge-soft">n8n &amp; Power Automate</span></div>
+            <a class="project-more" href="training-ai-automation.html"><span data-i18n="tp.details">Ver detalles</span> <i class="bi bi-arrow-right"></i></a>
+          </article></div>
+          <div class="col-md-6 col-xl-4 reveal"><article class="course-card glow-card">
+            <div class="mini-icon odoo"><i class="bi bi-box-seam"></i></div>
+            <h3>Odoo ERP</h3>
+            <p data-i18n="tp.c4.d">Formación funcional y técnica para usuarios, equipos y flujos de negocio en Odoo.</p>
+            <div class="chip-row" data-i18n-html="tp.c4.k"><span class="badge-soft">CRM, Ventas y Compras</span><span class="badge-soft">Inventario y Fabricación</span><span class="badge-soft">Contabilidad y RR. HH.</span><span class="badge-soft">Fundamentos del ORM</span><span class="badge-soft">Informes, vistas y QWeb</span></div>
+            <a class="project-more" href="training-odoo.html"><span data-i18n="tp.details">Ver detalles</span> <i class="bi bi-arrow-right"></i></a>
+          </article></div>
+          <div class="col-md-6 col-xl-4 reveal"><article class="course-card glow-card course-card-cert">
+            <div class="mini-icon odoo"><i class="bi bi-patch-check-fill"></i></div>
+            <h3 data-i18n="tp.cert.title">Certificado Oficial ERP-CRM (IFCT0610)</h3>
+            <p data-i18n="tp.cert.d">Certificado de Profesionalidad oficial (Nivel 3 SEPE): instalación, administración y desarrollo de módulos a medida en Odoo con Python, XML y QWeb.</p>
+            <div class="chip-row" data-i18n-html="tp.cert.k"><span class="badge-soft">Docente Acreditada SEPE</span><span class="badge-soft">MF1213_3 Instalación</span><span class="badge-soft">MF1214_3 Administración</span><span class="badge-soft">MF1215_3 Desarrollo Python/XML</span><span class="badge-soft">Modalidad Híbrida / Online</span></div>
+            <a class="project-more" href="certificado-odoo-ifct0610.html"><span data-i18n="tp.cert.cta">Ver temario oficial</span> <i class="bi bi-arrow-right"></i></a>
+          </article></div>
+          <div class="col-md-6 col-xl-4 reveal"><article class="course-card glow-card">
+            <div class="mini-icon"><i class="bi bi-code-slash"></i></div>
+            <h3 data-i18n="tp.c5.t">Programación y Desarrollo Web</h3>
+            <p data-i18n="tp.c5.d">Fundamentos de programación, desarrollo web, Django y proyectos prácticos.</p>
+            <div class="chip-row"><span class="badge-soft">Python</span><span class="badge-soft">Django</span><span class="badge-soft">JavaScript</span><span class="badge-soft">HTML5, CSS3 &amp; Bootstrap</span><span class="badge-soft">REST APIs</span></div>
+            <a class="project-more" href="training-programming.html"><span data-i18n="tp.details">Ver detalles</span> <i class="bi bi-arrow-right"></i></a>
+          </article></div>
+          <div class="col-md-6 col-xl-4 reveal"><article class="course-card glow-card">
+            <div class="mini-icon"><i class="bi bi-git"></i></div>
+            <h3 data-i18n="tp.c6.t">Control de versiones, DevOps y Documentación</h3>
+            <p data-i18n="tp.c6.d">Flujos con Git, repositorios, fundamentos de CI/CD y documentación profesional.</p>
+            <div class="chip-row" data-i18n-html="tp.c6.k"><span class="badge-soft">Git, GitHub, GitLab y Bitbucket</span><span class="badge-soft">Ramas, Pull y Merge Requests</span><span class="badge-soft">GitHub Actions y CI/CD</span><span class="badge-soft">Markdown y README</span><span class="badge-soft">Portales con Docusaurus</span></div>
+            <a class="project-more" href="training-git-devops.html"><span data-i18n="tp.details">Ver detalles</span> <i class="bi bi-arrow-right"></i></a>
+          </article></div>
+          <div class="col-md-6 col-xl-4 reveal"><article class="course-card glow-card">
+            <div class="mini-icon"><i class="bi bi-bar-chart-line"></i></div>
+            <h3 data-i18n="tp.c7.t">Análisis de Datos y Business Intelligence</h3>
+            <p data-i18n="tp.c7.d">Análisis de datos, dashboards, KPIs e informes de negocio.</p>
+            <div class="chip-row" data-i18n-html="tp.c7.k"><span class="badge-soft">Excel analítico</span><span class="badge-soft">Power BI</span><span class="badge-soft">Dashboards</span><span class="badge-soft">Informes de KPIs</span><span class="badge-soft">Visualización de datos</span></div>
+            <a class="project-more" href="training-data-bi.html"><span data-i18n="tp.details">Ver detalles</span> <i class="bi bi-arrow-right"></i></a>
+          </article></div>
+          <div class="col-md-6 col-xl-4 reveal"><article class="course-card glow-card">
+            <div class="mini-icon"><i class="bi bi-megaphone"></i></div>
+            <h3 data-i18n="tp.c8.t">Marketing Digital y SEO</h3>
+            <p data-i18n="tp.c8.d">Visibilidad online, SEO local, estrategia de contenidos e IA aplicada al marketing.</p>
+            <div class="chip-row" data-i18n-html="tp.c8.k"><span class="badge-soft">Fundamentos de SEO</span><span class="badge-soft">SEO local</span><span class="badge-soft">Google Business Profile</span><span class="badge-soft">Google Analytics y Search Console</span><span class="badge-soft">Contenidos y redes sociales</span></div>
+            <a class="project-more" href="training-marketing-seo.html"><span data-i18n="tp.details">Ver detalles</span> <i class="bi bi-arrow-right"></i></a>
+          </article></div>
+          <div class="col-md-6 col-xl-4 reveal"><article class="course-card glow-card">
+            <div class="mini-icon"><i class="bi bi-palette"></i></div>
+            <h3 data-i18n="tp.c9.t">Diseño Gráfico y Adobe Creative Suite</h3>
+            <p data-i18n="tp.c9.d">Comunicación visual, branding, herramientas de diseño y materiales creativos.</p>
+            <div class="chip-row" data-i18n-html="tp.c9.k"><span class="badge-soft">Adobe Photoshop</span><span class="badge-soft">Adobe Illustrator</span><span class="badge-soft">Adobe InDesign</span><span class="badge-soft">Adobe Lightroom y Express</span><span class="badge-soft">Canva y branding básico</span></div>
+            <a class="project-more" href="training-graphic-design.html"><span data-i18n="tp.details">Ver detalles</span> <i class="bi bi-arrow-right"></i></a>
+          </article></div>
+          <div class="col-md-6 col-xl-4 reveal"><article class="course-card glow-card">
+            <div class="mini-icon"><i class="bi bi-camera-video"></i></div>
+            <h3 data-i18n="tp.c10.t">Edición de Vídeo y Multimedia</h3>
+            <p data-i18n="tp.c10.d">Producción de vídeo, contenido educativo, vídeo para redes sociales y herramientas de vídeo con IA.</p>
+            <div class="chip-row" data-i18n-html="tp.c10.k"><span class="badge-soft">Adobe Premiere Pro</span><span class="badge-soft">Adobe After Effects</span><span class="badge-soft">CapCut</span><span class="badge-soft">Reels y Shorts</span><span class="badge-soft">Vídeos educativos</span></div>
+            <a class="project-more" href="training-video.html"><span data-i18n="tp.details">Ver detalles</span> <i class="bi bi-arrow-right"></i></a>
+          </article></div>
+          <div class="col-md-6 col-xl-4 reveal"><article class="course-card glow-card">
+            <div class="mini-icon"><i class="bi bi-google"></i></div>
+            <h3 data-i18n="tp.c11.t">Google Workspace y Productividad</h3>
+            <p data-i18n="tp.c11.d">Herramientas de Google para la colaboración, la gestión documental y el trabajo en equipo.</p>
+            <div class="chip-row" data-i18n-html="tp.c11.k"><span class="badge-soft">Gmail y Google Calendar</span><span class="badge-soft">Google Drive</span><span class="badge-soft">Docs, Sheets y Slides</span><span class="badge-soft">Forms y Meet</span><span class="badge-soft">Gemini para Workspace</span></div>
+            <a class="project-more" href="training-google-workspace.html"><span data-i18n="tp.details">Ver detalles</span> <i class="bi bi-arrow-right"></i></a>
+          </article></div>
+          <div class="col-md-6 col-xl-4 reveal"><article class="course-card glow-card">
+            <div class="mini-icon"><i class="bi bi-broadcast"></i></div>
+            <h3 data-i18n="tp.c13.t">IoT con ESP32</h3>
+            <p data-i18n="tp.c13.d">Internet de las Cosas: sensores, microcontroladores ESP32, nube y automatización.</p>
+            <div class="chip-row" data-i18n-html="tp.c13.k"><span class="badge-soft">ESP32</span><span class="badge-soft">Sensores digitales, analógicos e I2C</span><span class="badge-soft">Arduino Cloud y Blynk</span><span class="badge-soft">WiFi y MQTT</span><span class="badge-soft">Relés y automatización</span></div>
+            <a class="project-more" href="training-iot-esp32.html"><span data-i18n="tp.details">Ver detalles</span> <i class="bi bi-arrow-right"></i></a>
+          </article></div>
+          <div class="col-md-6 col-xl-4 reveal"><article class="course-card glow-card">
+            <div class="mini-icon"><i class="bi bi-book"></i></div>
+            <h3 data-i18n="tp.c12.t">Recursos de aprendizaje</h3>
+            <p data-i18n="tp.c12.d">Materiales educativos abiertos, roadmaps y repositorios para el autoaprendizaje.</p>
+            <div class="chip-row" data-i18n-html="tp.c12.k"><span class="badge-soft">Roadmap de IA</span><span class="badge-soft">Roadmap de Big Data</span><span class="badge-soft">Recursos de programación</span><span class="badge-soft">Guías de estudio</span><span class="badge-soft">Materiales abiertos</span></div>
+            <a class="project-more" href="#training-resources"><span data-i18n="tp.details">Ver detalles</span> <i class="bi bi-arrow-right"></i></a>
+          </article></div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- LEARNING RESOURCES -->
-  <section id="training-resources" class="section">
-    <div class="container">
-
-      <div class="reveal mb-4">
-        <div class="kicker">OPEN LEARNING RESOURCES</div>
-
-        <h2 class="h2 fw-bold mb-3">
-          Learning Resources & Roadmaps
-        </h2>
-
-        <p class="text-muted-2">
-          Open educational repositories designed to help students, professionals and companies
-          learn Artificial Intelligence, Machine Learning, Big Data and modern data-driven technologies.
-        </p>
-      </div>
-
-      <div class="row g-4">
-
-        <!-- AI ROADMAP -->
-        <div class="col-12 col-lg-6">
-          <div class="glow-card h-100 reveal">
-            <div class="glow-inner">
-
-              <div class="kicker mb-2">ARTIFICIAL INTELLIGENCE</div>
-
-              <h3 class="h4 fw-bold mb-3">
-                Artificial Intelligence Roadmap
-              </h3>
-
-              <p class="text-muted-2">
-                Complete roadmap covering Artificial Intelligence, Machine Learning, Deep Learning,
-                Computer Vision, Generative AI, LLMs, RAG and AI Agents.
-              </p>
-
-              <ul class="course-list mb-4">
-                <li>Artificial Intelligence Fundamentals</li>
-                <li>Machine Learning</li>
-                <li>Deep Learning & Neural Networks</li>
-                <li>Computer Vision</li>
-                <li>Natural Language Processing</li>
-                <li>Generative AI</li>
-                <li>Large Language Models</li>
-                <li>Retrieval Augmented Generation</li>
-                <li>AI Agents</li>
-                <li>Business Applications of AI</li>
-              </ul>
-
-              <a class="btn btn-glow"
-                 href="https://github.com/LucPinheiro/artificial-intelligence-roadmap"
-                 target="_blank"
-                 rel="noreferrer">
-                View AI Roadmap
-                <i class="bi bi-github ms-1"></i>
-              </a>
-
-            </div>
-          </div>
+    <!-- ============ DIGITAL TRANSFORMATION ============ -->
+    <section class="section section-tight" id="training-digital">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i class="bi bi-rocket-takeoff"></i> Digital Transformation</span>
+          <h2 class="section-title" data-i18n="nav.trainingDT">Transformación digital</h2>
+          <p class="section-intro" data-i18n="tp.dts.intro">Formación para que las organizaciones adopten herramientas digitales modernas, mejoren la colaboración, optimicen sus procesos y desarrollen una cultura digital más sólida.</p>
+        </header>
+        <div class="row g-3 g-lg-4">
+          <div class="col-lg-4 reveal"><div class="detail-block glow-card">
+            <h3><i class="bi bi-laptop"></i> <span data-i18n="tp.dts.t1">Puesto de trabajo digital</span></h3>
+            <ul class="check-list" data-i18n-html="tp.dts.l1"><li>Competencias digitales para equipos de empresa.</li><li>Colaboración en la nube y documentos compartidos.</li><li>Comunicación digital y productividad del equipo.</li><li>Organización de archivos y flujos colaborativos.</li></ul>
+          </div></div>
+          <div class="col-lg-4 reveal"><div class="detail-block glow-card">
+            <h3><i class="bi bi-people"></i> <span data-i18n="tp.dts.t2">Adopción digital</span></h3>
+            <ul class="check-list" data-i18n-html="tp.dts.l2"><li>Adopción de Microsoft 365 y Google Workspace.</li><li>Herramientas de productividad para el día a día.</li><li>Hábitos digitales y gestión del cambio.</li><li>Talleres prácticos para usuarios no técnicos.</li></ul>
+          </div></div>
+          <div class="col-lg-4 reveal"><div class="detail-block glow-card">
+            <h3><i class="bi bi-gear-wide-connected"></i> <span data-i18n="tp.dts.t3">Optimización de procesos</span></h3>
+            <ul class="check-list" data-i18n-html="tp.dts.l3"><li>Análisis de tareas manuales y repetitivas.</li><li>Introducción a las oportunidades de automatización.</li><li>Productividad empresarial con herramientas de IA.</li><li>Casos de uso de transformación digital.</li></ul>
+          </div></div>
         </div>
+        <div class="section-cta"><a class="btn btn-glow" href="training-digital-transformation.html"><i class="bi bi-box-arrow-up-right"></i><span data-i18n="tp.dts.cta">Ver el curso completo</span></a></div>
+      </div>
+    </section>
 
-        <!-- BIG DATA ROADMAP -->
-        <div class="col-12 col-lg-6">
-          <div class="glow-card h-100 reveal">
-            <div class="glow-inner">
-
-              <div class="kicker mb-2">BIG DATA</div>
-
-              <h3 class="h4 fw-bold mb-3">
-                Big Data Roadmap
-              </h3>
-
-              <p class="text-muted-2">
-                Structured learning path for professionals interested in data engineering,
-                analytics, cloud platforms and modern Big Data architectures.
-              </p>
-
-              <ul class="course-list mb-4">
-                <li>Data Fundamentals</li>
-                <li>SQL & Databases</li>
-                <li>Data Warehousing</li>
-                <li>ETL & Data Pipelines</li>
-                <li>Apache Hadoop</li>
-                <li>Apache Spark</li>
-                <li>Cloud Data Platforms</li>
-                <li>Data Lakes & Lakehouses</li>
-                <li>Business Intelligence</li>
-                <li>Big Data Architecture</li>
-              </ul>
-
-              <a class="btn btn-outline-glow"
-                 href="https://github.com/LucPinheiro/big-data-roadmap"
-                 target="_blank"
-                 rel="noreferrer">
-                View Big Data Roadmap
-                <i class="bi bi-github ms-1"></i>
-              </a>
-
-            </div>
-          </div>
+    <!-- ============ MICROSOFT 365 ============ -->
+    <section class="section section-tight section-alt" id="training-m365">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i class="bi bi-building"></i> <span data-i18n="tp.m365.eyebrow">Formación corporativa</span></span>
+          <h2 class="section-title">Microsoft 365 &amp; Copilot</h2>
+          <p class="section-intro" data-i18n="tp.m365.intro">Formación práctica en Microsoft 365 centrada en la productividad, la colaboración, la comunicación y Copilot en entornos de empresa.</p>
+        </header>
+        <div class="row g-3 g-lg-4">
+          <div class="col-lg-4 reveal"><div class="detail-block glow-card">
+            <h3><i class="bi bi-envelope"></i> Outlook</h3>
+            <ul class="check-list" data-i18n-html="tp.m365.l1"><li>Reglas para organizar el correo.</li><li>Pasos rápidos y categorías.</li><li>Grupos de contactos, CC y CCO.</li><li>Plantillas, firmas y emojis.</li><li>Respuestas automáticas y envío programado.</li><li>Búsqueda avanzada: from:, hasattachment:, etc.</li></ul>
+          </div></div>
+          <div class="col-lg-4 reveal"><div class="detail-block glow-card">
+            <h3><i class="bi bi-people"></i> Teams, OneDrive &amp; SharePoint</h3>
+            <ul class="check-list" data-i18n-html="tp.m365.l2"><li>Reuniones, chat y compartir pantalla.</li><li>Canales de Teams y archivos compartidos.</li><li>Carpetas de OneDrive y compartir archivos.</li><li>Fundamentos de SharePoint y bibliotecas de documentos.</li><li>Integración con el calendario de Outlook.</li></ul>
+          </div></div>
+          <div class="col-lg-4 reveal"><div class="detail-block glow-card">
+            <h3><i class="bi bi-microsoft"></i> <span data-i18n="tp.m365.t3">Apps de Office y Copilot</span></h3>
+            <ul class="check-list" data-i18n-html="tp.m365.l3"><li>Word: documentos, carteles, imágenes y exportación a PDF.</li><li>Excel: fórmulas, tablas, filtros y tablas dinámicas.</li><li>PowerPoint: presentaciones de empresa claras.</li><li>Forms y Planner para organizar equipos.</li><li>Copilot para la productividad y la creación de contenido.</li></ul>
+          </div></div>
         </div>
-
+        <div class="section-cta"><a class="btn btn-glow" href="training-microsoft-365.html"><i class="bi bi-box-arrow-up-right"></i><span data-i18n="tp.dts.cta">Ver el curso completo</span></a></div>
       </div>
+    </section>
 
-    </div>
-  </section>
-
-  <!-- DATA ANALYTICS -->
-  <section id="training-data" class="section">
-    <div class="container">
-      <div class="glow-card reveal">
-        <div class="glow-inner">
-          <div class="kicker mb-2">DATA TRAINING</div>
-          <h2 class="h2 fw-bold mb-3">Data Analytics</h2>
-
-          <div class="row g-3">
-            <div class="col-12 col-md-6">
-              <div class="mini-card h-100">
-                <h3 class="h5 fw-bold mb-3">Business Reporting</h3>
-                <ul class="text-muted-2 mb-0">
-                  <li>Excel practical reporting.</li>
-                  <li>Tables, filters and basic formulas.</li>
-                  <li>KPIs and business summaries.</li>
-                  <li>Power BI concepts and dashboards.</li>
-                  <li>Data storytelling for non-technical teams.</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="col-12 col-md-6">
-              <div class="mini-card h-100">
-                <h3 class="h5 fw-bold mb-3">Python Analytics</h3>
-                <ul class="text-muted-2 mb-0">
-                  <li>Python for data analysis.</li>
-                  <li>Pandas and NumPy.</li>
-                  <li>CSV, JSON and Excel workflows.</li>
-                  <li>Matplotlib and visual summaries.</li>
-                  <li>Introduction to Machine Learning with Scikit-learn.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
+    <!-- ============ AI ============ -->
+    <section class="section section-tight" id="training-ai">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i class="bi bi-stars"></i> <span data-i18n="tp.ai.eyebrow">Inteligencia Artificial</span></span>
+          <h2 class="section-title" data-i18n="tp.ai.title">Inteligencia Artificial y Automatización</h2>
+          <p class="section-intro" data-i18n="tp.ai.intro">Formación práctica para empresas centrada en IA generativa, productividad, automatización de procesos y flujos inteligentes.</p>
+        </header>
+        <div class="row g-3 g-lg-4">
+          <div class="col-lg-4 reveal"><div class="detail-block glow-card">
+            <h3><i class="bi bi-chat-dots"></i> <span data-i18n="tp.ai.t1">Herramientas de IA generativa</span></h3>
+            <ul class="check-list" data-i18n-html="tp.ai.l1"><li>ChatGPT, Microsoft Copilot, Gemini y Claude.</li><li>Técnicas de prompt engineering.</li><li>Generación de contenido y creación de documentos.</li><li>Gestión del conocimiento con NotebookLM.</li></ul>
+          </div></div>
+          <div class="col-lg-4 reveal"><div class="detail-block glow-card">
+            <h3><i class="bi bi-briefcase"></i> <span data-i18n="tp.ai.t2">IA para empresas</span></h3>
+            <ul class="check-list" data-i18n-html="tp.ai.l2"><li>Fundamentos de IA para equipos no técnicos.</li><li>Casos de uso en administración y operaciones.</li><li>Apoyo en atención al cliente y comunicación.</li><li>Informes y análisis asistidos por IA.</li></ul>
+          </div></div>
+          <div class="col-lg-4 reveal"><div class="detail-block glow-card">
+            <h3><i class="bi bi-lightning-charge"></i> <span data-i18n="tp.ai.t3">Flujos de automatización</span></h3>
+            <ul class="check-list" data-i18n-html="tp.ai.l3"><li>Power Automate, n8n, Make y Zapier.</li><li>Automatización de correos, aprobaciones e informes.</li><li>Agentes de IA y asistentes de flujo.</li><li>Integración con ERP, CRM y herramientas cloud.</li></ul>
+          </div></div>
         </div>
+        <div class="section-cta"><a class="btn btn-glow" href="training-ai-automation.html"><i class="bi bi-box-arrow-up-right"></i><span data-i18n="tp.dts.cta">Ver el curso completo</span></a><a class="btn btn-outline-glow" href="ai.html"><i class="bi bi-stars"></i><span data-i18n="nav.aiFull">Página de IA y Automatización</span></a></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- PROGRAMMING -->
-  <section id="training-programming" class="section">
-    <div class="container">
-      <div class="glow-card reveal">
-        <div class="glow-inner">
-          <div class="kicker mb-2">PRIVATE LESSONS</div>
-          <h2 class="h2 fw-bold mb-3">Programming</h2>
-
-          <p class="text-muted-2">
-            Private lessons and academic support for students starting in programming,
-            web development and databases.
-          </p>
-
-          <div class="row g-3 mt-2">
-            <div class="col-12 col-md-4">
-              <div class="mini-card h-100">
-                <h3 class="h5 fw-bold mb-3">Programming Basics</h3>
-                <ul class="text-muted-2 mb-0">
-                  <li>Variables, conditions and loops.</li>
-                  <li>Functions and error handling.</li>
-                  <li>Object-oriented programming.</li>
-                  <li>Practical exercises and projects.</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="col-12 col-md-4">
-              <div class="mini-card h-100">
-                <h3 class="h5 fw-bold mb-3">Web Development</h3>
-                <ul class="text-muted-2 mb-0">
-                  <li>HTML5, CSS3 and Bootstrap.</li>
-                  <li>JavaScript fundamentals.</li>
-                  <li>Django basics.</li>
-                  <li>Templates, forms and CRUD.</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="col-12 col-md-4">
-              <div class="mini-card h-100">
-                <h3 class="h5 fw-bold mb-3">Student Support</h3>
-                <ul class="text-muted-2 mb-0">
-                  <li>Project guidance.</li>
-                  <li>Debugging support.</li>
-                  <li>Git and GitHub basics.</li>
-                  <li>Portfolio preparation.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
+    <!-- ============ ODOO ============ -->
+    <section class="section section-tight section-alt" id="training-odoo">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow eyebrow-odoo"><i class="bi bi-box-seam"></i> <span data-i18n="tp.odoo.eyebrow">Formación ERP</span></span>
+          <h2 class="section-title" data-i18n="tp.odoo.title">Formación en Odoo ERP</h2>
+          <p class="section-intro" data-i18n="tp.c4.d">Formación funcional y técnica para usuarios, equipos y flujos de negocio en Odoo.</p>
+        </header>
+        <div class="row g-3 g-lg-4">
+          <div class="col-lg-6 reveal"><div class="detail-block glow-card">
+            <h3><i class="bi bi-people"></i> <span data-i18n="tp.odoo.t1">Formación funcional</span></h3>
+            <ul class="check-list odoo" data-i18n-html="tp.odoo.l1"><li>CRM, Ventas, Compras e Inventario.</li><li>Fundamentos de Fabricación, RR. HH. y Contabilidad.</li><li>Importación y exportación de datos.</li><li>Flujos de negocio e incorporación de usuarios.</li><li>Informes y operaciones del día a día.</li></ul>
+          </div></div>
+          <div class="col-lg-6 reveal"><div class="detail-block glow-card">
+            <h3><i class="bi bi-code-slash"></i> <span data-i18n="tp.odoo.t2">Conceptos técnicos</span></h3>
+            <ul class="check-list odoo" data-i18n-html="tp.odoo.l2"><li>Conceptos del ORM de Odoo.</li><li>Fundamentos de vistas, informes y QWeb.</li><li>Visión general de la personalización de módulos.</li><li>Website, eCommerce e integraciones.</li><li>Documentación y soporte en la puesta en marcha.</li></ul>
+          </div></div>
         </div>
+        <div class="section-cta"><a class="btn btn-odoo" href="training-odoo.html"><i class="bi bi-box-arrow-up-right"></i><span data-i18n="tp.dts.cta">Ver el curso completo</span></a><a class="btn btn-outline-glow" href="odoo.html"><i class="bi bi-box-arrow-up-right"></i><span data-i18n="nav.odooFull">Portfolio Odoo completo</span></a></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ODOO TRAINING -->
-  <section id="training-odoo" class="section">
-    <div class="container">
-      <div class="glow-card reveal">
-        <div class="glow-inner">
-          <div class="kicker mb-2">ERP TRAINING</div>
-          <h2 class="h2 fw-bold mb-3">Odoo Training</h2>
-
-          <p class="text-muted-2">
-            Functional and technical Odoo training for users, teams and business workflows.
-          </p>
-
-          <div class="row g-3">
-            <div class="col-12 col-md-6">
-              <div class="mini-card h-100">
-                <h3 class="h5 fw-bold mb-3">Functional Training</h3>
-                <ul class="text-muted-2 mb-0">
-                  <li>Sales, CRM, Purchases and Inventory.</li>
-                  <li>Manufacturing, HR and Accounting basics.</li>
-                  <li>Data import and export.</li>
-                  <li>Business workflows and user onboarding.</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="col-12 col-md-6">
-              <div class="mini-card h-100">
-                <h3 class="h5 fw-bold mb-3">Technical Concepts</h3>
-                <ul class="text-muted-2 mb-0">
-                  <li>Odoo ORM concepts.</li>
-                  <li>Views, reports and QWeb basics.</li>
-                  <li>Module customization overview.</li>
-                  <li>Documentation and go-live support.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div class="mt-4">
-            <a class="btn btn-odoo px-4" href="odoo.html">
-              Open Odoo Portfolio <i class="bi bi-arrow-right ms-1"></i>
-            </a>
-          </div>
-
+    <!-- ============ PROGRAMMING ============ -->
+    <section class="section section-tight" id="training-programming">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i class="bi bi-code-slash"></i> <span data-i18n="tp.prog.eyebrow">Desarrollo de software</span></span>
+          <h2 class="section-title" data-i18n="tp.c5.t">Programación y Desarrollo Web</h2>
+          <p class="section-intro" data-i18n="tp.prog.intro">Formación en programación y apoyo académico para estudiantes, profesionales y equipos.</p>
+        </header>
+        <div class="row g-3 g-lg-4">
+          <div class="col-lg-4 reveal"><div class="detail-block glow-card">
+            <h3><i class="bi bi-braces"></i> <span data-i18n="tp.prog.t1">Fundamentos de programación</span></h3>
+            <ul class="check-list" data-i18n-html="tp.prog.l1"><li>Variables, condiciones y bucles.</li><li>Funciones y gestión de errores.</li><li>Programación orientada a objetos.</li><li>Ejercicios y proyectos prácticos.</li></ul>
+          </div></div>
+          <div class="col-lg-4 reveal"><div class="detail-block glow-card">
+            <h3><i class="bi bi-globe2"></i> <span data-i18n="tp.prog.t2">Desarrollo web</span></h3>
+            <ul class="check-list" data-i18n-html="tp.prog.l2"><li>HTML5, CSS3 y Bootstrap.</li><li>Fundamentos de JavaScript.</li><li>Fundamentos del framework Django.</li><li>Plantillas, formularios y CRUD.</li></ul>
+          </div></div>
+          <div class="col-lg-4 reveal"><div class="detail-block glow-card">
+            <h3><i class="bi bi-kanban"></i> <span data-i18n="tp.prog.t3">Proyectos y portfolio</span></h3>
+            <ul class="check-list" data-i18n-html="tp.prog.l3"><li>Orientación en proyectos.</li><li>Apoyo en la depuración.</li><li>Conceptos de APIs REST.</li><li>Preparación del portfolio y de GitHub.</li></ul>
+          </div></div>
         </div>
+        <div class="section-cta"><a class="btn btn-glow" href="training-programming.html"><i class="bi bi-box-arrow-up-right"></i><span data-i18n="tp.dts.cta">Ver el curso completo</span></a></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- DIGITAL TRANSFORMATION -->
-  <section id="training-digital" class="section">
-    <div class="container">
-      <div class="glow-card reveal">
-        <div class="glow-inner">
-          <div class="kicker mb-2">DIGITAL SKILLS</div>
-          <h2 class="h2 fw-bold mb-3">Digital Transformation</h2>
-
-          <div class="row g-3">
-            <div class="col-12 col-lg-6">
-              <div class="mini-card h-100">
-                <h3 class="h5 fw-bold mb-3">Digital Productivity</h3>
-                <ul class="text-muted-2 mb-0">
-                  <li>Browser usage, favorites and history.</li>
-                  <li>Corporate portals and cloud access.</li>
-                  <li>File organization and collaborative work.</li>
-                  <li>Digital literacy for business teams.</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="col-12 col-lg-6">
-              <div class="mini-card h-100">
-                <h3 class="h5 fw-bold mb-3">Workshops & Materials</h3>
-                <ul class="text-muted-2 mb-0">
-                  <li>Practical workshops for companies.</li>
-                  <li>Step-by-step activities and exercises.</li>
-                  <li>Training materials and class resources.</li>
-                  <li>Support during digital adoption.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
+    <!-- ============ DEVOPS ============ -->
+    <section class="section section-tight section-alt" id="training-devops">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i class="bi bi-git"></i> Version Control · DevOps · Docs</span>
+          <h2 class="section-title" data-i18n="tp.c6.t">Control de versiones, DevOps y Documentación</h2>
+          <p class="section-intro" data-i18n="tp.dev.intro">Formación centrada en flujos con Git, desarrollo colaborativo, gestión de repositorios, fundamentos de CI/CD y documentación técnica profesional.</p>
+        </header>
+        <div class="row g-3 g-lg-4">
+          <div class="col-lg-4 reveal"><div class="detail-block glow-card">
+            <h3><i class="bi bi-git"></i> <span data-i18n="tp.dev.t1">Git y repositorios</span></h3>
+            <ul class="check-list" data-i18n-html="tp.dev.l1"><li>Fundamentos de Git: add, commit, push, pull y merge.</li><li>GitHub, GitLab y Bitbucket.</li><li>Ramas y flujos de control de versiones.</li><li>Estructura de repositorios y buenas prácticas.</li></ul>
+          </div></div>
+          <div class="col-lg-4 reveal"><div class="detail-block glow-card">
+            <h3><i class="bi bi-infinity"></i> <span data-i18n="tp.dev.t2">Fundamentos de DevOps</span></h3>
+            <ul class="check-list" data-i18n-html="tp.dev.l2"><li>Pull Requests y Merge Requests.</li><li>Revisión de código y colaboración en equipo.</li><li>Introducción a GitHub Actions.</li><li>Fundamentos de CI/CD y despliegue.</li></ul>
+          </div></div>
+          <div class="col-lg-4 reveal"><div class="detail-block glow-card">
+            <h3><i class="bi bi-file-earmark-richtext"></i> <span data-i18n="tp.dev.t3">Documentación técnica</span></h3>
+            <ul class="check-list" data-i18n-html="tp.dev.l3"><li>Markdown para redacción técnica.</li><li>Buenas prácticas en README.</li><li>Documentación de proyectos y wikis.</li><li>Portales de documentación con Docusaurus.</li><li>Gestión de bases de conocimiento.</li></ul>
+          </div></div>
         </div>
+        <div class="section-cta"><a class="btn btn-glow" href="training-git-devops.html"><i class="bi bi-box-arrow-up-right"></i><span data-i18n="tp.dts.cta">Ver el curso completo</span></a></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- EXPERIENCE -->
-  <section id="training-experience" class="section">
-    <div class="container">
-      <div class="reveal mb-3">
-        <div class="kicker mb-2">TRAINING EXPERIENCE</div>
-        <h2 class="h2 fw-bold mb-1">Courses Delivered</h2>
-        <p class="text-muted-2 mb-0">
-          Corporate and private training experience in ICT, AI, Microsoft 365 and programming.
-        </p>
+    <!-- ============ DATA ============ -->
+    <section class="section section-tight" id="training-data">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i class="bi bi-bar-chart"></i> <span data-i18n="tp.data.eyebrow">Formación en datos</span></span>
+          <h2 class="section-title" data-i18n="tp.c7.t">Análisis de Datos y Business Intelligence</h2>
+        </header>
+        <div class="row g-3 g-lg-4">
+          <div class="col-lg-6 reveal"><div class="detail-block glow-card">
+            <h3><i class="bi bi-file-earmark-spreadsheet"></i> <span data-i18n="tp.data.t1">Informes de negocio</span></h3>
+            <ul class="check-list" data-i18n-html="tp.data.l1"><li>Informes prácticos con Excel.</li><li>Tablas, filtros y fórmulas.</li><li>KPIs y resúmenes de negocio.</li><li>Conceptos y dashboards de Power BI.</li><li>Storytelling con datos para equipos no técnicos.</li></ul>
+          </div></div>
+          <div class="col-lg-6 reveal"><div class="detail-block glow-card">
+            <h3><i class="bi bi-filetype-py"></i> <span data-i18n="nav.dataPy">Analítica con Python</span></h3>
+            <ul class="check-list" data-i18n-html="tp.data.l2"><li>Python para el análisis de datos.</li><li>Pandas y NumPy.</li><li>Flujos con CSV, JSON y Excel.</li><li>Matplotlib y resúmenes visuales.</li><li>Introducción al Machine Learning con Scikit-learn.</li></ul>
+          </div></div>
+        </div>
+        <div class="section-cta"><a class="btn btn-glow" href="training-data-bi.html"><i class="bi bi-box-arrow-up-right"></i><span data-i18n="tp.dts.cta">Ver el curso completo</span></a></div>
       </div>
+    </section>
 
-      <div class="glow-card reveal">
-        <div class="glow-inner">
-          <div class="timeline">
+    <!-- ============ MARKETING ============ -->
+    <section class="section section-tight section-alt" id="training-marketing">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i class="bi bi-megaphone"></i> <span data-i18n="tp.mk.eyebrow">Marketing digital</span></span>
+          <h2 class="section-title" data-i18n="tp.c8.t">Marketing Digital y SEO</h2>
+          <p class="section-intro" data-i18n="tp.mk.intro">Formación centrada en visibilidad online, SEO local, creación de contenidos, analítica y herramientas de IA para marketing.</p>
+        </header>
+        <div class="row g-3 g-lg-4">
+          <div class="col-lg-4 reveal"><div class="detail-block glow-card">
+            <h3><i class="bi bi-geo-alt"></i> <span data-i18n="tp.mk.t1">SEO y visibilidad local</span></h3>
+            <ul class="check-list" data-i18n-html="tp.mk.l1"><li>Fundamentos de SEO.</li><li>Estrategias de SEO local.</li><li>Google Business Profile.</li><li>Reputación online y reseñas.</li></ul>
+          </div></div>
+          <div class="col-lg-4 reveal"><div class="detail-block glow-card">
+            <h3><i class="bi bi-pencil-square"></i> <span data-i18n="tp.mk.t2">Marketing de contenidos</span></h3>
+            <ul class="check-list" data-i18n-html="tp.mk.l2"><li>Planificación y publicación de contenidos.</li><li>Marketing en redes sociales.</li><li>Fundamentos de email marketing.</li><li>IA para contenidos de marketing.</li></ul>
+          </div></div>
+          <div class="col-lg-4 reveal"><div class="detail-block glow-card">
+            <h3><i class="bi bi-graph-up"></i> <span data-i18n="tp.mk.t3">Analítica</span></h3>
+            <ul class="check-list" data-i18n-html="tp.mk.l3"><li>Fundamentos de Google Analytics.</li><li>Google Search Console.</li><li>Métricas y seguimiento de KPIs.</li><li>Informes para la toma de decisiones.</li></ul>
+          </div></div>
+        </div>
+        <div class="section-cta"><a class="btn btn-glow" href="training-marketing-seo.html"><i class="bi bi-box-arrow-up-right"></i><span data-i18n="tp.dts.cta">Ver el curso completo</span></a></div>
+      </div>
+    </section>
 
-            <div class="tl-item">
-              <div class="tl-dot"></div>
-              <div>
-                <div class="fw-bold">Formadora TIC Microsoft 365 + Copilot — Humano 360 & Compass Group</div>
-                <div class="small text-muted-2">2026 · Outlook, Teams, Word, Excel, OneDrive, Copilot and digital productivity workshops.</div>
-              </div>
-            </div>
+    <!-- ============ DESIGN ============ -->
+    <section class="section section-tight" id="training-design">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i class="bi bi-palette"></i> Design · Adobe · Branding</span>
+          <h2 class="section-title" data-i18n="tp.c9.t">Diseño Gráfico y Adobe Creative Suite</h2>
+          <p class="section-intro" data-i18n="tp.ds.intro">Formación práctica en comunicación visual, herramientas de diseño, branding y contenido creativo para empresas.</p>
+        </header>
+        <div class="row g-3 g-lg-4">
+          <div class="col-lg-4 reveal"><div class="detail-block glow-card">
+            <h3><i class="bi bi-brush"></i> <span data-i18n="tp.ds.t1">Herramientas Adobe</span></h3>
+            <ul class="check-list" data-i18n-html="tp.ds.l1"><li>Adobe Photoshop.</li><li>Adobe Illustrator.</li><li>Adobe InDesign.</li><li>Adobe Lightroom y Adobe Express.</li></ul>
+          </div></div>
+          <div class="col-lg-4 reveal"><div class="detail-block glow-card">
+            <h3><i class="bi bi-eye"></i> <span data-i18n="tp.ds.t2">Comunicación visual</span></h3>
+            <ul class="check-list" data-i18n-html="tp.ds.l2"><li>Fundamentos de branding.</li><li>Diseño de identidad visual.</li><li>Tipografía y color.</li><li>Materiales de marketing.</li></ul>
+          </div></div>
+          <div class="col-lg-4 reveal"><div class="detail-block glow-card">
+            <h3><i class="bi bi-easel2"></i> <span data-i18n="tp.ds.t3">Canva y presentaciones</span></h3>
+            <ul class="check-list" data-i18n-html="tp.ds.l3"><li>Canva para contenidos de empresa.</li><li>Diseño para redes sociales.</li><li>Diseño de presentaciones.</li><li>Plantillas y recursos visuales.</li></ul>
+          </div></div>
+        </div>
+        <div class="section-cta"><a class="btn btn-glow" href="training-graphic-design.html"><i class="bi bi-box-arrow-up-right"></i><span data-i18n="tp.dts.cta">Ver el curso completo</span></a></div>
+      </div>
+    </section>
 
-            <div class="tl-item">
-              <div class="tl-dot"></div>
-              <div>
-                <div class="fw-bold">Consultora TIC & Formadora IA — VitalTech</div>
-                <div class="small text-muted-2">2026 · Generative AI, logistics AI, Power Automate, Make, Zapier and digital transformation for SMEs.</div>
-              </div>
-            </div>
+    <!-- ============ VIDEO ============ -->
+    <section class="section section-tight section-alt" id="training-video">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i class="bi bi-camera-video"></i> Video · Multimedia</span>
+          <h2 class="section-title" data-i18n="tp.c10.t">Edición de Vídeo y Multimedia</h2>
+          <p class="section-intro" data-i18n="tp.vd.intro">Formación en edición de vídeo, contenido educativo, vídeo para redes sociales y producción multimedia.</p>
+        </header>
+        <div class="row g-3 g-lg-4">
+          <div class="col-lg-4 reveal"><div class="detail-block glow-card">
+            <h3><i class="bi bi-film"></i> <span data-i18n="tp.vd.t1">Herramientas de edición</span></h3>
+            <ul class="check-list" data-i18n-html="tp.vd.l1"><li>Adobe Premiere Pro.</li><li>Adobe After Effects.</li><li>CapCut.</li><li>Flujos básicos de edición.</li></ul>
+          </div></div>
+          <div class="col-lg-4 reveal"><div class="detail-block glow-card">
+            <h3><i class="bi bi-phone"></i> <span data-i18n="tp.vd.t2">Vídeo para redes sociales</span></h3>
+            <ul class="check-list" data-i18n-html="tp.vd.l2"><li>Reels y Shorts.</li><li>Producción de vídeo vertical.</li><li>Vídeo para Instagram, YouTube y TikTok.</li><li>Planificación de contenidos para redes.</li></ul>
+          </div></div>
+          <div class="col-lg-4 reveal"><div class="detail-block glow-card">
+            <h3><i class="bi bi-mortarboard"></i> <span data-i18n="tp.vd.t3">Contenido educativo</span></h3>
+            <ul class="check-list" data-i18n-html="tp.vd.l3"><li>Vídeos educativos.</li><li>Grabación de pantalla y tutoriales.</li><li>Herramientas de vídeo con IA.</li><li>Materiales de aprendizaje multimedia.</li></ul>
+          </div></div>
+        </div>
+        <div class="section-cta"><a class="btn btn-glow" href="training-video.html"><i class="bi bi-box-arrow-up-right"></i><span data-i18n="tp.dts.cta">Ver el curso completo</span></a></div>
+      </div>
+    </section>
 
-            <div class="tl-item">
-              <div class="tl-dot"></div>
-              <div>
-                <div class="fw-bold">Consultora, Formadora y Profesora Particular — Freelance</div>
-                <div class="small text-muted-2">2022–2025 · Odoo, Java, Python, JavaScript, video editing, graphic design, systems and web programming.</div>
-              </div>
-            </div>
+    <!-- ============ GOOGLE WORKSPACE ============ -->
+    <section class="section section-tight" id="training-google">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i class="bi bi-google"></i> Google Workspace</span>
+          <h2 class="section-title" data-i18n="tp.c11.t">Google Workspace y Productividad</h2>
+          <p class="section-intro" data-i18n="tp.gw.intro">Formación en productividad y colaboración con el ecosistema de Google y Gemini para Workspace.</p>
+        </header>
+        <div class="row g-3 g-lg-4">
+          <div class="col-lg-4 reveal"><div class="detail-block glow-card">
+            <h3><i class="bi bi-chat-square-text"></i> <span data-i18n="tp.gw.t1">Comunicación</span></h3>
+            <ul class="check-list" data-i18n-html="tp.gw.l1"><li>Organización y productividad en Gmail.</li><li>Google Calendar.</li><li>Google Meet.</li><li>Fundamentos de comunicación en equipo.</li></ul>
+          </div></div>
+          <div class="col-lg-4 reveal"><div class="detail-block glow-card">
+            <h3><i class="bi bi-folder2-open"></i> <span data-i18n="tp.gw.t2">Documentos y archivos</span></h3>
+            <ul class="check-list" data-i18n-html="tp.gw.l2"><li>Google Drive.</li><li>Google Docs.</li><li>Google Sheets.</li><li>Google Slides y Forms.</li></ul>
+          </div></div>
+          <div class="col-lg-4 reveal"><div class="detail-block glow-card">
+            <h3><i class="bi bi-stars"></i> <span data-i18n="tp.gw.t3">Productividad con IA</span></h3>
+            <ul class="check-list" data-i18n-html="tp.gw.l3"><li>Gemini para Workspace.</li><li>Redacción asistida por IA.</li><li>Resúmenes y apoyo con documentos.</li><li>Flujos de productividad con herramientas de Google.</li></ul>
+          </div></div>
+        </div>
+        <div class="section-cta"><a class="btn btn-glow" href="training-google-workspace.html"><i class="bi bi-box-arrow-up-right"></i><span data-i18n="tp.dts.cta">Ver el curso completo</span></a></div>
+      </div>
+    </section>
 
-          </div>
+    <!-- ============ IOT ============ -->
+    <section class="section section-tight section-alt" id="training-iot">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i class="bi bi-broadcast"></i> IoT · ESP32 · Cloud</span>
+          <h2 class="section-title" data-i18n="tp.c13.t">IoT con ESP32</h2>
+          <p class="section-intro" data-i18n="tp.iot.intro">Formación práctica en Internet de las Cosas con microcontroladores ESP32, sensores y plataformas en la nube, basada en mi portfolio ESP32 Cloud Sensors.</p>
+        </header>
+        <div class="row g-3 g-lg-4">
+          <div class="col-lg-4 reveal"><div class="detail-block glow-card">
+            <h3><i class="bi bi-cpu"></i> <span data-i18n="tp.iot.t1">Microcontroladores</span></h3>
+            <ul class="check-list" data-i18n-html="tp.iot.l1"><li>ESP32 DevKit V1: GPIO, WiFi y Bluetooth.</li><li>C++ con Arduino IDE y PlatformIO.</li><li>MicroPython.</li><li>Montaje seguro con lógica de 3,3 V.</li></ul>
+          </div></div>
+          <div class="col-lg-4 reveal"><div class="detail-block glow-card">
+            <h3><i class="bi bi-thermometer-half"></i> <span data-i18n="tp.iot.t2">Sensores</span></h3>
+            <ul class="check-list" data-i18n-html="tp.iot.l2"><li>Digitales: DHT11/DHT22 y PIR.</li><li>Analógicos: humedad de suelo y LDR.</li><li>Bus I2C: BME280 y MQ-135.</li><li>Calibración y umbrales de alarma.</li></ul>
+          </div></div>
+          <div class="col-lg-4 reveal"><div class="detail-block glow-card">
+            <h3><i class="bi bi-cloud-arrow-up"></i> <span data-i18n="tp.iot.t3">Nube y automatización</span></h3>
+            <ul class="check-list" data-i18n-html="tp.iot.l3"><li>Arduino Cloud y Blynk IoT.</li><li>WiFi, HTTP/REST y MQTT.</li><li>Dashboards, gráficas y alertas push.</li><li>Control remoto de relés y reglas.</li></ul>
+          </div></div>
+        </div>
+        <div class="section-cta"><a class="btn btn-glow" href="training-iot-esp32.html"><i class="bi bi-box-arrow-up-right"></i><span data-i18n="tp.dts.cta">Ver el curso completo</span></a><a class="btn btn-outline-glow" data-repo="esp32-cloud-sensors-portfolio" href="#" target="_blank" rel="noopener"><i class="bi bi-github"></i><span data-i18n="common.github">Ver en GitHub</span></a></div>
+      </div>
+    </section>
+
+    <!-- ============ RESOURCES ============ -->
+    <section class="section section-tight" id="training-resources">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i class="bi bi-book"></i> <span data-i18n="tp.res.eyebrow">Recursos abiertos</span></span>
+          <h2 class="section-title" data-i18n="tp.res.title">Recursos de aprendizaje y roadmaps</h2>
+          <p class="section-intro" data-i18n="tp.res.intro">Repositorios educativos abiertos para ayudar a estudiantes, profesionales y empresas a aprender Inteligencia Artificial, Big Data y tecnologías basadas en datos.</p>
+        </header>
+        <div class="row g-3 g-lg-4">
+          <div class="col-lg-6 reveal"><article class="course-card glow-card">
+            <span class="project-cat" data-i18n="tp.ai.eyebrow">Inteligencia Artificial</span>
+            <h3 data-i18n="tp.res.r1t">Roadmap de Inteligencia Artificial</h3>
+            <p data-i18n="tp.res.r1">Roadmap completo que cubre IA, Machine Learning, Deep Learning, visión artificial, IA generativa, LLMs, RAG y agentes de IA.</p>
+            <div class="chip-row" data-i18n-html="tp.res.r1k"><span class="badge-soft">Fundamentos de IA</span><span class="badge-soft">Machine Learning</span><span class="badge-soft">Deep Learning y redes neuronales</span><span class="badge-soft">Visión artificial</span><span class="badge-soft">Procesamiento del lenguaje natural</span><span class="badge-soft">IA generativa</span><span class="badge-soft">LLMs</span><span class="badge-soft">RAG</span><span class="badge-soft">Agentes de IA</span><span class="badge-soft">IA aplicada a empresas</span></div>
+            <a class="btn btn-glow align-self-start mt-auto" data-repo="artificial-intelligence-roadmap" href="#" target="_blank" rel="noopener"><i class="bi bi-github"></i><span data-i18n="tp.res.r1b">Ver roadmap de IA</span></a>
+          </article></div>
+          <div class="col-lg-6 reveal"><article class="course-card glow-card">
+            <span class="project-cat">Big Data</span>
+            <h3 data-i18n="tp.res.r2t">Roadmap de Big Data</h3>
+            <p data-i18n="tp.res.r2">Itinerario estructurado para profesionales interesados en ingeniería de datos, analítica, plataformas cloud y arquitecturas Big Data modernas.</p>
+            <div class="chip-row" data-i18n-html="tp.res.r2k"><span class="badge-soft">Fundamentos de datos</span><span class="badge-soft">SQL y bases de datos</span><span class="badge-soft">Data Warehousing</span><span class="badge-soft">ETL y pipelines de datos</span><span class="badge-soft">Apache Hadoop</span><span class="badge-soft">Apache Spark</span><span class="badge-soft">Plataformas de datos cloud</span><span class="badge-soft">Data Lakes y Lakehouses</span><span class="badge-soft">Business Intelligence</span><span class="badge-soft">Arquitectura Big Data</span></div>
+            <a class="btn btn-glow align-self-start mt-auto" data-repo="big-data-roadmap" href="#" target="_blank" rel="noopener"><i class="bi bi-github"></i><span data-i18n="tp.res.r2b">Ver roadmap de Big Data</span></a>
+          </article></div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CERTIFICATIONS -->
-  <section id="training-certifications" class="section">
-    <div class="container">
-      <div class="reveal mb-3">
-        <div class="kicker mb-2">EDUCATION & CERTIFICATIONS</div>
-        <h2 class="h2 fw-bold mb-1">Training Background</h2>
-      </div>
-
-      <div class="row g-3">
-        <div class="col-12 col-lg-6">
-          <div class="glow-card reveal h-100">
-            <div class="glow-inner">
-              <h3 class="h5 fw-bold mb-3">Relevant Education</h3>
-              <ul class="text-muted-2 mb-0">
-                <li>Python Application Development Specialization — Instituto de Teis, 2025–2026.</li>
-                <li>Master in Business Digitalization with AI — IOE Business School, 2025.</li>
-                <li>Full Stack Developer — Hack a Boss Academy, 2021.</li>
-                <li>Multiplatform Application Development (DAM) — Instituto de Teis, 2019–2022.</li>
-                <li>Vocational Training Teaching Certification — Centro de Formación ICA, Vigo, 2018.</li>
-              </ul>
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section section-tight section-alt" id="training-experience">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i class="bi bi-person-video3"></i> <span data-i18n="tp.exp.eyebrow">Experiencia como formadora</span></span>
+          <h2 class="section-title" data-i18n="tp.exp.title">Cursos impartidos</h2>
+          <p class="section-intro" data-i18n="tp.exp.intro">Experiencia en formación corporativa y particular en TIC, IA, Microsoft 365, Odoo y programación.</p>
+        </header>
+        <div class="row g-3 g-lg-4">
+          <div class="col-lg-4 reveal"><article class="exp-card compact glow-card highlight h-100">
+            <div class="exp-icon"><i class="bi bi-microsoft"></i></div>
+            <div>
+              <h3 data-i18n="exp.e2.role">Formadora TIC · Microsoft 365 + Copilot</h3>
+              <p class="exp-meta">2026 · Humano 360 &amp; Compass Group</p>
+              <p data-i18n="tp.exp.e1">Talleres de Outlook, Teams, Word, Excel, OneDrive, Copilot y productividad digital.</p>
             </div>
-          </div>
+          </article></div>
+          <div class="col-lg-4 reveal"><article class="exp-card compact glow-card highlight h-100">
+            <div class="exp-icon"><i class="bi bi-cpu"></i></div>
+            <div>
+              <h3 data-i18n="exp.e3.role">Consultora TIC y Formadora IA</h3>
+              <p class="exp-meta">2026 · VitalTech</p>
+              <p data-i18n="exp.e3.text">Aplicación de la IA en la gestión logística y administrativa: IA generativa, Power Automate, Make, Zapier y transformación digital para pymes.</p>
+            </div>
+          </article></div>
+          <div class="col-lg-4 reveal"><article class="exp-card compact glow-card h-100">
+            <div class="exp-icon"><i class="bi bi-person-video3"></i></div>
+            <div>
+              <h3 data-i18n="exp.e9.role">Consultora, Formadora y Profesora particular</h3>
+              <p class="exp-meta">2022 – 2025 · Freelance</p>
+              <p data-i18n="exp.e9.text">Consultoría y formación en Odoo, y clases de Java, Python, JavaScript, edición de vídeo, diseño gráfico y programación web.</p>
+            </div>
+          </article></div>
         </div>
 
-        <div class="col-12 col-lg-6">
-          <div class="glow-card reveal h-100">
-            <div class="glow-inner">
-              <h3 class="h5 fw-bold mb-3">Complementary Courses</h3>
-              <ul class="text-muted-2 mb-0">
-                <li>Machine Learning applied with Python.</li>
-                <li>Big Data Architecture.</li>
-                <li>Microsoft 365 & Copilot.</li>
-                <li>SEO and Web Positioning.</li>
-                <li>Computer Security.</li>
-                <li>Robotics and programming in the classroom.</li>
-              </ul>
-            </div>
-          </div>
+        <div class="row g-3 g-lg-4 mt-2" id="training-certifications">
+          <div class="col-lg-6 reveal"><div class="detail-block glow-card">
+            <h3><i class="bi bi-mortarboard"></i> <span data-i18n="tp.bg.t1">Formación relevante</span></h3>
+            <ul class="check-list" data-i18n-html="tp.bg.l1"><li>Especialización en Desarrollo de Aplicaciones en Python — Instituto de Teis, 2025–2026.</li><li>Máster en Digitalización de Empresas con IA — IOE Business School, 2025.</li><li>Programadora Full Stack — Academia Hack a Boss, 2021.</li><li>Desarrollo de Aplicaciones Multiplataforma (DAM) — Instituto de Teis, 2019–2022.</li><li>Docencia de Formación Profesional — Centro de Formación ICA, Vigo, 2018.</li></ul>
+          </div></div>
+          <div class="col-lg-6 reveal"><div class="detail-block glow-card">
+            <h3><i class="bi bi-journal-check"></i> <span data-i18n="edu.coursesTitle">Cursos complementarios</span></h3>
+            <ul class="check-list" data-i18n-html="tp.bg.l2"><li>Machine Learning aplicado con Python.</li><li>Arquitectura Big Data.</li><li>Microsoft 365 y Copilot.</li><li>SEO y posicionamiento web.</li><li>Seguridad informática.</li><li>Robótica y programación en el aula.</li></ul>
+          </div></div>
         </div>
-      </div>
 
-    </div>
-  </section>
-
-  <!-- CONTACT CTA -->
-  <section class="section">
-    <div class="container">
-      <div class="glow-card reveal">
-        <div class="glow-inner d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div class="cta-band glow-card mt-5 reveal">
           <div>
-            <div class="kicker mb-2">CONTACT</div>
-            <h2 class="h4 fw-bold mb-1">Interested in a training session?</h2>
-            <p class="text-muted-2 mb-0">
-              I can prepare practical workshops for companies, students and teams.
-            </p>
+            <span class="eyebrow"><i class="bi bi-chat-dots"></i> <span data-i18n="nav.contact">Contacto</span></span>
+            <h2 data-i18n="tp.cta.title">¿Te interesa una sesión de formación?</h2>
+            <p data-i18n="tp.cta.text">Puedo preparar talleres prácticos para empresas, estudiantes y equipos.</p>
           </div>
-
-          <a class="btn btn-glow px-4" href="mailto:lupinheiro.dev@gmail.com">
-            Contact me <i class="bi bi-envelope ms-1"></i>
-          </a>
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-glow" href="training-digital-transformation.html#quote"><i class="bi bi-send"></i><span data-i18n="tp.cta.quote">Solicitar presupuesto</span></a>
+            <a class="btn btn-outline-glow" href="contact.html"><i class="bi bi-envelope"></i><span data-i18n="contact.cta">Escríbeme</span></a>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <footer class="py-4">
-    <div class="container text-center small text-muted-2">
-      © <span id="year"></span> Luciana Pinheiro
+  </main>
+
+  <footer class="footer">
+    <div class="container-xl d-flex flex-column flex-md-row gap-2 justify-content-between align-items-center">
+      <span>© <span id="year">2026</span> Luciana Pinheiro. <span data-i18n="footer.rights">Todos los derechos reservados.</span></span>
+      <span class="footer-built" data-i18n="footer.built">Hecho con HTML, CSS, Bootstrap y JavaScript vanilla.</span>
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) e.target.classList.add("show");
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
-  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="assets/js/pages/training.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
 </body>
 </html>

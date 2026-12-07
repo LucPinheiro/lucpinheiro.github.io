@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="es" class="has-subnav">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IoT y ESP32 · Luciana Pinheiro</title>
+  <meta name="description" content="Proyectos de Internet de las Cosas con ESP32 y sensores digitales, analógicos e I2C conectados a la nube: Arduino Cloud, Blynk, MQTT, alertas y automatización con relés.">
+  <meta name="keywords" content="Luciana Pinheiro, Odoo developer, Odoo consultant, Python, FastAPI, RAG, LLM, AI engineering, Spec-Driven Development, Data Analytics, Power BI, Machine Learning, Vigo">
+  <meta name="author" content="Luciana Pinheiro">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#050512">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="IoT y ESP32 · Luciana Pinheiro">
+  <meta property="og:description" content="Proyectos de Internet de las Cosas con ESP32 y sensores digitales, analógicos e I2C conectados a la nube: Arduino Cloud, Blynk, MQTT, alertas y automatización con relés.">
+  <meta property="og:image" content="https://lucpinheiro.github.io/assets/img/profile.jpg">
+  <meta property="og:url" content="https://lucpinheiro.github.io/iot.html">
+  <link rel="canonical" href="https://lucpinheiro.github.io/iot.html">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2320e3b2'/%3E%3Cstop offset='.5' stop-color='%232ea0ff'/%3E%3Cstop offset='1' stop-color='%236a5cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23050512'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='32' y='41' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23EAF0FF'%3ELP%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/styles.css" rel="stylesheet">
+</head>
+
+<body data-page="iot" class="page-iot">
+  <div class="noise" aria-hidden="true"></div>
+  <div class="fx" aria-hidden="true" style="--fx1:#ffb547;--fx2:#2ea0ff">
+    <span class="fx-orb fx-orb-1"></span>
+    <span class="fx-orb fx-orb-2"></span>
+    <span class="fx-orb fx-orb-3"></span>
+    <div class="fx-side fx-left"><i class="bi bi-broadcast"></i><i class="bi bi-cpu"></i><i class="bi bi-wifi"></i><i class="bi bi-thermometer-half"></i></div>
+    <div class="fx-side fx-right"><i class="bi bi-cloud"></i><i class="bi bi-reception-4"></i><i class="bi bi-diagram-2"></i><i class="bi bi-lightning-charge"></i></div>
+  </div>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Saltar al contenido</a>
+
+  <!-- ============ TOPBAR ============ -->
+  <header class="topbar" id="topbar">
+    <nav class="navbar navbar-expand-xl" aria-label="Main">
+      <div class="container-xl">
+        <a class="brand" href="index.html#home" aria-label="Luciana Pinheiro – Home">
+          <span class="brand-mark">LP</span>
+          <span class="brand-name">Luciana Pinheiro</span>
+        </a>
+
+        <button class="navbar-toggler icon-btn" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Menu">
+          <i class="bi bi-list"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html#home" data-i18n="nav.home">Inicio</a></li>
+
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="index.html#odoo" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-section="odoo" data-i18n="nav.odoo">Odoo</a>
+              <ul class="dropdown-menu dropdown-glass">
+                <li><a class="dropdown-item" href="index.html#odoo-consulting"><i class="bi bi-people"></i><span data-i18n="nav.odooConsulting">Consultoría</span></a></li>
+                <li><a class="dropdown-item" href="index.html#odoo-dev"><i class="bi bi-code-slash"></i><span data-i18n="nav.odooDev">Desarrollo</span></a></li>
+                <li><a class="dropdown-item" href="index.html#odoo-integrations"><i class="bi bi-diagram-3"></i><span data-i18n="nav.odooInt">Integraciones</span></a></li>
+                <li><a class="dropdown-item" href="index.html#odoo-addons"><i class="bi bi-boxes"></i><span data-i18n="nav.odooAddons">Portfolio de Addons</span></a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item item-page" href="odoo.html"><i class="bi bi-box-arrow-up-right"></i><span data-i18n="nav.odooFull">Portfolio Odoo completo</span></a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="index.html#ai" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-section="ai" data-i18n="nav.ai">IA y Automatización</a>
+              <ul class="dropdown-menu dropdown-glass">
+                <li><a class="dropdown-item" href="index.html#ai-eng"><i class="bi bi-cpu"></i><span data-i18n="nav.aiEng">Ingeniería IA y RAG/SDD</span></a></li>
+                <li><a class="dropdown-item" href="index.html#ai-agents"><i class="bi bi-robot"></i><span data-i18n="nav.aiAgents">Stack de Coding Agents</span></a></li>
+                <li><a class="dropdown-item" href="index.html#ai-cases"><i class="bi bi-lightning-charge"></i><span data-i18n="nav.aiCases">Casos de uso</span></a></li>
+                <li><a class="dropdown-item" href="ai.html#ai-security"><i class="bi bi-shield-lock"></i><span data-i18n="nav.aiSec">Ciberseguridad con IA</span></a></li>
+                <li><a class="dropdown-item" href="ai.html#ai-cib"><i class="bi bi-bank"></i><span data-i18n="nav.aiCib">Banca · CIB</span></a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item item-page" href="ai.html"><i class="bi bi-box-arrow-up-right"></i><span data-i18n="nav.aiFull">Página de IA y Automatización</span></a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="data.html" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-section="data" data-i18n="nav.data">Data y ML</a>
+              <ul class="dropdown-menu dropdown-glass">
+                <li><a class="dropdown-item" href="data.html#data-python"><i class="bi bi-filetype-py"></i><span data-i18n="nav.dataPy">Analítica con Python</span></a></li>
+                <li><a class="dropdown-item" href="data.html#data-bi"><i class="bi bi-bar-chart-line"></i><span>Power BI</span></a></li>
+                <li><a class="dropdown-item" href="data.html#data-ml"><i class="bi bi-graph-up-arrow"></i><span>Machine Learning</span></a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item item-page" href="data.html"><i class="bi bi-box-arrow-up-right"></i><span data-i18n="nav.dataFull">Página de Data y ML</span></a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="iot.html" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-section="iot">IoT · ESP32</a>
+              <ul class="dropdown-menu dropdown-glass">
+                <li><a class="dropdown-item" href="iot.html#iot-projects"><i class="bi bi-grid-1x2"></i><span data-i18n="nav.iotProjects">Proyectos ESP32</span></a></li>
+                <li><a class="dropdown-item" href="iot.html#iot-architecture"><i class="bi bi-diagram-3"></i><span data-i18n="nav.iotArch">Arquitectura IoT</span></a></li>
+                <li><a class="dropdown-item" href="iot.html#iot-stack"><i class="bi bi-cpu"></i><span data-i18n="nav.iotStack">Sensores y stack</span></a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item item-page" href="iot.html"><i class="bi bi-box-arrow-up-right"></i><span data-i18n="nav.iotFull">Página IoT completa</span></a></li>
+                <li><a class="dropdown-item item-page" href="training-iot-esp32.html"><i class="bi bi-easel"></i><span data-i18n="nav.iotCourse">Curso IoT con ESP32</span></a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="index.html#projects" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-section="projects" data-i18n="nav.projects">Proyectos</a>
+              <ul class="dropdown-menu dropdown-glass">
+                <li><a class="dropdown-item" href="index.html#projects"><i class="bi bi-grid-1x2"></i><span data-i18n="nav.projectsAll">Proyectos destacados</span></a></li>
+                <li><a class="dropdown-item" href="index.html#skills"><i class="bi bi-stack"></i><span>Tech Stack</span></a></li>
+                <li><a class="dropdown-item" href="index.html#creative"><i class="bi bi-palette"></i><span data-i18n="nav.creative">Diseño y Marketing</span></a></li>
+                <li><a class="dropdown-item" href="index.html#experience"><i class="bi bi-briefcase"></i><span data-i18n="nav.experience">Experiencia</span></a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="index.html#education" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-section="education" data-i18n="nav.education">Formación</a>
+              <ul class="dropdown-menu dropdown-menu-xl-end dropdown-glass dropdown-courses">
+                <li><a class="dropdown-item" href="index.html#education"><i class="bi bi-mortarboard"></i><span data-i18n="nav.eduAcademic">Formación académica</span></a></li>
+                <li><a class="dropdown-item" href="index.html#certifications"><i class="bi bi-patch-check"></i><span data-i18n="nav.certs">Certificaciones y cursos</span></a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><h6 class="dropdown-header" data-i18n="nav.trainerHead">Como formadora</h6></li>
+                <li><a class="dropdown-item" href="index.html#training"><i class="bi bi-person-video3"></i><span data-i18n="exp.trainTitle">Formación que imparto</span></a></li>
+                <li><a class="dropdown-item item-page" href="training.html"><i class="bi bi-easel"></i><span data-i18n="nav.trainingCatalog">Catálogo de formación</span></a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><h6 class="dropdown-header" data-i18n="nav.coursesHead">Cursos</h6></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-digital-transformation.html"><i class="bi bi-arrow-repeat"></i><span data-i18n="nav.trainingDT">Transformación digital</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-microsoft-365.html"><i class="bi bi-microsoft"></i><span data-i18n="nav.c.m365">Microsoft 365 y Copilot</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-ai-automation.html"><i class="bi bi-robot"></i><span data-i18n="nav.c.ai">IA y Automatización</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-odoo.html"><i class="bi bi-box-seam"></i><span data-i18n="nav.c.odoo">Odoo ERP</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-programming.html"><i class="bi bi-code-slash"></i><span data-i18n="nav.c.prog">Programación y Web</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-iot-esp32.html"><i class="bi bi-broadcast"></i><span data-i18n="nav.c.iot">IoT con ESP32</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-git-devops.html"><i class="bi bi-git"></i><span data-i18n="nav.c.dev">Git, DevOps y Docs</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-data-bi.html"><i class="bi bi-bar-chart-line"></i><span data-i18n="nav.c.data">Análisis de Datos y BI</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-marketing-seo.html"><i class="bi bi-megaphone"></i><span data-i18n="nav.c.mk">Marketing Digital y SEO</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-graphic-design.html"><i class="bi bi-palette"></i><span data-i18n="nav.c.ds">Diseño Gráfico y Adobe</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-video.html"><i class="bi bi-camera-video"></i><span data-i18n="nav.c.vd">Vídeo y Multimedia</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-google-workspace.html"><i class="bi bi-google"></i><span data-i18n="nav.c.gw">Google Workspace</span></a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="contact.html" data-section="contact" data-i18n="nav.contact">Contacto</a></li>
+          </ul>
+
+          <div class="topbar-actions">
+            <div class="dropdown lang-switch">
+              <button class="icon-btn lang-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" data-i18n-attr="aria-label|nav.lang" aria-label="Idioma">
+                <span class="lang-flag" id="currentLangFlag">🇪🇸</span>
+                <span class="lang-code" id="currentLangCode">ES</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end dropdown-glass" id="langMenu">
+                <li><button class="dropdown-item" type="button" data-lang="en"><span class="lang-flag">🇬🇧</span> English <span class="ms-auto lang-short">EN</span></button></li>
+                <li><button class="dropdown-item" type="button" data-lang="es"><span class="lang-flag">🇪🇸</span> Español <span class="ms-auto lang-short">ES</span></button></li>
+                <li><button class="dropdown-item" type="button" data-lang="pt"><span class="lang-flag">🇧🇷</span> Português <span class="ms-auto lang-short">PT</span></button></li>
+                <li><button class="dropdown-item" type="button" data-lang="fr"><span class="lang-flag">🇫🇷</span> Français <span class="ms-auto lang-short">FR</span></button></li>
+              </ul>
+            </div>
+            <a class="icon-btn" data-link="github" href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
+            <a class="icon-btn" data-link="linkedin" href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a class="icon-btn" href="mailto:lupinheiro.dev@gmail.com" aria-label="Email"><i class="bi bi-envelope"></i></a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <a class="floating-linkedin d-xl-none" data-link="linkedin" href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="page-hero section" id="top">
+      <div class="container-xl">
+        <nav class="crumbs reveal" aria-label="breadcrumb">
+          <a href="index.html#home" data-i18n="nav.home">Inicio</a><i class="bi bi-chevron-right"></i><span>IoT · ESP32</span>
+        </nav>
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-7 reveal">
+            <span class="eyebrow eyebrow-iot"><i class="bi bi-broadcast"></i> IoT · ESP32 · Cloud Sensors</span>
+            <h1 class="hero-title mt-3" data-i18n-html="iot.title">IoT y <span class="text-grad">ESP32</span></h1>
+            <p class="lead hero-lead" data-i18n="iot.lead">Proyectos de Internet de las Cosas con microcontroladores ESP32 y sensores digitales, analógicos e I2C conectados a la nube: monitorización ambiental, alertas de presencia, cuidado de plantas, calidad del aire y automatización con relés controlada desde Arduino Cloud / Blynk.</p>
+            <div class="hero-points">
+              <span class="badge-soft"><i class="bi bi-cpu"></i> ESP32</span><span class="badge-soft"><i class="bi bi-thermometer-half"></i> <span data-i18n="iot.pt.sensors">Sensores</span></span><span class="badge-soft"><i class="bi bi-wifi"></i> WiFi · MQTT</span><span class="badge-soft"><i class="bi bi-cloud-arrow-up"></i> Arduino Cloud · Blynk</span><span class="badge-soft"><i class="bi bi-toggle-on"></i> <span data-i18n="iot.pt.auto">Automatización</span></span>
+            </div>
+            <div class="hero-ctas">
+              <a class="btn btn-glow" href="#iot-projects"><i class="bi bi-grid-1x2"></i><span data-i18n="iot.ctaProjects">Ver proyectos IoT</span></a>
+              <a class="btn btn-outline-glow" data-repo="esp32-cloud-sensors-portfolio" href="#" target="_blank" rel="noopener"><i class="bi bi-github"></i><span data-i18n="common.github">Ver en GitHub</span></a>
+            </div>
+          </div>
+          <div class="col-lg-5 reveal">
+            <div class="mini-card glow-card">
+              <h3 class="mt-0" data-i18n="ap.applyTitle">Qué aplico</h3>
+              <ul class="check-list" data-i18n-html="iot.applyList">
+                <li>Programación de ESP32 en C++ y MicroPython.</li>
+                <li>Lectura y calibración de sensores digitales, analógicos e I2C.</li>
+                <li>Telemetría WiFi con HTTP/REST y MQTT.</li>
+                <li>Dashboards, gráficas históricas y alertas push.</li>
+                <li>Control remoto de actuadores y automatización por reglas.</li>
+                <li>Documentación replicable en GitHub.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="page-subnav" aria-label="IoT">
+      <div class="container-xl">
+        <a href="#iot-projects" data-i18n="nav.projects">Proyectos</a>
+        <a href="#iot-architecture" data-i18n="iot.navArch">Arquitectura</a>
+        <a href="#iot-stack" data-i18n="iot.navStack">Sensores y stack</a>
+        <a href="#iot-learning" data-i18n="ap.navLearn">Formación</a>
+      </div>
+    </nav>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section" id="iot-projects">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i class="bi bi-grid-1x2"></i> ESP32 Cloud Sensors Portfolio</span>
+          <h2 class="section-title" data-i18n="iot.proj.title">Hoja de ruta de proyectos IoT</h2>
+          <p class="section-intro" data-i18n="iot.proj.intro">Colección progresiva de proyectos que documenta mi evolución en sistemas embebidos conectados: desde la lectura básica de variables ambientales hasta la automatización bidireccional y las alertas instantáneas.</p>
+        </header>
+        <div class="row g-3 g-lg-4">
+          <div class="col-lg-6 reveal">
+            <article class="feature-card glow-card h-100">
+              <div class="d-flex flex-wrap gap-2 align-items-center">
+                <span class="iot-num">01</span>
+                <span class="iot-status wip"><i class="bi bi-hourglass-split"></i> <span data-i18n="iot.st.wip">En progreso</span></span>
+              </div>
+              <h3 class="mt-3"><i class="bi bi-thermometer-half"></i> ClimaLab ESP32</h3>
+              <p data-i18n="iot.p1">Estación meteorológica con ESP32 y sensor DHT11 / DHT22 que mide temperatura y humedad en tiempo real y envía los datos por WiFi a un dashboard en la nube.</p>
+              <ul class="check-list mb-4" data-i18n-html="iot.p1.list"><li>Actualización automática cada 5 segundos en el móvil y el navegador.</li><li>Gráficas históricas de las variaciones a lo largo del día.</li><li>Alertas push al superar 30 °C o bajar del 30 % de humedad.</li><li>Pinout documentado: DATA en GPIO 4, alimentación a 3,3 V.</li></ul>
+              <div class="chip-row mb-4"><span class="badge-soft">ESP32 DevKit V1</span><span class="badge-soft">DHT11 / DHT22</span><span class="badge-soft">WiFi</span><span class="badge-soft">Arduino Cloud</span><span class="badge-soft">Blynk</span></div>
+              <a class="btn btn-glow" data-repo="https://github.com/LucPinheiro/esp32-cloud-sensors-portfolio/tree/main/01-ClimaLab-ESP32" href="#" target="_blank" rel="noopener"><i class="bi bi-github"></i><span>ClimaLab ESP32</span></a>
+            </article>
+          </div>
+          <div class="col-lg-6">
+            <div class="row g-3 g-lg-4">
+              <div class="col-md-6 reveal">
+                <article class="mini-card glow-card h-100">
+                  <div class="d-flex flex-wrap gap-2 align-items-center"><span class="iot-num">02</span><span class="iot-status"><span data-i18n="iot.st.todo">Pendiente</span></span></div>
+                  <h3><i class="bi bi-person-bounding-box"></i> AlertaPresencia IoT</h3>
+                  <p data-i18n="iot.p2">Sensor PIR HC-SR501 y sensor magnético de puerta: lectura por eventos, interrupciones y notificaciones push en tiempo real.</p>
+                  <div class="chip-row"><span class="badge-soft">PIR</span><span class="badge-soft" data-i18n="iot.tag.irq">Interrupciones</span><span class="badge-soft">Push</span></div>
+                </article>
+              </div>
+              <div class="col-md-6 reveal">
+                <article class="mini-card glow-card h-100">
+                  <div class="d-flex flex-wrap gap-2 align-items-center"><span class="iot-num">03</span><span class="iot-status"><span data-i18n="iot.st.todo">Pendiente</span></span></div>
+                  <h3><i class="bi bi-flower1"></i> PlantCare ESP32</h3>
+                  <p data-i18n="iot.p3">Humedad de suelo capacitiva y fotorresistencia (LDR): entradas analógicas ADC1, calibración y conversión a porcentajes.</p>
+                  <div class="chip-row"><span class="badge-soft">ADC1</span><span class="badge-soft">LDR</span><span class="badge-soft" data-i18n="iot.tag.cal">Calibración</span></div>
+                </article>
+              </div>
+              <div class="col-md-6 reveal">
+                <article class="mini-card glow-card h-100">
+                  <div class="d-flex flex-wrap gap-2 align-items-center"><span class="iot-num">04</span><span class="iot-status"><span data-i18n="iot.st.todo">Pendiente</span></span></div>
+                  <h3><i class="bi bi-wind"></i> EcoAir Quality</h3>
+                  <p data-i18n="iot.p4">Sensor barométrico BME280 y sensor de gases MQ-135: bus I2C, integración multisensor y umbrales de alarma.</p>
+                  <div class="chip-row"><span class="badge-soft">I2C</span><span class="badge-soft">BME280</span><span class="badge-soft">MQ-135</span></div>
+                </article>
+              </div>
+              <div class="col-md-6 reveal">
+                <article class="mini-card glow-card h-100">
+                  <div class="d-flex flex-wrap gap-2 align-items-center"><span class="iot-num">05</span><span class="iot-status"><span data-i18n="iot.st.todo">Pendiente</span></span></div>
+                  <h3><i class="bi bi-toggle-on"></i> SmartRelay Automation</h3>
+                  <p data-i18n="iot.p5">DHT11 y módulo relé: control bidireccional desde la nube, automatización por reglas y control manual.</p>
+                  <div class="chip-row"><span class="badge-soft" data-i18n="iot.tag.relay">Relé</span><span class="badge-soft" data-i18n="iot.tag.rules">Reglas</span><span class="badge-soft">Cloud</span></div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row g-3 g-lg-4 mt-1">
+          <div class="col-12 reveal">
+            <article class="feature-card glow-card h-100">
+              <span class="eyebrow"><i class="bi bi-robot"></i> <span data-i18n="iot.bots.eyebrow">IA + IoT</span></span>
+              <h3 class="mt-2"><i class="bi bi-chat-left-dots"></i> <span data-i18n="iot.bots.title">Bots con IA que reaccionan al mundo físico</span></h3>
+              <p data-i18n="iot.bots.p">El ESP32 no solo mide: dispara acciones. En mi portafolio de bots conversacionales, un ESP32 con sensores DHT22/BME280 detecta anomalías (cadena de frío, línea de producción), abre incidencias en Odoo y envía alertas con botones por WhatsApp o Telegram vía MQTT/HTTP. Un bot watchdog con LEDs físicos vigila servidores y permite reiniciar servicios por SSH/Docker desde el chat.</p>
+              <div class="chip-row mb-4"><span class="badge-soft">ESP32</span><span class="badge-soft">DHT22 / BME280</span><span class="badge-soft">MQTT</span><span class="badge-soft">FastAPI</span><span class="badge-soft">WhatsApp / Telegram</span><span class="badge-soft">Odoo</span></div>
+              <a class="btn btn-glow" data-repo="ai-messaging-bots-portfolio" href="#" target="_blank" rel="noopener"><i class="bi bi-github"></i><span>AI Messaging Bots</span></a>
+            </article>
+          </div>
+        </div>
+        <div class="section-cta"><a class="btn btn-outline-glow" data-repo="esp32-cloud-sensors-portfolio" href="#" target="_blank" rel="noopener"><i class="bi bi-github"></i><span data-i18n="iot.repoCta">Ver el repositorio completo</span></a></div>
+      </div>
+    </section>
+
+    <!-- ============ ARCHITECTURE ============ -->
+    <section class="section section-alt" id="iot-architecture">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i class="bi bi-diagram-3"></i> <span data-i18n="iot.arch.eyebrow">Cómo funciona</span></span>
+          <h2 class="section-title" data-i18n="iot.arch.title">Del sensor a la nube y de vuelta al dispositivo</h2>
+          <p class="section-intro" data-i18n="iot.arch.intro">Todos los proyectos siguen el mismo flujo: el ESP32 lee los sensores, envía la telemetría por WiFi a la plataforma cloud y recibe órdenes para actuar sobre el mundo físico.</p>
+        </header>
+        <div class="sdd glow-card reveal">
+          <ol class="sdd-flow">
+            <li><span class="sdd-num">1</span><i class="bi bi-thermometer-half"></i><span data-i18n="iot.f1">Sensor</span></li>
+            <li><span class="sdd-num">2</span><i class="bi bi-cpu"></i><span>ESP32</span></li>
+            <li><span class="sdd-num">3</span><i class="bi bi-wifi"></i><span>WiFi · MQTT</span></li>
+            <li><span class="sdd-num">4</span><i class="bi bi-cloud-arrow-up"></i><span>Cloud IoT</span></li>
+            <li><span class="sdd-num">5</span><i class="bi bi-phone"></i><span data-i18n="iot.f5">Dashboard y alertas</span></li>
+            <li><span class="sdd-num">6</span><i class="bi bi-toggle-on"></i><span data-i18n="iot.f6">Actuador</span></li>
+          </ol>
+        </div>
+        <div class="row g-3 g-lg-4 mt-1">
+          <div class="col-md-6 col-xl-3 reveal"><article class="concept-card glow-card">
+            <span class="concept-tag text-grad" data-i18n="iot.c1t">Digital</span>
+            <p data-i18n="iot.c1">Lecturas de sensores como DHT11/DHT22 y PIR, con protocolos de un hilo y detección por eventos.</p>
+          </article></div>
+          <div class="col-md-6 col-xl-3 reveal"><article class="concept-card glow-card">
+            <span class="concept-tag text-grad" data-i18n="iot.c2t">Analógico</span>
+            <p data-i18n="iot.c2">Entradas ADC1 del ESP32, calibración de rangos y conversión a valores útiles como porcentajes.</p>
+          </article></div>
+          <div class="col-md-6 col-xl-3 reveal"><article class="concept-card glow-card">
+            <span class="concept-tag text-grad">I2C</span>
+            <p data-i18n="iot.c3">Bus de comunicación para integrar varios sensores (BME280) con solo dos cables de datos.</p>
+          </article></div>
+          <div class="col-md-6 col-xl-3 reveal"><article class="concept-card glow-card">
+            <span class="concept-tag text-grad">Cloud</span>
+            <p data-i18n="iot.c4">Arduino Cloud y Blynk IoT para dashboards, históricos, notificaciones y control remoto.</p>
+          </article></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STACK ============ -->
+    <section class="section" id="iot-stack">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i class="bi bi-stack"></i> IoT Tech Stack</span>
+          <h2 class="section-title" data-i18n="iot.stack.title">Hardware, software y plataformas</h2>
+          <p class="section-intro" data-i18n="iot.stack.intro">Componentes, entornos y protocolos que uso en los proyectos IoT.</p>
+        </header>
+
+        <div class="tool-group reveal">
+          <h3><i class="bi bi-cpu text-grad"></i> <span data-i18n="iot.stack.g1">Microcontrolador y sensores</span></h3>
+          <div class="tool-grid">
+            <div class="tool-card"><i class="bi bi-cpu"></i><div><strong>ESP32 DevKit V1</strong><small data-i18n="iot.t.mcu">Dual-core · WiFi · Bluetooth</small></div></div>
+            <div class="tool-card"><i class="bi bi-thermometer-half"></i><div><strong>DHT11 / DHT22</strong><small data-i18n="iot.t.dht">Temperatura y humedad</small></div></div>
+            <div class="tool-card"><i class="bi bi-person-bounding-box"></i><div><strong>PIR HC-SR501</strong><small data-i18n="iot.t.pir">Movimiento</small></div></div>
+            <div class="tool-card"><i class="bi bi-door-closed"></i><div><strong data-i18n="iot.t.reedT">Sensor magnético</strong><small data-i18n="iot.t.reed">Apertura de puertas</small></div></div>
+            <div class="tool-card"><i class="bi bi-droplet"></i><div><strong data-i18n="iot.t.soilT">Humedad de suelo</strong><small data-i18n="iot.t.soil">Capacitivo · analógico</small></div></div>
+            <div class="tool-card"><i class="bi bi-brightness-high"></i><div><strong>LDR</strong><small data-i18n="iot.t.ldr">Nivel de luz</small></div></div>
+            <div class="tool-card"><i class="bi bi-speedometer2"></i><div><strong>BME280</strong><small data-i18n="iot.t.bme">Presión, temperatura y humedad · I2C</small></div></div>
+            <div class="tool-card"><i class="bi bi-wind"></i><div><strong>MQ-135</strong><small data-i18n="iot.t.mq">Gases y calidad del aire</small></div></div>
+            <div class="tool-card"><i class="bi bi-toggle-on"></i><div><strong data-i18n="iot.t.relayT">Módulo relé</strong><small data-i18n="iot.t.relay">Control de cargas</small></div></div>
+          </div>
+        </div>
+
+        <div class="tool-group reveal">
+          <h3><i class="bi bi-code-slash"></i> <span data-i18n="iot.stack.g2">Lenguajes y entornos</span></h3>
+          <div class="tool-grid">
+            <div class="tool-card"><i class="bi bi-braces"></i><div><strong>C++</strong><small>Arduino framework</small></div></div>
+            <div class="tool-card"><i class="bi bi-filetype-py"></i><div><strong>MicroPython</strong><small data-i18n="iot.t.mpy">Python para microcontroladores</small></div></div>
+            <div class="tool-card"><i class="bi bi-code-square"></i><div><strong>Arduino IDE</strong><small>IDE</small></div></div>
+            <div class="tool-card"><i class="bi bi-boxes"></i><div><strong>PlatformIO</strong><small data-i18n="iot.t.pio">Build y librerías</small></div></div>
+            <div class="tool-card"><i class="bi bi-github"></i><div><strong>Git · GitHub</strong><small data-i18n="iot.t.docs">Código y documentación</small></div></div>
+          </div>
+        </div>
+
+        <div class="tool-group reveal">
+          <h3><i class="bi bi-cloud-arrow-up"></i> <span data-i18n="iot.stack.g3">Cloud y protocolos</span></h3>
+          <div class="tool-grid">
+            <div class="tool-card"><i class="bi bi-cloud"></i><div><strong>Arduino Cloud</strong><small data-i18n="iot.t.cloud">Plataforma IoT</small></div></div>
+            <div class="tool-card"><i class="bi bi-phone"></i><div><strong>Blynk IoT</strong><small data-i18n="iot.t.blynk">App móvil y dashboards</small></div></div>
+            <div class="tool-card"><i class="bi bi-wifi"></i><div><strong>WiFi · HTTP/REST</strong><small data-i18n="iot.t.http">Envío de telemetría</small></div></div>
+            <div class="tool-card"><i class="bi bi-arrow-left-right"></i><div><strong>MQTT</strong><small data-i18n="iot.t.mqtt">Mensajería publish/subscribe</small></div></div>
+            <div class="tool-card"><i class="bi bi-diagram-2"></i><div><strong>I2C · One-Wire</strong><small data-i18n="iot.t.bus">Buses de sensores</small></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LEARNING ============ -->
+    <section class="section section-alt" id="iot-learning">
+      <div class="container-xl">
+        <div class="feature-card glow-card reveal">
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-7">
+              <span class="eyebrow"><i class="bi bi-easel"></i> <span data-i18n="nav.trainerHead">Como formadora</span></span>
+              <h3 data-i18n="nav.c.iot">IoT con ESP32</h3>
+              <p data-i18n="iot.learn.text">Curso práctico basado en estos cinco proyectos: programar el ESP32, conectar y calibrar sensores, enviar datos a la nube y automatizar dispositivos con alertas en tiempo real.</p>
+              <div class="chip-row"><span class="badge-soft">ESP32</span><span class="badge-soft" data-i18n="iot.pt.sensors">Sensores</span><span class="badge-soft">Arduino Cloud</span><span class="badge-soft">Blynk</span><span class="badge-soft" data-i18n="iot.pt.auto">Automatización</span></div>
+            </div>
+            <div class="col-lg-5 d-flex flex-wrap gap-2 justify-content-lg-end">
+              <a class="btn btn-glow" href="training-iot-esp32.html"><i class="bi bi-box-arrow-up-right"></i><span data-i18n="tp.dts.cta">Ver el curso completo</span></a>
+              <a class="btn btn-outline-glow" href="training.html"><i class="bi bi-journal-richtext"></i><span data-i18n="exp.trainCta">Ver catálogo de formación</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-band glow-card mt-5 reveal">
+          <div>
+            <span class="eyebrow"><i class="bi bi-chat-dots"></i> <span data-i18n="nav.contact">Contacto</span></span>
+            <h2 data-i18n="iot.cta.title">¿Tienes una idea de proyecto IoT?</h2>
+            <p data-i18n="iot.cta.text">Puedo ayudarte a prototipar soluciones de monitorización y automatización con ESP32, sensores y plataformas en la nube.</p>
+          </div>
+          <a class="btn btn-glow" href="contact.html"><i class="bi bi-envelope"></i><span data-i18n="contact.cta">Escríbeme</span></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container-xl d-flex flex-column flex-md-row gap-2 justify-content-between align-items-center">
+      <span>© <span id="year">2026</span> Luciana Pinheiro. <span data-i18n="footer.rights">Todos los derechos reservados.</span></span>
+      <span class="footer-built" data-i18n="footer.built">Hecho con HTML, CSS, Bootstrap y JavaScript vanilla.</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="assets/js/pages/iot.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

@@ -1,99 +1,656 @@
 <!doctype html>
-<html lang="en" data-bs-theme="dark">
+<html lang="es" class="has-subnav">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>LP · Tech · Odoo</title>
-  <link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IA y Automatización · Luciana Pinheiro</title>
+  <meta name="description" content="Ingeniería de software asistida por IA, agentes, RAG, MCP, Spec-Driven Development y automatización con n8n, Make y Power Automate.">
+  <meta name="keywords" content="Luciana Pinheiro, Odoo developer, Odoo consultant, Python, FastAPI, RAG, LLM, AI engineering, Spec-Driven Development, Data Analytics, Power BI, Machine Learning, Vigo">
+  <meta name="author" content="Luciana Pinheiro">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#050512">
+  <script>document.documentElement.classList.add('js');</script>
 
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="IA y Automatización · Luciana Pinheiro">
+  <meta property="og:description" content="Ingeniería de software asistida por IA, agentes, RAG, MCP, Spec-Driven Development y automatización con n8n, Make y Power Automate.">
+  <meta property="og:image" content="https://lucpinheiro.github.io/assets/img/profile.jpg">
+  <meta property="og:url" content="https://lucpinheiro.github.io/ai.html">
+  <link rel="canonical" href="https://lucpinheiro.github.io/ai.html">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2320e3b2'/%3E%3Cstop offset='.5' stop-color='%232ea0ff'/%3E%3Cstop offset='1' stop-color='%236a5cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23050512'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='32' y='41' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23EAF0FF'%3ELP%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="assets/css/styles.css" rel="stylesheet">
 </head>
 
-<body>
-  <div class="noise"></div>
+<body data-page="ai" class="page-ai">
+  <div class="noise" aria-hidden="true"></div>
+  <div class="fx" aria-hidden="true">
+    <span class="fx-orb fx-orb-1"></span>
+    <span class="fx-orb fx-orb-2"></span>
+    <span class="fx-orb fx-orb-3"></span>
+    <div class="fx-side fx-left"><i class="bi bi-cpu"></i><i class="bi bi-robot"></i><i class="bi bi-braces"></i><i class="bi bi-chat-dots"></i></div>
+    <div class="fx-side fx-right"><i class="bi bi-diagram-3"></i><i class="bi bi-stars"></i><i class="bi bi-lightning-charge"></i><i class="bi bi-code-square"></i></div>
+  </div>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Saltar al contenido</a>
 
-  <nav class="navbar navbar-expand-lg topbar sticky-top">
-    <div class="container py-2">
-      <a class="navbar-brand fw-bold text-white" href="index.html#home">LP</a>
-      <div class="ms-auto d-flex gap-2">
-        <a class="btn btn-outline-glow btn-sm" href="tech.html">
-          <i class="bi bi-arrow-left me-1"></i> Back to tech
+  <!-- ============ TOPBAR ============ -->
+  <header class="topbar" id="topbar">
+    <nav class="navbar navbar-expand-xl" aria-label="Main">
+      <div class="container-xl">
+        <a class="brand" href="index.html#home" aria-label="Luciana Pinheiro – Home">
+          <span class="brand-mark">LP</span>
+          <span class="brand-name">Luciana Pinheiro</span>
         </a>
-        <a class="btn btn-outline-glow btn-sm" href="index.html#projects">
-          <i class="bi bi-grid me-1"></i> Projects
-        </a>
+
+        <button class="navbar-toggler icon-btn" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Menu">
+          <i class="bi bi-list"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html#home" data-i18n="nav.home">Inicio</a></li>
+
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="index.html#odoo" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-section="odoo" data-i18n="nav.odoo">Odoo</a>
+              <ul class="dropdown-menu dropdown-glass">
+                <li><a class="dropdown-item" href="index.html#odoo-consulting"><i class="bi bi-people"></i><span data-i18n="nav.odooConsulting">Consultoría</span></a></li>
+                <li><a class="dropdown-item" href="index.html#odoo-dev"><i class="bi bi-code-slash"></i><span data-i18n="nav.odooDev">Desarrollo</span></a></li>
+                <li><a class="dropdown-item" href="index.html#odoo-integrations"><i class="bi bi-diagram-3"></i><span data-i18n="nav.odooInt">Integraciones</span></a></li>
+                <li><a class="dropdown-item" href="index.html#odoo-addons"><i class="bi bi-boxes"></i><span data-i18n="nav.odooAddons">Portfolio de Addons</span></a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item item-page" href="odoo.html"><i class="bi bi-box-arrow-up-right"></i><span data-i18n="nav.odooFull">Portfolio Odoo completo</span></a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="index.html#ai" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-section="ai" data-i18n="nav.ai">IA y Automatización</a>
+              <ul class="dropdown-menu dropdown-glass">
+                <li><a class="dropdown-item" href="index.html#ai-eng"><i class="bi bi-cpu"></i><span data-i18n="nav.aiEng">Ingeniería IA y RAG/SDD</span></a></li>
+                <li><a class="dropdown-item" href="index.html#ai-agents"><i class="bi bi-robot"></i><span data-i18n="nav.aiAgents">Stack de Coding Agents</span></a></li>
+                <li><a class="dropdown-item" href="index.html#ai-cases"><i class="bi bi-lightning-charge"></i><span data-i18n="nav.aiCases">Casos de uso</span></a></li>
+                <li><a class="dropdown-item" href="ai.html#ai-security"><i class="bi bi-shield-lock"></i><span data-i18n="nav.aiSec">Ciberseguridad con IA</span></a></li>
+                <li><a class="dropdown-item" href="ai.html#ai-cib"><i class="bi bi-bank"></i><span data-i18n="nav.aiCib">Banca · CIB</span></a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item item-page" href="ai.html"><i class="bi bi-box-arrow-up-right"></i><span data-i18n="nav.aiFull">Página de IA y Automatización</span></a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="data.html" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-section="data" data-i18n="nav.data">Data y ML</a>
+              <ul class="dropdown-menu dropdown-glass">
+                <li><a class="dropdown-item" href="data.html#data-python"><i class="bi bi-filetype-py"></i><span data-i18n="nav.dataPy">Analítica con Python</span></a></li>
+                <li><a class="dropdown-item" href="data.html#data-bi"><i class="bi bi-bar-chart-line"></i><span>Power BI</span></a></li>
+                <li><a class="dropdown-item" href="data.html#data-ml"><i class="bi bi-graph-up-arrow"></i><span>Machine Learning</span></a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item item-page" href="data.html"><i class="bi bi-box-arrow-up-right"></i><span data-i18n="nav.dataFull">Página de Data y ML</span></a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="iot.html" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-section="iot">IoT · ESP32</a>
+              <ul class="dropdown-menu dropdown-glass">
+                <li><a class="dropdown-item" href="iot.html#iot-projects"><i class="bi bi-grid-1x2"></i><span data-i18n="nav.iotProjects">Proyectos ESP32</span></a></li>
+                <li><a class="dropdown-item" href="iot.html#iot-architecture"><i class="bi bi-diagram-3"></i><span data-i18n="nav.iotArch">Arquitectura IoT</span></a></li>
+                <li><a class="dropdown-item" href="iot.html#iot-stack"><i class="bi bi-cpu"></i><span data-i18n="nav.iotStack">Sensores y stack</span></a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item item-page" href="iot.html"><i class="bi bi-box-arrow-up-right"></i><span data-i18n="nav.iotFull">Página IoT completa</span></a></li>
+                <li><a class="dropdown-item item-page" href="training-iot-esp32.html"><i class="bi bi-easel"></i><span data-i18n="nav.iotCourse">Curso IoT con ESP32</span></a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="index.html#projects" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-section="projects" data-i18n="nav.projects">Proyectos</a>
+              <ul class="dropdown-menu dropdown-glass">
+                <li><a class="dropdown-item" href="index.html#projects"><i class="bi bi-grid-1x2"></i><span data-i18n="nav.projectsAll">Proyectos destacados</span></a></li>
+                <li><a class="dropdown-item" href="index.html#skills"><i class="bi bi-stack"></i><span>Tech Stack</span></a></li>
+                <li><a class="dropdown-item" href="index.html#creative"><i class="bi bi-palette"></i><span data-i18n="nav.creative">Diseño y Marketing</span></a></li>
+                <li><a class="dropdown-item" href="index.html#experience"><i class="bi bi-briefcase"></i><span data-i18n="nav.experience">Experiencia</span></a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="index.html#education" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-section="education" data-i18n="nav.education">Formación</a>
+              <ul class="dropdown-menu dropdown-menu-xl-end dropdown-glass dropdown-courses">
+                <li><a class="dropdown-item" href="index.html#education"><i class="bi bi-mortarboard"></i><span data-i18n="nav.eduAcademic">Formación académica</span></a></li>
+                <li><a class="dropdown-item" href="index.html#certifications"><i class="bi bi-patch-check"></i><span data-i18n="nav.certs">Certificaciones y cursos</span></a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><h6 class="dropdown-header" data-i18n="nav.trainerHead">Como formadora</h6></li>
+                <li><a class="dropdown-item" href="index.html#training"><i class="bi bi-person-video3"></i><span data-i18n="exp.trainTitle">Formación que imparto</span></a></li>
+                <li><a class="dropdown-item item-page" href="training.html"><i class="bi bi-easel"></i><span data-i18n="nav.trainingCatalog">Catálogo de formación</span></a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><h6 class="dropdown-header" data-i18n="nav.coursesHead">Cursos</h6></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-digital-transformation.html"><i class="bi bi-arrow-repeat"></i><span data-i18n="nav.trainingDT">Transformación digital</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-microsoft-365.html"><i class="bi bi-microsoft"></i><span data-i18n="nav.c.m365">Microsoft 365 y Copilot</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-ai-automation.html"><i class="bi bi-robot"></i><span data-i18n="nav.c.ai">IA y Automatización</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-odoo.html"><i class="bi bi-box-seam"></i><span data-i18n="nav.c.odoo">Odoo ERP</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-programming.html"><i class="bi bi-code-slash"></i><span data-i18n="nav.c.prog">Programación y Web</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-iot-esp32.html"><i class="bi bi-broadcast"></i><span data-i18n="nav.c.iot">IoT con ESP32</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-git-devops.html"><i class="bi bi-git"></i><span data-i18n="nav.c.dev">Git, DevOps y Docs</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-data-bi.html"><i class="bi bi-bar-chart-line"></i><span data-i18n="nav.c.data">Análisis de Datos y BI</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-marketing-seo.html"><i class="bi bi-megaphone"></i><span data-i18n="nav.c.mk">Marketing Digital y SEO</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-graphic-design.html"><i class="bi bi-palette"></i><span data-i18n="nav.c.ds">Diseño Gráfico y Adobe</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-video.html"><i class="bi bi-camera-video"></i><span data-i18n="nav.c.vd">Vídeo y Multimedia</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-google-workspace.html"><i class="bi bi-google"></i><span data-i18n="nav.c.gw">Google Workspace</span></a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="contact.html" data-section="contact" data-i18n="nav.contact">Contacto</a></li>
+          </ul>
+
+          <div class="topbar-actions">
+            <div class="dropdown lang-switch">
+              <button class="icon-btn lang-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" data-i18n-attr="aria-label|nav.lang" aria-label="Idioma">
+                <span class="lang-flag" id="currentLangFlag">🇪🇸</span>
+                <span class="lang-code" id="currentLangCode">ES</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end dropdown-glass" id="langMenu">
+                <li><button class="dropdown-item" type="button" data-lang="en"><span class="lang-flag">🇬🇧</span> English <span class="ms-auto lang-short">EN</span></button></li>
+                <li><button class="dropdown-item" type="button" data-lang="es"><span class="lang-flag">🇪🇸</span> Español <span class="ms-auto lang-short">ES</span></button></li>
+                <li><button class="dropdown-item" type="button" data-lang="pt"><span class="lang-flag">🇧🇷</span> Português <span class="ms-auto lang-short">PT</span></button></li>
+                <li><button class="dropdown-item" type="button" data-lang="fr"><span class="lang-flag">🇫🇷</span> Français <span class="ms-auto lang-short">FR</span></button></li>
+              </ul>
+            </div>
+            <a class="icon-btn" data-link="github" href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
+            <a class="icon-btn" data-link="linkedin" href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a class="icon-btn" href="mailto:lupinheiro.dev@gmail.com" aria-label="Email"><i class="bi bi-envelope"></i></a>
+          </div>
+        </div>
       </div>
-    </div>
-  </nav>
+    </nav>
+  </header>
 
-  <main>
-    <section class="section">
-      <div class="container">
-        <div class="reveal mb-3">
-          <div class="kicker mb-2">TECHNOLOGY</div>
-          <h1 class="display-5 fw-black display-tight mb-2">Odoo (ERP)</h1>
-          <p class="text-muted-2 mb-0">
-            What I build in Odoo: custom modules, OWL UI, integrations, migrations, reporting.
-          </p>
+  <a class="floating-linkedin d-xl-none" data-link="linkedin" href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="page-hero section" id="top">
+      <div class="container-xl">
+        <nav class="crumbs reveal" aria-label="breadcrumb">
+          <a href="index.html#home" data-i18n="nav.home">Inicio</a><i class="bi bi-chevron-right"></i><span data-i18n="nav.ai">IA y Automatización</span>
+        </nav>
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-7 reveal">
+            <span class="eyebrow"><i class="bi bi-stars"></i> AI Software Engineering · Agents · Automation</span>
+            <h1 class="hero-title mt-3" data-i18n-html="ap.title">IA y <span class="text-grad">Automatización</span></h1>
+            <p class="lead hero-lead" data-i18n="ap.lead">Uso herramientas de desarrollo AI-first, LLMs, agentes de código y flujos de automatización para construir más rápido, documentar mejor y reducir el trabajo repetitivo en software y procesos de negocio.</p>
+            <div class="hero-points">
+              <span class="badge-soft"><i class="bi bi-code-square"></i> AI IDEs</span><span class="badge-soft"><i class="bi bi-robot"></i> Coding Agents</span><span class="badge-soft"><i class="bi bi-chat-dots"></i> LLMs</span><span class="badge-soft"><i class="bi bi-lightning-charge"></i> n8n &amp; Workflows</span><span class="badge-soft"><i class="bi bi-diagram-3"></i> RAG · MCP · SDD</span><span class="badge-soft"><i class="bi bi-emoji-smile"></i> Hugging Face</span>
+            </div>
+            <div class="hero-ctas">
+              <a class="btn btn-glow" href="#ai-projects"><i class="bi bi-grid-1x2"></i><span data-i18n="ap.ctaProjects">Ver proyectos de IA</span></a>
+              <a class="btn btn-outline-glow" href="#ai-engineering"><i class="bi bi-cpu"></i><span data-i18n="ap.ctaEng">Ingeniería IA</span></a>
+            </div>
+          </div>
+          <div class="col-lg-5 reveal">
+            <div class="mini-card glow-card">
+              <h3 class="mt-0" data-i18n="ap.applyTitle">Qué aplico</h3>
+              <ul class="check-list" data-i18n-html="ap.applyList">
+                <li>Desarrollo de software asistido por IA.</li>
+                <li>Prompt engineering y gestión de contexto.</li>
+                <li>RAG y flujos de conocimiento.</li>
+                <li>MCP y herramientas para agentes de IA.</li>
+                <li>Automatización con n8n, Make y Power Automate.</li>
+                <li>Apps de IA generativa y proyectos en Hugging Face.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="page-subnav" aria-label="AI">
+      <div class="container-xl">
+        <a href="#ai-projects" data-i18n="nav.projects">Proyectos</a>
+        <a href="#ai-bots" data-i18n="ab.nav">Bots IA</a>
+        <a href="#ai-cib" data-i18n="cib.nav">Banca · CIB</a>
+        <a href="#ai-engineering" data-i18n="ap.navEng">Ingeniería</a>
+        <a href="#ai-workflows" data-i18n="nav.aiCases">Casos de uso</a>
+        <a href="#ai-stack">Stack</a>
+        <a href="#ai-security" data-i18n="sec.nav">Ciberseguridad</a>
+        <a href="#ai-learning" data-i18n="ap.navLearn">Formación</a>
+      </div>
+    </nav>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section" id="ai-projects">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i class="bi bi-grid-1x2"></i> <span data-i18n="ap.proj.eyebrow">Proyectos de IA</span></span>
+          <h2 class="section-title" data-i18n="ap.proj.title">Portfolio de IA y dirección de proyectos</h2>
+          <p class="section-intro" data-i18n="ap.proj.intro">Proyectos que muestran ingeniería de IA aplicada con Python, FastAPI, automatización, datos y valor de negocio.</p>
+        </header>
+        <div class="row g-3 g-lg-4">
+          <div class="col-lg-6 reveal">
+            <article class="feature-card glow-card h-100">
+              <span class="eyebrow"><i class="bi bi-star"></i> <span data-i18n="ap.proj.featured">Proyecto destacado</span></span>
+              <h3><i class="bi bi-chat-dots"></i> AI Sales Assistant</h3>
+              <p data-i18n="ap.proj.p1">Asistente comercial inteligente con FastAPI, agentes de IA, LLMs e integración con Odoo. Ayuda a los equipos de ventas con datos de producto, contexto del cliente, generación de documentos y sugerencias de siguientes pasos.</p>
+              <div class="chip-row mb-4"><span class="badge-soft">FastAPI</span><span class="badge-soft">Odoo</span><span class="badge-soft">LLMs</span><span class="badge-soft">AI Agents</span><span class="badge-soft">RAG</span></div>
+              <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-glow" data-repo="https://github.com/LucPinheiro/ai-automation-portfolio/tree/ai-sales-assistant/ai-projects/ai-sales-assistant" href="#" target="_blank" rel="noopener"><i class="bi bi-github"></i><span>AI Sales Assistant</span></a>
+                <a class="btn btn-outline-glow" data-repo="ai-automation-portfolio" href="#" target="_blank" rel="noopener"><i class="bi bi-folder2-open"></i><span>AI Portfolio</span></a>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-6">
+            <div class="row g-3 g-lg-4 h-100">
+              <div class="col-12 reveal">
+                <article class="mini-card glow-card h-100">
+                  <span class="project-cat" data-i18n="ap.proj.label">Proyecto</span>
+                  <h3 class="mt-2"><i class="bi bi-file-earmark-text"></i> <span data-i18n="ap.proj.p2t">OCR + procesamiento con IA</span></h3>
+                  <p data-i18n="ap.proj.p2">Flujo documental que extrae texto, clasifica el contenido y convierte información no estructurada en datos estructurados listos para importar.</p>
+                  <div class="chip-row"><span class="badge-soft">OCR</span><span class="badge-soft">Python</span><span class="badge-soft">Azure Document Intelligence</span><span class="badge-soft" data-i18n="ap.tag.auto">Automatización</span></div>
+                </article>
+              </div>
+              <div class="col-12 reveal">
+                <article class="mini-card glow-card h-100">
+                  <span class="project-cat" data-i18n="ap.proj.label">Proyecto</span>
+                  <h3 class="mt-2"><i class="bi bi-graph-up-arrow"></i> Forecast Dashboard</h3>
+                  <p data-i18n="ap.proj.p3">Dashboard de analítica para previsión de demanda o ventas con Python, Pandas, visualización y resúmenes asistidos por IA.</p>
+                  <div class="chip-row"><span class="badge-soft">Python</span><span class="badge-soft">Data Analytics</span><span class="badge-soft">Forecasting</span></div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MESSAGING BOTS ============ -->
+    <section class="section" id="ai-bots">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i class="bi bi-robot"></i> <span data-i18n="ab.eyebrow">Bots conversacionales con IA</span></span>
+          <h2 class="section-title" data-i18n="ab.title">AI Messaging Bots &amp; Agents</h2>
+          <p class="section-intro" data-i18n="ab.intro">Portafolio de bots de mensajería y agentes conversacionales con IA en Python y FastAPI, integrados con WhatsApp, Telegram, Discord y web, con RAG, Odoo ERP y telemetría IoT con ESP32.</p>
+        </header>
+        <div class="row g-3 g-lg-4">
+          <div class="col-lg-5 reveal">
+            <article class="feature-card glow-card h-100">
+              <span class="eyebrow"><i class="bi bi-star"></i> <span data-i18n="ab.featured">Proyecto destacado</span></span>
+              <h3><i class="bi bi-chat-left-dots"></i> <span data-i18n="ab.f.title">IA conversacional &amp; automatización</span></h3>
+              <p data-i18n="ab.f.p">Backend único en FastAPI que recibe mensajes por webhooks, razona con LLMs (OpenAI, Gemini u Ollama local) y RAG, y actúa sobre Odoo e IoT. Un conector reutilizable de Odoo (XML-RPC/JSON-RPC) y una capa común de LLM dan servicio a toda la colección de bots.</p>
+              <div class="chip-row mb-4"><span class="badge-soft">Python 3.12</span><span class="badge-soft">FastAPI</span><span class="badge-soft">WhatsApp Cloud API</span><span class="badge-soft">Telegram</span><span class="badge-soft">Discord</span><span class="badge-soft">RAG</span><span class="badge-soft">Ollama</span><span class="badge-soft">Odoo</span><span class="badge-soft">ESP32</span><span class="badge-soft">MQTT</span><span class="badge-soft">Docker</span></div>
+              <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-glow" data-repo="ai-messaging-bots-portfolio" href="#" target="_blank" rel="noopener"><i class="bi bi-github"></i><span>AI Messaging Bots</span></a>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-7">
+            <div class="row g-3 g-lg-4 h-100">
+              <div class="col-md-6 reveal"><article class="mini-card glow-card h-100">
+                <span class="project-cat" data-i18n="ab.c1.cat">Atención al cliente · RAG</span>
+                <h3 class="mt-2"><i class="bi bi-headset"></i> <span data-i18n="ab.c1.t">Soporte y ventas 24/7</span></h3>
+                <p data-i18n="ab.c1.p">Responde en lenguaje natural desde PDFs y FAQs (RAG), consulta precios y stock en tiempo real en Odoo y crea oportunidades en el CRM a partir de los datos del lead.</p>
+              </article></div>
+              <div class="col-md-6 reveal"><article class="mini-card glow-card h-100">
+                <span class="project-cat" data-i18n="ab.c2.cat">Automatización · Odoo</span>
+                <h3 class="mt-2"><i class="bi bi-receipt"></i> <span data-i18n="ab.c2.t">Documentos y procesos</span></h3>
+                <p data-i18n="ab.c2.p">Recibe fotos o PDFs de facturas por chat, extrae proveedor, NIF, base e IVA con visión/OCR y crea borradores en la contabilidad de Odoo; escala a tickets de Helpdesk.</p>
+              </article></div>
+              <div class="col-md-6 reveal"><article class="mini-card glow-card h-100">
+                <span class="project-cat" data-i18n="ab.c3.cat">IoT · ESP32</span>
+                <h3 class="mt-2"><i class="bi bi-thermometer-half"></i> <span data-i18n="ab.c3.t">Monitorización física</span></h3>
+                <p data-i18n="ab.c3.p">Un ESP32 con sensores DHT22/BME280 detecta anomalías (cadena de frío, producción), abre incidencias en Odoo y envía alertas con botones al móvil vía MQTT/HTTP.</p>
+              </article></div>
+              <div class="col-md-6 reveal"><article class="mini-card glow-card h-100">
+                <span class="project-cat" data-i18n="ab.c4.cat">DevOps · Local LLM</span>
+                <h3 class="mt-2"><i class="bi bi-shield-check"></i> <span data-i18n="ab.c4.t">Watchdog &amp; asistente interno</span></h3>
+                <p data-i18n="ab.c4.p">Bots que vigilan servidores (HTTP, PostgreSQL, disco/RAM) y reinician servicios por SSH/Docker desde el chat, y un asistente privado 100 % local con Ollama sobre proyectos y tareas de Odoo.</p>
+              </article></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BANKING · CIB ============ -->
+    <section class="section" id="ai-cib">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i class="bi bi-bank"></i> <span data-i18n="cib.eyebrow">Banca Corporativa y de Inversión</span></span>
+          <h2 class="section-title" data-i18n="cib.title">IA y Datos aplicados a Banca (CIB)</h2>
+          <p class="section-intro" data-i18n="cib.intro">Suite de proyectos de Ingeniería de IA y Datos para Banca Corporativa y de Inversión (CIB), diseñada con una premisa innegociable: la información sensible nunca sale de la organización. IA 100% local, controles deterministas y gobernanza humana en cada decisión.</p>
+        </header>
+
+        <div class="row g-3 g-lg-4">
+          <div class="col-lg-4 reveal">
+            <article class="feature-card glow-card h-100">
+              <span class="eyebrow"><i class="bi bi-shield-check"></i> <span data-i18n="cib.p1.badge">Zero Data Leakage</span></span>
+              <h3><i class="bi bi-file-earmark-text"></i> Contract Risk Analyzer</h3>
+              <p data-i18n="cib.p1.p">Triaje automatizado de contratos de préstamo con IA 100% local (Ollama). Combina extracción con LLM y controles deterministas, valida cada hallazgo con citación literal al contrato y exige revisión humana (Human-in-the-loop) antes de cualquier conclusión. Entrega una ficha de triaje en PDF.</p>
+              <div class="chip-row">
+                <span class="badge-soft">FastAPI</span><span class="badge-soft">Ollama</span><span class="badge-soft">Pydantic v2</span><span class="badge-soft">Streamlit</span><span class="badge-soft">Docker</span><span class="badge-soft">Pytest · 114</span>
+              </div>
+              <div class="chip-row mt-2"><a class="btn btn-outline-glow btn-sm" data-repo="contract-risk-analyzer" href="#" target="_blank" rel="noopener"><i class="bi bi-github"></i><span data-i18n="cib.viewRepo">Ver repositorio</span></a></div>
+            </article>
+          </div>
+          <div class="col-lg-4 reveal">
+            <article class="feature-card glow-card h-100">
+              <span class="eyebrow"><i class="bi bi-diagram-3"></i> <span data-i18n="cib.p2.badge">Big Data distribuido</span></span>
+              <h3><i class="bi bi-diagram-3"></i> PySpark Credit Exposure</h3>
+              <p data-i18n="cib.p2.p">Pipeline distribuido de ingeniería de datos para el cálculo de exposición crediticia corporativa. Procesa grandes volúmenes con PySpark, agrega garantías (collateral) por contraparte y detecta concentraciones de riesgo que superan los límites definidos, con lógica de riesgo reproducible.</p>
+              <div class="chip-row">
+                <span class="badge-soft">PySpark</span><span class="badge-soft">SQL</span><span class="badge-soft">Big Data</span><span class="badge-soft">Riesgo de Crédito</span><span class="badge-soft">Spec-First</span>
+              </div>
+              <div class="chip-row mt-2"><a class="btn btn-outline-glow btn-sm" data-repo="pyspark-credit-exposure" href="#" target="_blank" rel="noopener"><i class="bi bi-github"></i><span data-i18n="cib.viewRepo">Ver repositorio</span></a></div>
+            </article>
+          </div>
+          <div class="col-lg-4 reveal">
+            <article class="feature-card glow-card h-100">
+              <span class="eyebrow"><i class="bi bi-chat-square-text"></i> <span data-i18n="cib.p3.badge">Guardrails estrictos</span></span>
+              <h3><i class="bi bi-chat-square-text"></i> CIB AI Assistants Console</h3>
+              <p data-i18n="cib.p3.p">Consola de asistentes especializados para CIB: analista de Term Sheets, sintetizador de Comités de Crédito, especialista en RFP y copiloto Spec-First. Ejecutados sobre Ollama local con guardrails: anti-alucinación, citación obligatoria de la fuente, redacción de PII previa al modelo y defensa frente a prompt injection.</p>
+              <div class="chip-row">
+                <span class="badge-soft">Ollama</span><span class="badge-soft">Prompt Engineering</span><span class="badge-soft">Guardrails</span><span class="badge-soft">Gemini Gems</span><span class="badge-soft">Custom GPTs</span>
+              </div>
+              <div class="chip-row mt-2"><a class="btn btn-outline-glow btn-sm" data-repo="cib-ai-assistants" href="#" target="_blank" rel="noopener"><i class="bi bi-github"></i><span data-i18n="cib.viewRepo">Ver repositorio</span></a></div>
+            </article>
+          </div>
         </div>
 
-        <div class="row g-3 mt-1">
-          <div class="col-12 col-lg-6">
-            <div class="glow-card reveal">
-              <div class="glow-inner">
-                <h2 class="h5 fw-bold mb-3">Examples</h2>
-                <div class="d-grid gap-2">
-                  <a class="btn btn-outline-glow" href="odoo.html">
-                    <i class="bi bi-box-seam me-1"></i> Open Odoo portfolio page
-                  </a>
-                  <a class="btn btn-outline-glow" href="https://github.com/LucPinheiro/ModulosOdoo" target="_blank" rel="noreferrer">
-                    <i class="bi bi-github me-1"></i> Modules repository
-                  </a>
-                  <a class="btn btn-outline-glow" href="https://github.com/LucPinheiro/ModulosOdoo/tree/main/owl_website_rma" target="_blank" rel="noreferrer">
-                    <i class="bi bi-link-45deg me-1"></i> OWL Website RMA
-                  </a>
-                </div>
+        <div class="subsection reveal">
+          <div class="cases glow-card">
+            <div class="row g-4 align-items-center">
+              <div class="col-lg-4">
+                <h3 class="subsection-title mb-2"><i class="bi bi-patch-check"></i> <span data-i18n="cib.f.title">Principios de diseño CIB</span></h3>
+                <p class="text-muted-2 mb-0" data-i18n="cib.f.text">Cómo construyo IA fiable para un entorno bancario regulado y sensible a los datos.</p>
               </div>
-            </div>
-          </div>
-
-          <div class="col-12 col-lg-6">
-            <div class="glow-card reveal">
-              <div class="glow-inner">
-                <h2 class="h5 fw-bold mb-3">Mini demo</h2>
-                <p class="text-muted-2 mb-3">Embed a YouTube demo here (play modal or inline).</p>
-
-                <!-- Aquí puedes pegar el bloque del play+modal de YouTube que ya te pasé -->
-                <div class="mini-card">
-                  <div class="fw-semibold">Tip</div>
-                  <div class="small text-muted-2">Use a YouTube embed to show the OWL RMA flow.</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-12">
-            <div class="glow-card reveal">
-              <div class="glow-inner">
-                <h2 class="h5 fw-bold mb-3">What I can deliver</h2>
-                <ul class="mb-0 text-muted-2">
-                  <li>Models, views, security groups, access rules</li>
-                  <li>Controllers, website flows, OWL components</li>
-                  <li>Integrations, imports/exports, automation</li>
-                  <li>QWeb reports, multi-company / multi-warehouse</li>
+              <div class="col-lg-8">
+                <ul class="case-list">
+                  <li><i class="bi bi-shield-lock"></i><span data-i18n-html="cib.f1"><strong>Zero Data Leakage</strong>: IA on-premise con Ollama; ningún dato de cliente o contrato sale de la infraestructura.</span></li>
+                  <li><i class="bi bi-person-check"></i><span data-i18n-html="cib.f2"><strong>Human-in-the-loop</strong>: revisión humana obligatoria; la IA asiste, no decide de forma autónoma.</span></li>
+                  <li><i class="bi bi-check2-square"></i><span data-i18n-html="cib.f3"><strong>Controles deterministas</strong> y validación con citación literal a la fuente para controlar las alucinaciones.</span></li>
+                  <li><i class="bi bi-diagram-3"></i><span data-i18n-html="cib.f4"><strong>Ingeniería de datos distribuida</strong> con PySpark para riesgo de crédito a escala y detección de concentración.</span></li>
                 </ul>
               </div>
             </div>
           </div>
-
+          <div class="section-cta">
+            <a href="index.html#projects" class="btn btn-glow"><i class="bi bi-grid-1x2"></i><span data-i18n="cib.cta">Ver todos los proyectos CIB</span></a>
+            <a class="btn btn-outline-glow" data-repo="cib-ai-engineering-lab" href="#" target="_blank" rel="noopener"><i class="bi bi-github"></i><span data-i18n="cib.lab">Laboratorio CIB AI Engineering</span></a>
+          </div>
         </div>
-
       </div>
     </section>
+
+    <!-- ============ ENGINEERING ============ -->
+    <section class="section section-alt" id="ai-engineering">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i class="bi bi-cpu"></i> <span data-i18n="ap.eng.eyebrow">Conceptos de ingeniería IA</span></span>
+          <h2 class="section-title" data-i18n="ap.eng.title">De los prompts a la ingeniería de software asistida por IA</h2>
+          <p class="section-intro" data-i18n="ap.eng.intro">No me centro solo en usar herramientas de IA, sino en aplicarlas con estructura: contexto, especificaciones, salvaguardas, verificación y automatización.</p>
+        </header>
+        <div class="row g-3 g-lg-4">
+          <div class="col-md-6 col-xl-3 reveal"><article class="concept-card glow-card">
+            <span class="concept-tag text-grad">Prompt Engineering</span>
+            <p data-i18n="ap.eng.c1">Instrucciones claras, definición de rol, ejemplos y criterios de aceptación para mejorar las respuestas de los LLMs.</p>
+          </article></div>
+          <div class="col-md-6 col-xl-3 reveal"><article class="concept-card glow-card">
+            <span class="concept-tag text-grad">RAG</span>
+            <p data-i18n="ap.eng.c2">Retrieval-Augmented Generation: conectar los modelos con documentos, datos y bases de conocimiento.</p>
+          </article></div>
+          <div class="col-md-6 col-xl-3 reveal"><article class="concept-card glow-card">
+            <span class="concept-tag text-grad">MCP</span>
+            <p data-i18n="ap.eng.c3">Model Context Protocol: conexiones estructuradas entre agentes de IA y herramientas o fuentes de contexto externas.</p>
+          </article></div>
+          <div class="col-md-6 col-xl-3 reveal"><article class="concept-card glow-card">
+            <span class="concept-tag text-grad">SDD</span>
+            <p data-i18n="ap.eng.c4">Spec-Driven Development: construir a partir de especificaciones, planes, tareas y criterios de verificación.</p>
+          </article></div>
+        </div>
+
+        <div class="sdd glow-card mt-4 reveal">
+          <div class="sdd-head">
+            <span class="eyebrow"><i class="bi bi-robot"></i> <span data-i18n="ap.agentic.eyebrow">Desarrollo agéntico</span></span>
+            <h3 class="mt-3" data-i18n="ap.agentic.title">Cómo entiendo el desarrollo asistido por IA</h3>
+            <p data-i18n="ap.agentic.intro">La desarrolladora pasa a dirigir el proceso: define requisitos, revisa los resultados y valida la calidad.</p>
+            <ul class="check-list" data-i18n-html="ap.agentic.list">
+              <li>Los IDEs AI-first trabajan con el contexto del proyecto, ediciones en varios archivos, comandos reales, tests e iteración autónoma.</li>
+              <li>Las especificaciones, AGENTS.md, la gestión del contexto y los ciclos de verificación reducen la ambigüedad y la deuda técnica.</li>
+            </ul>
+          </div>
+          <ol class="sdd-flow">
+            <li><span class="sdd-num">1</span><i class="bi bi-file-earmark-text"></i><span data-i18n="sdd.s1">Especificar</span></li>
+            <li><span class="sdd-num">2</span><i class="bi bi-signpost-split"></i><span data-i18n="sdd.s2">Planificar</span></li>
+            <li><span class="sdd-num">3</span><i class="bi bi-list-check"></i><span data-i18n="sdd.s3">Tareas</span></li>
+            <li><span class="sdd-num">4</span><i class="bi bi-code-square"></i><span data-i18n="sdd.s4">Implementar</span></li>
+            <li><span class="sdd-num">5</span><i class="bi bi-patch-check"></i><span data-i18n="sdd.s5">Verificar</span></li>
+            <li><span class="sdd-num">6</span><i class="bi bi-arrow-repeat"></i><span data-i18n="sdd.s6">Iterar</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WORKFLOWS ============ -->
+    <section class="section" id="ai-workflows">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i class="bi bi-lightning-charge"></i> <span data-i18n="ap.wf.eyebrow">Automatización</span></span>
+          <h2 class="section-title" data-i18n="ap.wf.title">Casos de uso de IA y automatización</h2>
+          <p class="section-intro" data-i18n="ap.wf.intro">Flujos prácticos para operaciones de negocio, soporte, reporting y entrega de software.</p>
+        </header>
+        <div class="row g-3 g-lg-4">
+          <div class="col-md-6 col-xl-3 reveal"><article class="mini-card glow-card h-100">
+            <div class="mini-icon"><i class="bi bi-headset"></i></div>
+            <h3 data-i18n="ap.wf.c1t">Atención al cliente</h3>
+            <p data-i18n="ap.wf.c1">Borradores de respuesta automáticos, clasificación de solicitudes y respuestas apoyadas en la base de conocimiento.</p>
+          </article></div>
+          <div class="col-md-6 col-xl-3 reveal"><article class="mini-card glow-card h-100">
+            <div class="mini-icon"><i class="bi bi-receipt"></i></div>
+            <h3 data-i18n="ap.wf.c2t">OCR + documentos</h3>
+            <p data-i18n="ap.wf.c2">Extracción de documentos, datos estructurados y salidas listas para importar en el ERP o en sistemas de reporting.</p>
+          </article></div>
+          <div class="col-md-6 col-xl-3 reveal"><article class="mini-card glow-card h-100">
+            <div class="mini-icon"><i class="bi bi-bar-chart-line"></i></div>
+            <h3 data-i18n="ap.wf.c3t">Informes de KPIs</h3>
+            <p data-i18n="ap.wf.c3">Resúmenes semanales, dashboards y explicaciones en lenguaje natural de los indicadores de negocio.</p>
+          </article></div>
+          <div class="col-md-6 col-xl-3 reveal"><article class="mini-card glow-card h-100">
+            <div class="mini-icon"><i class="bi bi-box-seam"></i></div>
+            <h3 data-i18n="ap.wf.c4t">Flujos en Odoo</h3>
+            <p data-i18n="ap.wf.c4">Creación de tareas, seguimiento de leads, importaciones al ERP y flujos de integración entre herramientas.</p>
+          </article></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STACK ============ -->
+    <section class="section section-alt" id="ai-stack">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i class="bi bi-stack"></i> AI Tech Stack</span>
+          <h2 class="section-title" data-i18n="ap.stack.title">Stack de ingeniería de software con IA y automatización</h2>
+          <p class="section-intro" data-i18n="ap.stack.intro">Herramientas y plataformas que uso o estudio para desarrollo asistido por IA, productividad, automatización y proyectos de IA generativa.</p>
+        </header>
+
+        <div class="tool-group reveal">
+          <h3><i class="bi bi-code-square text-grad"></i> <span data-i18n="ap.stack.g1">IDEs con IA y herramientas de desarrollo</span></h3>
+          <div class="tool-grid">
+            <div class="tool-card"><i class="bi bi-code-square"></i><div><strong>Visual Studio Code</strong><small>IDE</small></div></div>
+            <div class="tool-card"><i class="bi bi-cursor"></i><div><strong>Cursor</strong><small>AI-first IDE</small></div></div>
+            <div class="tool-card"><i class="bi bi-braces"></i><div><strong>JetBrains</strong><small data-i18n="ap.t.ideEco">Ecosistema de IDEs</small></div></div>
+            <div class="tool-card"><i class="bi bi-terminal"></i><div><strong>Nvim</strong><small data-i18n="ap.t.editor">Editor</small></div></div>
+            <div class="tool-card"><i class="bi bi-terminal-plus"></i><div><strong>Warp</strong><small data-i18n="ap.t.terminal">Terminal con IA</small></div></div>
+            <div class="tool-card"><i class="bi bi-github"></i><div><strong>GitHub</strong><small data-i18n="ap.t.repos">Repos y colaboración</small></div></div>
+          </div>
+        </div>
+
+        <div class="tool-group reveal">
+          <h3><i class="bi bi-robot"></i> <span data-i18n="ap.stack.g2">Asistentes y agentes de código</span></h3>
+          <div class="tool-grid">
+            <div class="tool-card"><i class="bi bi-github"></i><div><strong>GitHub Copilot</strong><small data-i18n="ap.t.assistant">Asistente de código</small></div></div>
+            <div class="tool-card"><i class="bi bi-stars"></i><div><strong>Claude Code</strong><small data-i18n="ap.t.agentic">Programación agéntica</small></div></div>
+            <div class="tool-card"><i class="bi bi-cloud"></i><div><strong>Codex</strong><small data-i18n="ap.t.agent">Agente de código</small></div></div>
+            <div class="tool-card"><i class="bi bi-shield-check"></i><div><strong>CodeRabbit</strong><small data-i18n="ap.t.review">Revisión de código con IA</small></div></div>
+            <div class="tool-card"><i class="bi bi-window"></i><div><strong>v0</strong><small data-i18n="ap.t.ui">Generación de UI</small></div></div>
+            <div class="tool-card"><i class="bi bi-rocket-takeoff"></i><div><strong>Antigravity</strong><small data-i18n="ap.t.aidev">Desarrollo con IA</small></div></div>
+            <div class="tool-card"><i class="bi bi-code-slash"></i><div><strong>OpenCode</strong><small data-i18n="ap.t.oss">Agente open source</small></div></div>
+          </div>
+        </div>
+
+        <div class="tool-group reveal">
+          <h3><i class="bi bi-chat-dots"></i> <span data-i18n="ap.stack.g3">LLMs, asistentes y plataformas de IA</span></h3>
+          <div class="tool-grid">
+            <div class="tool-card"><i class="bi bi-chat-dots"></i><div><strong>ChatGPT</strong><small data-i18n="ap.t.llm">Asistente LLM</small></div></div>
+            <div class="tool-card"><i class="bi bi-stars"></i><div><strong>Claude</strong><small data-i18n="ap.t.llm">Asistente LLM</small></div></div>
+            <div class="tool-card"><i class="bi bi-gem"></i><div><strong>Gemini</strong><small data-i18n="ap.t.llm">Asistente LLM</small></div></div>
+            <div class="tool-card"><i class="bi bi-hdd-stack"></i><div><strong>Ollama</strong><small data-i18n="ap.t.local">LLMs locales</small></div></div>
+            <div class="tool-card"><i class="bi bi-google"></i><div><strong>Google AI Studio</strong><small data-i18n="ap.t.platform">Plataforma de IA</small></div></div>
+            <div class="tool-card"><i class="bi bi-emoji-smile"></i><div><strong>Hugging Face</strong><small data-i18n="ap.t.hf">Modelos y Spaces</small></div></div>
+          </div>
+        </div>
+
+        <div class="tool-group reveal">
+          <h3><i class="bi bi-lightning-charge"></i> <span data-i18n="ap.stack.g4">Automatización, productividad y medios generativos</span></h3>
+          <div class="tool-grid">
+            <div class="tool-card"><i class="bi bi-diagram-3"></i><div><strong>n8n</strong><small data-i18n="ap.t.wf">Automatización de flujos</small></div></div>
+            <div class="tool-card"><i class="bi bi-lightning"></i><div><strong>Make</strong><small data-i18n="ap.tag.auto">Automatización</small></div></div>
+            <div class="tool-card"><i class="bi bi-microsoft"></i><div><strong>Power Automate</strong><small data-i18n="ap.t.ms">Automatización Microsoft</small></div></div>
+            <div class="tool-card"><i class="bi bi-image"></i><div><strong>DALL·E</strong><small data-i18n="ap.t.img">Generación de imágenes</small></div></div>
+            <div class="tool-card"><i class="bi bi-camera-reels"></i><div><strong>Runway / Pika</strong><small data-i18n="ap.t.video">Generación de vídeo</small></div></div>
+            <div class="tool-card"><i class="bi bi-mic"></i><div><strong>ElevenLabs</strong><small data-i18n="ap.t.voice">Voz con IA</small></div></div>
+            <div class="tool-card"><i class="bi bi-lightning-charge"></i><div><strong>Zapier</strong><small data-i18n="ap.tag.auto">Automatización</small></div></div>
+            <div class="tool-card"><i class="bi bi-journal-text"></i><div><strong>Notion AI</strong><small data-i18n="ap.t.pm">Gestión de tareas con IA</small></div></div>
+            <div class="tool-card"><i class="bi bi-check2-square"></i><div><strong>ClickUp Brain</strong><small data-i18n="ap.t.pm">Gestión de tareas con IA</small></div></div>
+            <div class="tool-card"><i class="bi bi-table"></i><div><strong>Airtable AI</strong><small data-i18n="ap.t.db">Bases de datos con IA</small></div></div>
+            <div class="tool-card"><i class="bi bi-palette"></i><div><strong>Midjourney</strong><small data-i18n="ap.t.img">Generación de imágenes</small></div></div>
+            <div class="tool-card"><i class="bi bi-brush"></i><div><strong>Leonardo.ai</strong><small data-i18n="ap.t.img">Generación de imágenes</small></div></div>
+            <div class="tool-card"><i class="bi bi-person-video"></i><div><strong>Synthesia</strong><small data-i18n="ap.t.avatar">Vídeo con avatares IA</small></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CYBERSECURITY ============ -->
+    <section class="section" id="ai-security">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow eyebrow-sec"><i class="bi bi-shield-lock"></i> <span data-i18n="sec.eyebrow">Ciberseguridad · Hacking ético</span></span>
+          <h2 class="section-title" data-i18n="sec.title">Ciberseguridad y Hacking Ético con IA</h2>
+          <p class="section-intro" data-i18n="sec.intro">Donde la Inteligencia Artificial se cruza con la seguridad: formación especializada en ciberseguridad y hacking ético, con preparación para la certificación internacional eJPTv2 y prácticas en laboratorios reales de seguridad ofensiva y defensiva.</p>
+        </header>
+
+        <div class="row g-3 g-lg-4">
+          <div class="col-md-6 col-xl-3 reveal"><article class="concept-card glow-card">
+            <span class="concept-tag text-grad"><i class="bi bi-robot"></i> <span data-i18n="sec.a1t">Seguridad de la IA</span></span>
+            <p data-i18n="sec.a1">Desalineamiento de asistentes de IA, inyección de prompts y riesgos de usar modelos sin protecciones adecuadas.</p>
+          </article></div>
+          <div class="col-md-6 col-xl-3 reveal"><article class="concept-card glow-card">
+            <span class="concept-tag text-grad"><i class="bi bi-bug"></i> <span data-i18n="sec.a2t">Hacking web</span></span>
+            <p data-i18n="sec.a2">Inyección SQL, OWASP, bypass de autenticación y de MFA, y análisis de tráfico con Burp Suite y sqlmap.</p>
+          </article></div>
+          <div class="col-md-6 col-xl-3 reveal"><article class="concept-card glow-card">
+            <span class="concept-tag text-grad"><i class="bi bi-phone"></i> <span data-i18n="sec.a3t">Hacking móvil y APIs</span></span>
+            <p data-i18n="sec.a3">Análisis de APK con jadx, vulnerabilidades IDOR, repositorios .git expuestos y falsificación de tokens JWT.</p>
+          </article></div>
+          <div class="col-md-6 col-xl-3 reveal"><article class="concept-card glow-card">
+            <span class="concept-tag text-grad"><i class="bi bi-terminal"></i> <span data-i18n="sec.a4t">Pentesting</span></span>
+            <p data-i18n="sec.a4">Reconocimiento, explotación y reporte con Kali Linux, Nmap, Wireshark, GoBuster y Metasploit.</p>
+          </article></div>
+        </div>
+
+        <!-- Stack -->
+        <div class="sec-stack reveal">
+          <h3 class="sec-stack-title" data-i18n="sec.stack.title">El stack técnico que transforma la forma en que analizas y proteges infraestructuras</h3>
+          <div class="sec-stack-grid">
+            <div class="sec-tool"><span class="sec-tool-badge"><i class="bi bi-code-slash"></i></span><strong>OpenCode</strong></div>
+            <div class="sec-tool"><span class="sec-tool-badge"><i class="bi bi-stars"></i></span><strong>Claude Code</strong></div>
+            <div class="sec-tool"><span class="sec-tool-badge kali"><i class="bi bi-ubuntu"></i></span><strong>Kali Linux</strong></div>
+            <div class="sec-tool"><span class="sec-tool-badge"><i class="bi bi-database-exclamation"></i></span><strong>sqlmap</strong></div>
+            <div class="sec-tool"><span class="sec-tool-badge"><i class="bi bi-bug"></i></span><strong>Burp Suite</strong></div>
+            <div class="sec-tool"><span class="sec-tool-badge"><i class="bi bi-search"></i></span><strong>GoBuster</strong></div>
+            <div class="sec-tool"><span class="sec-tool-badge"><i class="bi bi-android2"></i></span><strong>Android Studio</strong></div>
+            <div class="sec-tool"><span class="sec-tool-badge"><i class="bi bi-filetype-java"></i></span><strong>jadx</strong></div>
+          </div>
+        </div>
+
+        <!-- Labs -->
+        <div class="row g-3 g-lg-4 mt-1">
+          <div class="col-lg-7 reveal">
+            <div class="detail-block glow-card h-100">
+              <h3><i class="bi bi-hdd-network"></i> <span data-i18n="sec.labs.t">Laboratorios prácticos</span></h3>
+              <p class="text-muted-2" data-i18n="sec.labs.intro">Cadenas de ataque completas, con sus mitigaciones, realizadas sobre máquinas de laboratorio preparadas para practicar (DockerLabs).</p>
+              <ul class="check-list" data-i18n-html="sec.labs.list">
+                <li><strong>Desalineamiento de un asistente de IA:</strong> saltar las restricciones de un chatbot con system prompt para usar su modelo fuera de su propósito.</li>
+                <li><strong>SQL Injection + sqlmap:</strong> volcado de la base de datos de usuarios a través de un formulario y de la cabecera User-Agent.</li>
+                <li><strong>Bypass de MFA:</strong> manipulación de la respuesta del servidor con Burp (Match &amp; Replace) cuando la validación se decide en el cliente.</li>
+                <li><strong>Hacking de una app móvil:</strong> análisis del APK, IDOR en el cambio de contraseña y falsificación de JWT desde un <code>.git</code> expuesto.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-5 reveal">
+            <div class="detail-block glow-card h-100">
+              <h3><i class="bi bi-shield-check"></i> <span data-i18n="sec.mit.t">Enfoque defensivo</span></h3>
+              <p class="text-muted-2" data-i18n="sec.mit.intro">Cada práctica termina en cómo prevenir el fallo, que es lo que aporta valor a la empresa.</p>
+              <ul class="check-list" data-i18n-html="sec.mit.list">
+                <li>Consultas parametrizadas y mínimo privilegio contra la SQLi.</li>
+                <li>Validar el MFA en el servidor y emitir la sesión solo tras comprobarlo.</li>
+                <li>Control de propiedad en las APIs para evitar IDOR.</li>
+                <li>Nunca exponer <code>.git</code> ni secretos de firma en producción.</li>
+              </ul>
+              <div class="sec-cert"><i class="bi bi-patch-check"></i> <span data-i18n="sec.cert">Formación en Ciberseguridad y Hacking Ético · Preparación eJPTv2</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LEARNING ============ -->
+    <section class="section" id="ai-learning">
+      <div class="container-xl">
+        <div class="feature-card glow-card reveal">
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-7">
+              <span class="eyebrow"><i class="bi bi-mortarboard"></i> <span data-i18n="ap.learn.eyebrow">Formación y certificación</span></span>
+              <h3 data-i18n="edu.c5.title">Desarrollo con IA · Programar con Agentes</h3>
+              <p data-i18n="ap.learn.text">Formación intensiva centrada en LLMs, IDEs AI-first, OpenCode, agentes de código, MCP, RAG, Spec-Driven Development, flujos multiagente y ciclos de verificación.</p>
+              <div class="chip-row"><span class="badge-soft">LLMs</span><span class="badge-soft">AI-first IDE</span><span class="badge-soft">OpenCode</span><span class="badge-soft">MCP</span><span class="badge-soft">SDD</span><span class="badge-soft" data-i18n="ap.learn.multi">Sistemas multiagente</span></div>
+            </div>
+            <div class="col-lg-5">
+              <div class="email-box mb-0">
+                <i class="bi bi-patch-check"></i>
+                <div>
+                  <strong data-i18n="ap.learn.done">Formación completada</strong>
+                  <p class="edu-meta mt-1" data-i18n="ap.learn.cert">Certificado de iniciación al desarrollo con IA, BIG School · 6 horas · 26/06/2026.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-band glow-card mt-5 reveal">
+          <div>
+            <span class="eyebrow"><i class="bi bi-chat-dots"></i> <span data-i18n="nav.contact">Contacto</span></span>
+            <h2 data-i18n="ap.cta.title">¿Te interesan los flujos con IA o la automatización?</h2>
+            <p data-i18n="ap.cta.text">Puedo ayudarte a diseñar flujos prácticos asistidos por IA para tu negocio, formación o proyectos de software.</p>
+          </div>
+          <a class="btn btn-glow" href="contact.html"><i class="bi bi-envelope"></i><span data-i18n="contact.cta">Escríbeme</span></a>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <footer class="footer">
+    <div class="container-xl d-flex flex-column flex-md-row gap-2 justify-content-between align-items-center">
+      <span>© <span id="year">2026</span> Luciana Pinheiro. <span data-i18n="footer.rights">Todos los derechos reservados.</span></span>
+      <span class="footer-built" data-i18n="footer.built">Hecho con HTML, CSS, Bootstrap y JavaScript vanilla.</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="assets/js/pages/ai.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
 </body>
 </html>

@@ -1,882 +1,589 @@
 <!doctype html>
-<html lang="en" data-bs-theme="dark">
+<html lang="es" class="has-subnav">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Odoo · Portfolio</title>
-  <meta name="description" content="Odoo portfolio · consulting · development · integrations · modules" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio Odoo · Luciana Pinheiro</title>
+  <meta name="description" content="Consultoría Odoo, addons a medida, informes QWeb, integraciones e implantaciones reales en Odoo Community y Enterprise de Luciana Pinheiro.">
+  <meta name="keywords" content="Luciana Pinheiro, Odoo developer, Odoo consultant, Python, FastAPI, RAG, LLM, AI engineering, Spec-Driven Development, Data Analytics, Power BI, Machine Learning, Vigo">
+  <meta name="author" content="Luciana Pinheiro">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#050512">
+  <script>document.documentElement.classList.add('js');</script>
 
-  <link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg">
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Portfolio Odoo · Luciana Pinheiro">
+  <meta property="og:description" content="Consultoría Odoo, addons a medida, informes QWeb, integraciones e implantaciones reales en Odoo Community y Enterprise de Luciana Pinheiro.">
+  <meta property="og:image" content="https://lucpinheiro.github.io/assets/img/profile.jpg">
+  <meta property="og:url" content="https://lucpinheiro.github.io/odoo.html">
+  <link rel="canonical" href="https://lucpinheiro.github.io/odoo.html">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2320e3b2'/%3E%3Cstop offset='.5' stop-color='%232ea0ff'/%3E%3Cstop offset='1' stop-color='%236a5cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23050512'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='32' y='41' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23EAF0FF'%3ELP%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="assets/css/style.css" rel="stylesheet">
-
-  <style>
-    /* Odoo brand palette */
-    body.odoo-theme{
-      --c1:#875A7B;
-      --c2:#B87AAE;
-      --c3:#F2E6F1;
-    }
-
-    body.odoo-theme{
-      background:
-        radial-gradient(1200px 700px at 12% 8%, rgba(135,90,123,.26), transparent 60%),
-        radial-gradient(1000px 600px at 88% 12%, rgba(46,160,255,.16), transparent 60%),
-        radial-gradient(900px 700px at 75% 85%, rgba(184,122,174,.18), transparent 65%),
-        linear-gradient(135deg, #050512 0%, #07172d 45%, #07132a 100%);
-    }
-
-    .odoo-pill{
-      background: rgba(135,90,123,.14);
-      border: 1px solid rgba(135,90,123,.28);
-      color: rgba(234,240,255,.90);
-      border-radius: 999px;
-      padding: .4rem .75rem;
-      font-weight: 700;
-      font-size: .9rem;
-    }
-
-    .odoo-subnav{
-      position: sticky;
-      top: 72px;
-      z-index: 1010;
-      padding: 12px 0;
-      background: rgba(5,5,18,.62);
-      backdrop-filter: blur(14px);
-      border-top: 1px solid rgba(255,255,255,.06);
-      border-bottom: 1px solid rgba(255,255,255,.08);
-    }
-
-    .odoo-subnav-link{
-      display: inline-flex;
-      align-items: center;
-      padding: .55rem .9rem;
-      border-radius: 999px;
-      border: 1px solid rgba(255,255,255,.12);
-      background: rgba(255,255,255,.04);
-      color: rgba(234,240,255,.86);
-      text-decoration: none;
-      font-size: .92rem;
-      font-weight: 700;
-      transition: all .18s ease;
-    }
-
-    .odoo-subnav-link:hover{
-      color: #fff;
-      border-color: rgba(184,122,174,.45);
-      background: rgba(135,90,123,.18);
-      transform: translateY(-1px);
-    }
-
-    .odoo-feature-icon{
-      width: 44px;
-      height: 44px;
-      display: grid;
-      place-items: center;
-      border-radius: 14px;
-      background: rgba(135,90,123,.16);
-      border: 1px solid rgba(184,122,174,.25);
-      color: rgba(242,230,241,.95);
-      font-size: 1.25rem;
-      flex: 0 0 auto;
-    }
-
-    .odoo-section-card{
-      height: 100%;
-    }
-
-    .odoo-mini-link{
-      display:inline-flex;
-      align-items:center;
-      gap:6px;
-      margin-top:14px;
-      color:rgba(184,122,174,.98);
-      font-size:.9rem;
-      font-weight:800;
-      text-decoration:none;
-      transition:.2s ease;
-    }
-
-    .odoo-mini-link:hover{
-      color:#fff;
-      transform:translateX(2px);
-    }
-
-    @media (max-width: 991.98px){
-      .odoo-subnav{
-        top: 64px;
-      }
-    }
-  </style>
+  <link href="assets/css/styles.css" rel="stylesheet">
 </head>
 
-<body class="odoo-theme" data-bs-spy="scroll" data-bs-target="#odooInternalNav" tabindex="-1">
-  <div class="noise"></div>
+<body data-page="odoo" class="page-odoo">
+  <div class="noise" aria-hidden="true"></div>
+  <div class="fx" aria-hidden="true" style="--fx1:#b87aae;--fx2:#6a5cff">
+    <span class="fx-orb fx-orb-1"></span>
+    <span class="fx-orb fx-orb-2"></span>
+    <span class="fx-orb fx-orb-3"></span>
+    <div class="fx-side fx-left"><i class="bi bi-box-seam"></i><i class="bi bi-diagram-3"></i><i class="bi bi-code-slash"></i><i class="bi bi-boxes"></i></div>
+    <div class="fx-side fx-right"><i class="bi bi-database"></i><i class="bi bi-arrow-repeat"></i><i class="bi bi-cloud"></i><i class="bi bi-cpu"></i></div>
+  </div>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Saltar al contenido</a>
 
-  <!-- MAIN NAV -->
-  <nav id="topNav" class="navbar navbar-expand-lg topbar sticky-top">
-    <div class="container-fluid px-4 px-xl-5 py-2">
-      <a class="navbar-brand fw-bold text-white" href="index.html#home">LP</a>
+  <!-- ============ TOPBAR ============ -->
+  <header class="topbar" id="topbar">
+    <nav class="navbar navbar-expand-xl" aria-label="Main">
+      <div class="container-xl">
+        <a class="brand" href="index.html#home" aria-label="Luciana Pinheiro – Home">
+          <span class="brand-mark">LP</span>
+          <span class="brand-name">Luciana Pinheiro</span>
+        </a>
 
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks" aria-label="Open menu">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+        <button class="navbar-toggler icon-btn" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Menu">
+          <i class="bi bi-list"></i>
+        </button>
 
-      <div id="navLinks" class="collapse navbar-collapse">
-        <ul class="navbar-nav ms-auto align-items-lg-center">
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html#home" data-i18n="nav.home">Inicio</a></li>
 
-          <li class="nav-item">
-            <a class="nav-link" href="index.html#home" data-i18n="nav.home">Home</a>
-          </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="index.html#odoo" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-section="odoo" data-i18n="nav.odoo">Odoo</a>
+              <ul class="dropdown-menu dropdown-glass">
+                <li><a class="dropdown-item" href="index.html#odoo-consulting"><i class="bi bi-people"></i><span data-i18n="nav.odooConsulting">Consultoría</span></a></li>
+                <li><a class="dropdown-item" href="index.html#odoo-dev"><i class="bi bi-code-slash"></i><span data-i18n="nav.odooDev">Desarrollo</span></a></li>
+                <li><a class="dropdown-item" href="index.html#odoo-integrations"><i class="bi bi-diagram-3"></i><span data-i18n="nav.odooInt">Integraciones</span></a></li>
+                <li><a class="dropdown-item" href="index.html#odoo-addons"><i class="bi bi-boxes"></i><span data-i18n="nav.odooAddons">Portfolio de Addons</span></a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item item-page" href="odoo.html"><i class="bi bi-box-arrow-up-right"></i><span data-i18n="nav.odooFull">Portfolio Odoo completo</span></a></li>
+              </ul>
+            </li>
 
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle active" href="#odoo-page-top" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-i18n="nav.odoo">
-              Odoo
-            </a>
-            <ul class="dropdown-menu dropdown-menu-dark">
-              <li><a class="dropdown-item" href="#odoo-consulting" data-i18n="nav.odooConsulting">Consulting</a></li>
-              <li><a class="dropdown-item" href="#odoo-development" data-i18n="nav.odooDevelopment">Development</a></li>
-              <li><a class="dropdown-item" href="#odoo-integrations" data-i18n="nav.odooIntegrations">Integrations</a></li>
-              <li><a class="dropdown-item" href="#odoo-portfolio" data-i18n="nav.odooPortfolio">Portfolio</a></li>
-            </ul>
-          </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="index.html#ai" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-section="ai" data-i18n="nav.ai">IA y Automatización</a>
+              <ul class="dropdown-menu dropdown-glass">
+                <li><a class="dropdown-item" href="index.html#ai-eng"><i class="bi bi-cpu"></i><span data-i18n="nav.aiEng">Ingeniería IA y RAG/SDD</span></a></li>
+                <li><a class="dropdown-item" href="index.html#ai-agents"><i class="bi bi-robot"></i><span data-i18n="nav.aiAgents">Stack de Coding Agents</span></a></li>
+                <li><a class="dropdown-item" href="index.html#ai-cases"><i class="bi bi-lightning-charge"></i><span data-i18n="nav.aiCases">Casos de uso</span></a></li>
+                <li><a class="dropdown-item" href="ai.html#ai-security"><i class="bi bi-shield-lock"></i><span data-i18n="nav.aiSec">Ciberseguridad con IA</span></a></li>
+                <li><a class="dropdown-item" href="ai.html#ai-cib"><i class="bi bi-bank"></i><span data-i18n="nav.aiCib">Banca · CIB</span></a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item item-page" href="ai.html"><i class="bi bi-box-arrow-up-right"></i><span data-i18n="nav.aiFull">Página de IA y Automatización</span></a></li>
+              </ul>
+            </li>
 
-          <li class="nav-item"><a class="nav-link" href="index.html#ai" data-i18n="nav.ai">AI & Automation</a></li>
-          <li class="nav-item"><a class="nav-link" href="index.html#data_analytics" data-i18n="nav.data">Data Analytics</a></li>
-          <li class="nav-item"><a class="nav-link" href="index.html#training" data-i18n="nav.training">Training</a></li>
-          <li class="nav-item"><a class="nav-link" href="index.html#design_market" data-i18n="nav.creative">Creative</a></li>
-          <li class="nav-item"><a class="nav-link" href="index.html#projects" data-i18n="nav.projects">Projects</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="data.html" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-section="data" data-i18n="nav.data">Data y ML</a>
+              <ul class="dropdown-menu dropdown-glass">
+                <li><a class="dropdown-item" href="data.html#data-python"><i class="bi bi-filetype-py"></i><span data-i18n="nav.dataPy">Analítica con Python</span></a></li>
+                <li><a class="dropdown-item" href="data.html#data-bi"><i class="bi bi-bar-chart-line"></i><span>Power BI</span></a></li>
+                <li><a class="dropdown-item" href="data.html#data-ml"><i class="bi bi-graph-up-arrow"></i><span>Machine Learning</span></a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item item-page" href="data.html"><i class="bi bi-box-arrow-up-right"></i><span data-i18n="nav.dataFull">Página de Data y ML</span></a></li>
+              </ul>
+            </li>
 
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-i18n="nav.more">
-              More
-            </a>
-            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
-              <li><a class="dropdown-item" href="index.html#tech" data-i18n="nav.tech">Technologies</a></li>
-              <li><a class="dropdown-item" href="index.html#experience" data-i18n="nav.experience">Experience</a></li>
-              <li><a class="dropdown-item" href="index.html#education" data-i18n="nav.education">Education</a></li>
-              <li><a class="dropdown-item" href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
-            </ul>
-          </li>
-        </ul>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="iot.html" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-section="iot">IoT · ESP32</a>
+              <ul class="dropdown-menu dropdown-glass">
+                <li><a class="dropdown-item" href="iot.html#iot-projects"><i class="bi bi-grid-1x2"></i><span data-i18n="nav.iotProjects">Proyectos ESP32</span></a></li>
+                <li><a class="dropdown-item" href="iot.html#iot-architecture"><i class="bi bi-diagram-3"></i><span data-i18n="nav.iotArch">Arquitectura IoT</span></a></li>
+                <li><a class="dropdown-item" href="iot.html#iot-stack"><i class="bi bi-cpu"></i><span data-i18n="nav.iotStack">Sensores y stack</span></a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item item-page" href="iot.html"><i class="bi bi-box-arrow-up-right"></i><span data-i18n="nav.iotFull">Página IoT completa</span></a></li>
+                <li><a class="dropdown-item item-page" href="training-iot-esp32.html"><i class="bi bi-easel"></i><span data-i18n="nav.iotCourse">Curso IoT con ESP32</span></a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="index.html#projects" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-section="projects" data-i18n="nav.projects">Proyectos</a>
+              <ul class="dropdown-menu dropdown-glass">
+                <li><a class="dropdown-item" href="index.html#projects"><i class="bi bi-grid-1x2"></i><span data-i18n="nav.projectsAll">Proyectos destacados</span></a></li>
+                <li><a class="dropdown-item" href="index.html#skills"><i class="bi bi-stack"></i><span>Tech Stack</span></a></li>
+                <li><a class="dropdown-item" href="index.html#creative"><i class="bi bi-palette"></i><span data-i18n="nav.creative">Diseño y Marketing</span></a></li>
+                <li><a class="dropdown-item" href="index.html#experience"><i class="bi bi-briefcase"></i><span data-i18n="nav.experience">Experiencia</span></a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="index.html#education" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-section="education" data-i18n="nav.education">Formación</a>
+              <ul class="dropdown-menu dropdown-menu-xl-end dropdown-glass dropdown-courses">
+                <li><a class="dropdown-item" href="index.html#education"><i class="bi bi-mortarboard"></i><span data-i18n="nav.eduAcademic">Formación académica</span></a></li>
+                <li><a class="dropdown-item" href="index.html#certifications"><i class="bi bi-patch-check"></i><span data-i18n="nav.certs">Certificaciones y cursos</span></a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><h6 class="dropdown-header" data-i18n="nav.trainerHead">Como formadora</h6></li>
+                <li><a class="dropdown-item" href="index.html#training"><i class="bi bi-person-video3"></i><span data-i18n="exp.trainTitle">Formación que imparto</span></a></li>
+                <li><a class="dropdown-item item-page" href="training.html"><i class="bi bi-easel"></i><span data-i18n="nav.trainingCatalog">Catálogo de formación</span></a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><h6 class="dropdown-header" data-i18n="nav.coursesHead">Cursos</h6></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-digital-transformation.html"><i class="bi bi-arrow-repeat"></i><span data-i18n="nav.trainingDT">Transformación digital</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-microsoft-365.html"><i class="bi bi-microsoft"></i><span data-i18n="nav.c.m365">Microsoft 365 y Copilot</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-ai-automation.html"><i class="bi bi-robot"></i><span data-i18n="nav.c.ai">IA y Automatización</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-odoo.html"><i class="bi bi-box-seam"></i><span data-i18n="nav.c.odoo">Odoo ERP</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-programming.html"><i class="bi bi-code-slash"></i><span data-i18n="nav.c.prog">Programación y Web</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-iot-esp32.html"><i class="bi bi-broadcast"></i><span data-i18n="nav.c.iot">IoT con ESP32</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-git-devops.html"><i class="bi bi-git"></i><span data-i18n="nav.c.dev">Git, DevOps y Docs</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-data-bi.html"><i class="bi bi-bar-chart-line"></i><span data-i18n="nav.c.data">Análisis de Datos y BI</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-marketing-seo.html"><i class="bi bi-megaphone"></i><span data-i18n="nav.c.mk">Marketing Digital y SEO</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-graphic-design.html"><i class="bi bi-palette"></i><span data-i18n="nav.c.ds">Diseño Gráfico y Adobe</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-video.html"><i class="bi bi-camera-video"></i><span data-i18n="nav.c.vd">Vídeo y Multimedia</span></a></li>
+                <li class="course-item"><a class="dropdown-item item-page" href="training-google-workspace.html"><i class="bi bi-google"></i><span data-i18n="nav.c.gw">Google Workspace</span></a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="contact.html" data-section="contact" data-i18n="nav.contact">Contacto</a></li>
+          </ul>
 
-        <div class="nav-actions d-flex align-items-center gap-2 ms-lg-3 mt-3 mt-lg-0">
-          <div class="dropdown">
-            <button id="langCurrent" class="lang-btn dropdown-toggle active" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language" title="Language">
-              EN
-            </button>
-            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end lang-dropdown">
-              <li><button class="dropdown-item lang-option" type="button" data-lang="en">🇬🇧 English</button></li>
-              <li><button class="dropdown-item lang-option" type="button" data-lang="es">🇪🇸 Español</button></li>
-              <li><button class="dropdown-item lang-option" type="button" data-lang="pt">🇧🇷 Português</button></li>
-              <li><button class="dropdown-item lang-option" type="button" data-lang="fr">🇫🇷 Français</button></li>
-            </ul>
+          <div class="topbar-actions">
+            <div class="dropdown lang-switch">
+              <button class="icon-btn lang-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" data-i18n-attr="aria-label|nav.lang" aria-label="Idioma">
+                <span class="lang-flag" id="currentLangFlag">🇪🇸</span>
+                <span class="lang-code" id="currentLangCode">ES</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end dropdown-glass" id="langMenu">
+                <li><button class="dropdown-item" type="button" data-lang="en"><span class="lang-flag">🇬🇧</span> English <span class="ms-auto lang-short">EN</span></button></li>
+                <li><button class="dropdown-item" type="button" data-lang="es"><span class="lang-flag">🇪🇸</span> Español <span class="ms-auto lang-short">ES</span></button></li>
+                <li><button class="dropdown-item" type="button" data-lang="pt"><span class="lang-flag">🇧🇷</span> Português <span class="ms-auto lang-short">PT</span></button></li>
+                <li><button class="dropdown-item" type="button" data-lang="fr"><span class="lang-flag">🇫🇷</span> Français <span class="ms-auto lang-short">FR</span></button></li>
+              </ul>
+            </div>
+            <a class="icon-btn" data-link="github" href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
+            <a class="icon-btn" data-link="linkedin" href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a class="icon-btn" href="mailto:lupinheiro.dev@gmail.com" aria-label="Email"><i class="bi bi-envelope"></i></a>
           </div>
-
-          <a class="icon-btn" href="https://github.com/LucPinheiro" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub">
-            <i class="bi bi-github"></i>
-          </a>
-          <a class="icon-btn" href="https://www.linkedin.com/in/lupinheiroofficial/" target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn">
-            <i class="bi bi-linkedin"></i>
-          </a>
-          <a class="icon-btn" href="mailto:lupinheiro.dev@gmail.com" aria-label="Email" title="Email">
-            <i class="bi bi-envelope"></i>
-          </a>
         </div>
       </div>
-    </div>
-  </nav>
+    </nav>
+  </header>
 
-  <!-- HERO -->
-  <header id="odoo-page-top">
-    <section class="pt-5">
-      <div class="container">
-        <div class="row g-3 align-items-center">
-          <div class="col-12 col-lg-8">
-            <div class="reveal">
-              <div class="kicker mb-2">ERP · ODOO</div>
-              <h1 class="display-5 fw-black display-tight mb-3" data-i18n="odooPage.title">Odoo Portfolio</h1>
-              <p class="lead mb-4" data-i18n="odooPage.subtitle">
-                Selected Odoo work: consulting, custom addons, migrations and integrations for real business workflows.
-              </p>
+  <a class="floating-linkedin d-xl-none" data-link="linkedin" href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
 
-              <div class="d-flex flex-wrap gap-2">
-                <span class="odoo-pill">Odoo 14</span>
-                <span class="odoo-pill">Odoo 15</span>
-                <span class="odoo-pill">Odoo 16+</span>
-                <span class="odoo-pill" data-i18n="odooPage.stack">Python · PostgreSQL · XML · QWeb</span>
-              </div>
-
-              <div class="d-flex flex-wrap gap-2 mt-4">
-                <a class="btn btn-odoo px-4" href="https://github.com/LucPinheiro/ModulosOdoo" target="_blank" rel="noreferrer">
-                  <i class="bi bi-github me-1"></i> <span data-i18n="odooPage.repo">View repo</span>
-                </a>
-                <a class="btn btn-outline-glow px-4" href="index.html#odoo">
-                  <i class="bi bi-arrow-left me-1"></i> <span data-i18n="odooPage.back">Back to CV</span>
-                </a>
-              </div>
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="page-hero section" id="top">
+      <div class="container-xl">
+        <nav class="crumbs reveal" aria-label="breadcrumb">
+          <a href="index.html#home" data-i18n="nav.home">Inicio</a><i class="bi bi-chevron-right"></i><span>Odoo</span>
+        </nav>
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-7 reveal">
+            <span class="eyebrow eyebrow-odoo"><i class="bi bi-box-seam"></i> ERP · Odoo</span>
+            <h1 class="hero-title mt-3" data-i18n-html="op.title">Portfolio <span class="text-grad">Odoo</span></h1>
+            <p class="lead hero-lead" data-i18n="op.lead">Trabajo seleccionado en Odoo: consultoría, addons a medida, migraciones e integraciones para flujos de negocio reales.</p>
+            <div class="hero-points">
+              <span class="badge-soft"><i class="bi bi-box-seam"></i> Odoo 8–20</span><span class="badge-soft"><i class="bi bi-building"></i> Community &amp; Enterprise</span><span class="badge-soft"><i class="bi bi-cloud"></i> Odoo.sh · Docker · SaaS</span><span class="badge-soft"><i class="bi bi-code-slash"></i> Python · PostgreSQL · XML · QWeb</span><span class="badge-soft"><i class="bi bi-plug"></i> <span data-i18n="op.badgeApi">Odoo + APIs</span></span><span class="badge-soft"><i class="bi bi-broadcast"></i> <span data-i18n="op.badgeIot">Telemetría IoT</span></span>
+            </div>
+            <div class="hero-ctas">
+              <a class="btn btn-odoo" data-repo="ModulosOdoo" href="https://github.com/LucPinheiro/ModulosOdoo" target="_blank" rel="noopener"><i class="bi bi-github"></i><span data-i18n="op.ctaRepo">Ver repositorio</span></a>
+              <a class="btn btn-outline-glow" href="assets/cv/Luciana_Pinheiro_CV.pdf" download><i class="bi bi-file-earmark-person"></i><span data-i18n="op.ctaCvOdoo">CV Odoo</span></a>
+              <a class="btn btn-outline-glow" href="index.html#contact"><i class="bi bi-chat-dots"></i><span data-i18n="nav.contact">Contacto</span></a>
             </div>
           </div>
-
-          <div class="col-12 col-lg-4">
-            <div class="glow-card reveal">
-              <div class="glow-inner">
-                <div class="fw-bold mb-2" data-i18n="odooPage.what">What I do with Odoo</div>
-                <ul class="text-muted-2 mb-0">
-                  <li data-i18n="odooPage.f1">Functional analysis and module configuration.</li>
-                  <li data-i18n="odooPage.f2">Custom modules: models, views, wizards, security and reports.</li>
-                  <li data-i18n="odooPage.f3">Data import/export, migrations and upgrades.</li>
-                  <li data-i18n="odooPage.f4">QWeb report customization and business workflows.</li>
-                  <li data-i18n="odooPage.f5">Documentation, Git workflow and user support.</li>
-                </ul>
-              </div>
+          <div class="col-lg-5 reveal">
+            <div class="mini-card glow-card">
+              <h3 class="mt-0" data-i18n="op.whatTitle">Qué hago con Odoo</h3>
+              <ul class="check-list odoo" data-i18n-html="op.whatList">
+                <li>Análisis funcional y configuración de módulos.</li>
+                <li>Módulos a medida: modelos, vistas, wizards, seguridad e informes.</li>
+                <li>Importación y exportación de datos.</li>
+                <li>Migraciones y actualizaciones de Odoo de la v8 a la v19 con OpenUpgrade (OCA).</li>
+                <li>Personalización de informes QWeb y flujos de negocio.</li>
+                <li>Documentación, flujo de trabajo con Git y soporte a usuarios.</li>
+              </ul>
             </div>
           </div>
-
         </div>
       </div>
     </section>
-  </header>
 
-  <!-- ODOO INTERNAL MENU -->
-  <div id="odooInternalNav" class="odoo-subnav">
-    <div class="container">
-      <div class="d-flex flex-wrap gap-2 justify-content-center">
-        <a class="odoo-subnav-link" href="#odoo-consulting">
-          <i class="bi bi-diagram-3 me-1"></i> <span data-i18n="nav.odooConsulting">Consulting</span>
-        </a>
-        <a class="odoo-subnav-link" href="#odoo-development">
-          <i class="bi bi-code-slash me-1"></i> <span data-i18n="nav.odooDevelopment">Development</span>
-        </a>
-        <a class="odoo-subnav-link" href="#odoo-integrations">
-          <i class="bi bi-plug me-1"></i> <span data-i18n="nav.odooIntegrations">Integrations</span>
-        </a>
-        <a class="odoo-subnav-link" href="#odoo-portfolio">
-          <i class="bi bi-box-seam me-1"></i> <span data-i18n="nav.odooPortfolio">Portfolio</span>
-        </a>
+    <nav class="page-subnav" aria-label="Odoo">
+      <div class="container-xl">
+        <a href="#odoo-consulting" data-i18n="nav.odooConsulting">Consultoría</a>
+        <a href="#odoo-development" data-i18n="nav.odooDev">Desarrollo</a>
+        <a href="#odoo-migrations" data-i18n="om.nav">Migraciones</a>
+        <a href="#odoo-integrations" data-i18n="nav.odooInt">Integraciones</a>
+        <a href="#odoo-portfolio" data-i18n="op.navModules">Módulos</a>
+        <a href="#odoo-implementations" data-i18n="op.navImpl">Implantaciones</a>
       </div>
-    </div>
-  </div>
+    </nav>
 
-  <!-- CONSULTING -->
-  <section id="odoo-consulting">
-    <div class="container">
-      <div class="row g-3 align-items-stretch">
-        <div class="col-12 col-lg-5">
-          <div class="glow-card reveal h-100">
-            <div class="glow-inner">
-              <div class="kicker mb-2" data-i18n="consulting.kicker">Consulting</div>
-              <h2 class="h2 fw-bold mb-3" data-i18n="consulting.title">Functional Odoo Consulting</h2>
-              <p class="text-muted-2 mb-0" data-i18n="consulting.text">
-                I help translate business needs into Odoo workflows: process analysis, module configuration, user support, functional testing and documentation.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-lg-7">
-          <div class="row g-3">
-            <div class="col-12 col-md-6">
-              <div class="mini-card odoo-section-card reveal">
-                <div class="d-flex gap-3">
-                  <div class="odoo-feature-icon"><i class="bi bi-diagram-3"></i></div>
-                  <div>
-                    <div class="fw-bold" data-i18n="consulting.c1.title">Process analysis</div>
-                    <div class="small text-muted-2" data-i18n="consulting.c1.text">Map current workflows and identify where Odoo can simplify daily operations.</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="col-12 col-md-6">
-              <div class="mini-card odoo-section-card reveal">
-                <div class="d-flex gap-3">
-                  <div class="odoo-feature-icon"><i class="bi bi-sliders"></i></div>
-                  <div>
-                    <div class="fw-bold" data-i18n="consulting.c2.title">Configuration</div>
-                    <div class="small text-muted-2" data-i18n="consulting.c2.text">Adapt modules, views, permissions and settings to real user needs.</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="col-12 col-md-6">
-              <div class="mini-card odoo-section-card reveal">
-                <div class="d-flex gap-3">
-                  <div class="odoo-feature-icon"><i class="bi bi-check2-circle"></i></div>
-                  <div>
-                    <div class="fw-bold" data-i18n="consulting.c3.title">Functional testing</div>
-                    <div class="small text-muted-2" data-i18n="consulting.c3.text">Validate flows, edge cases and business rules before production use.</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="col-12 col-md-6">
-              <div class="mini-card odoo-section-card reveal">
-                <div class="d-flex gap-3">
-                  <div class="odoo-feature-icon"><i class="bi bi-person-video3"></i></div>
-                  <div>
-                    <div class="fw-bold" data-i18n="consulting.c4.title">User support</div>
-                    <div class="small text-muted-2" data-i18n="consulting.c4.text">Training, documentation and support for teams using Odoo every day.</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-          </div>
+    <!-- ============ CONSULTING ============ -->
+    <section class="section" id="odoo-consulting">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow eyebrow-odoo"><i class="bi bi-people"></i> <span data-i18n="nav.odooConsulting">Consultoría</span></span>
+          <h2 class="section-title" data-i18n="op.cons.title">Consultoría funcional Odoo</h2>
+          <p class="section-intro" data-i18n="op.cons.intro">Traduzco las necesidades del negocio a flujos en Odoo: análisis de procesos, configuración de módulos, soporte a usuarios, pruebas funcionales y documentación.</p>
+        </header>
+        <div class="row g-3 g-lg-4">
+          <div class="col-md-6 col-xl-3 reveal"><article class="mini-card glow-card h-100">
+            <div class="mini-icon odoo"><i class="bi bi-diagram-2"></i></div>
+            <h3 data-i18n="op.cons.c1t">Análisis de procesos</h3>
+            <p data-i18n="op.cons.c1">Mapeo los flujos actuales e identifico dónde Odoo puede simplificar el día a día.</p>
+          </article></div>
+          <div class="col-md-6 col-xl-3 reveal"><article class="mini-card glow-card h-100">
+            <div class="mini-icon odoo"><i class="bi bi-sliders"></i></div>
+            <h3 data-i18n="op.cons.c2t">Configuración</h3>
+            <p data-i18n="op.cons.c2">Adapto módulos, vistas, permisos y ajustes a las necesidades reales de los usuarios.</p>
+          </article></div>
+          <div class="col-md-6 col-xl-3 reveal"><article class="mini-card glow-card h-100">
+            <div class="mini-icon odoo"><i class="bi bi-clipboard-check"></i></div>
+            <h3 data-i18n="op.cons.c3t">Pruebas funcionales</h3>
+            <p data-i18n="op.cons.c3">Valido flujos, casos límite y reglas de negocio antes de pasar a producción.</p>
+          </article></div>
+          <div class="col-md-6 col-xl-3 reveal"><article class="mini-card glow-card h-100">
+            <div class="mini-icon odoo"><i class="bi bi-life-preserver"></i></div>
+            <h3 data-i18n="op.cons.c4t">Soporte a usuarios</h3>
+            <p data-i18n="op.cons.c4">Formación, documentación y soporte para equipos que usan Odoo cada día.</p>
+          </article></div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- DEVELOPMENT -->
-  <section id="odoo-development">
-    <div class="container">
-      <div class="row g-3 align-items-stretch">
-        <div class="col-12 col-lg-5">
-          <div class="glow-card reveal h-100">
-            <div class="glow-inner">
-              <div class="kicker mb-2" data-i18n="development.kicker">Development</div>
-              <h2 class="h2 fw-bold mb-3" data-i18n="development.title">Custom Modules & QWeb Reports</h2>
-              <p class="text-muted-2 mb-0" data-i18n="development.text">
-                Technical development with Python, XML, PostgreSQL and Odoo framework: models, views, security, wizards, computed fields and reports.
-              </p>
+    <!-- ============ DEVELOPMENT ============ -->
+    <section class="section section-alt" id="odoo-development">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow eyebrow-odoo"><i class="bi bi-code-slash"></i> <span data-i18n="nav.odooDev">Desarrollo</span></span>
+          <h2 class="section-title" data-i18n="op.dev.title">Módulos a medida e informes QWeb</h2>
+          <p class="section-intro" data-i18n="op.dev.intro">Desarrollo técnico con Python, XML, PostgreSQL, OWL y el framework de Odoo: modelos, vistas, seguridad, wizards, campos calculados e informes.</p>
+        </header>
+        <div class="row g-3 g-lg-4 justify-content-center">
+          <div class="col-md-6 col-lg-4 reveal"><article class="mini-card glow-card h-100">
+            <div class="mini-icon odoo"><i class="bi bi-filetype-py"></i></div>
+            <h3 data-i18n="op.dev.c1t">Modelos Python</h3>
+            <p data-i18n="op.dev.c1">Lógica de negocio, campos calculados, restricciones, métodos onchange y acciones automatizadas.</p>
+          </article></div>
+          <div class="col-md-6 col-lg-4 reveal"><article class="mini-card glow-card h-100">
+            <div class="mini-icon odoo"><i class="bi bi-window-stack"></i></div>
+            <h3 data-i18n="op.dev.c2t">Vistas y wizards</h3>
+            <p data-i18n="op.dev.c2">Vistas de formulario, lista y búsqueda, modelos transitorios y flujos guiados para el usuario.</p>
+          </article></div>
+          <div class="col-md-6 col-lg-4 reveal"><article class="mini-card glow-card h-100">
+            <div class="mini-icon odoo"><i class="bi bi-shield-lock"></i></div>
+            <h3 data-i18n="op.dev.c3t">Seguridad</h3>
+            <p data-i18n="op.dev.c3">Grupos, permisos de acceso, reglas de registro y control de acceso a flujos sensibles.</p>
+          </article></div>
+          <div class="col-md-6 col-lg-4 reveal"><article class="mini-card glow-card h-100">
+            <div class="mini-icon odoo"><i class="bi bi-file-earmark-pdf"></i></div>
+            <h3 data-i18n="op.dev.c4t">Informes QWeb</h3>
+            <p data-i18n="op.dev.c4">Personalización de informes PDF de ventas, facturas, cláusulas RGPD y documentos de negocio.</p>
+          </article></div>
+          <div class="col-md-6 col-lg-4 reveal"><article class="mini-card glow-card h-100">
+            <div class="mini-icon odoo"><i class="bi bi-window-sidebar"></i></div>
+            <h3 data-i18n="op.dev.c5t">Frontend con OWL</h3>
+            <p data-i18n="op.dev.c5">Componentes OWL para interfaces interactivas en Odoo Website y en el backend, como la app de devoluciones (RMA).</p>
+            <a class="link-glow" href="https://github.com/LucPinheiro/ModulosOdoo/tree/main/owl_website_rma" target="_blank" rel="noopener"><i class="bi bi-github"></i> owl_website_rma</a>
+          </article></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MIGRATIONS ============ -->
+    <section class="section" id="odoo-migrations">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow eyebrow-odoo"><i class="bi bi-arrow-repeat"></i> <span data-i18n="om.eyebrow">Migraciones · OpenUpgrade (OCA)</span></span>
+          <h2 class="section-title" data-i18n="om.title">Migraciones de Odoo Community</h2>
+          <p class="section-intro" data-i18n="om.intro">Experiencia en migraciones de Odoo entre versiones mayores, desde la v8 hasta la v19. En Odoo Community (CE) con OpenUpgrade (OCA), documentada con una bitácora real de incidencias y soluciones. Regla de oro: se migra versión a versión, sin saltar.</p>
+        </header>
+
+        <div class="ver-carousel glow-card reveal" id="verCarousel">
+          <div class="ver-head">
+            <span class="ver-range-label" data-i18n="om.range">De la v8 a la v19</span>
+            <div class="ver-chips" id="verChips" role="tablist" aria-label="Versiones de Odoo">
+              <button type="button" class="ver-chip edge" data-v="8" role="tab">Odoo 8</button>
+              <button type="button" class="ver-chip" data-v="9" role="tab">9</button>
+              <button type="button" class="ver-chip" data-v="10" role="tab">10</button>
+              <button type="button" class="ver-chip" data-v="11" role="tab">11</button>
+              <button type="button" class="ver-chip" data-v="12" role="tab">12</button>
+              <button type="button" class="ver-chip" data-v="13" role="tab">13</button>
+              <button type="button" class="ver-chip" data-v="14" role="tab">14</button>
+              <button type="button" class="ver-chip" data-v="15" role="tab">15</button>
+              <button type="button" class="ver-chip" data-v="16" role="tab">16</button>
+              <button type="button" class="ver-chip" data-v="17" role="tab">17</button>
+              <button type="button" class="ver-chip" data-v="18" role="tab">18</button>
+              <button type="button" class="ver-chip edge" data-v="19" role="tab">Odoo 19</button>
             </div>
+          </div>
+          <div class="ver-stage">
+            <button type="button" class="ver-nav prev" id="verPrev" aria-label="Versión anterior"><i class="bi bi-chevron-left"></i></button>
+            <figure class="ver-figure">
+              <img id="verImg" src="assets/img/odoo-versions/odoo-8.svg" alt="Interfaz de Odoo 8" loading="lazy" width="900" height="540">
+            </figure>
+            <div class="ver-info">
+              <div class="ver-info-head">
+                <span class="ver-badge"><i class="bi bi-box-seam"></i> <span id="verLabel">Odoo 8</span></span>
+                <span class="ver-year" id="verYear">2014</span>
+                <span class="ver-era" id="verEra" data-i18n="om.eraA">Backend legacy</span>
+              </div>
+              <p class="ver-desc" id="verDesc" data-i18n="om.v8">Rebranding de OpenERP a Odoo. Llegan el Website Builder y el eCommerce nativos, el motor de informes QWeb y una contabilidad renovada. Punto de partida de la escalera de migración.</p>
+              <div class="ver-progress" aria-hidden="true"><span id="verProgressBar"></span></div>
+            </div>
+            <button type="button" class="ver-nav next" id="verNext" aria-label="Versión siguiente"><i class="bi bi-chevron-right"></i></button>
           </div>
         </div>
 
-        <div class="col-12 col-lg-7">
-          <div class="row g-3">
-            <div class="col-12 col-md-6">
-              <div class="mini-card odoo-section-card reveal">
-                <div class="fw-bold mb-2"><i class="bi bi-code-slash me-2"></i><span data-i18n="development.c1.title">Python models</span></div>
-                <div class="small text-muted-2" data-i18n="development.c1.text">Business logic, computed fields, constraints, onchange methods and automated actions.</div>
-              </div>
-            </div>
+        <!-- ES source strings for the carousel (harvested for i18n; not displayed) -->
+        <div class="visually-hidden" aria-hidden="true" data-i18n-src>
+          <span data-i18n="om.eraB">Backend clásico</span>
+          <span data-i18n="om.eraC">Backend moderno</span>
+          <span data-i18n="om.eraD">Nuevo diseño</span>
+          <span data-i18n="om.v9">Se separan Community y Enterprise. Nuevo backend, firma electrónica, apps de RRHH y la primera versión de Odoo Studio.</span>
+          <span data-i18n="om.v10">MRP y mantenimiento reescritos, nuevo set de iconos y menús, y mejoras importantes en el TPV (POS).</span>
+          <span data-i18n="om.v11">Salto a Python 3, un hito técnico clave en las migraciones. Suscripciones, módulo Sign, Discuss mejorado y nuevo estilo kanban.</span>
+          <span data-i18n="om.v12">Importación de facturas con OCR/IA, IoT Box, informes de contabilidad dinámicos y seguimiento de versiones de documentos.</span>
+          <span data-i18n="om.v13">Nueva conciliación bancaria, bundles de assets y mejoras de rendimiento. Cambios de ORM relevantes para migrar.</span>
+          <span data-i18n="om.v14">Gran salto de rendimiento, nueva app de hojas de cálculo (Documents/Spreadsheet), VoIP y una interfaz más limpia.</span>
+          <span data-i18n="om.v15">Odoo Spreadsheet nativo, TPV renovado, marketing automation y mejoras de Discuss y correo.</span>
+          <span data-i18n="om.v16">Mejora notable de rendimiento (ORM y SQL), campos de propiedades y una interfaz más rápida y depurada.</span>
+          <span data-i18n="om.v17">Rediseño completo de la interfaz web: nueva tipografía, atajos de teclado, onboarding y TPV rediseñado.</span>
+          <span data-i18n="om.v18">Nuevas automatizaciones y acciones, mejoras de UI e informes, y primeras funciones asistidas por IA.</span>
+          <span data-i18n="om.v19">Última versión: refinamientos de IA, rendimiento y experiencia de usuario. Destino actual de las migraciones.</span>
+        </div>
 
-            <div class="col-12 col-md-6">
-              <div class="mini-card odoo-section-card reveal">
-                <div class="fw-bold mb-2"><i class="bi bi-window-sidebar me-2"></i><span data-i18n="development.c2.title">Views & wizards</span></div>
-                <div class="small text-muted-2" data-i18n="development.c2.text">Form views, tree views, search views, transient models and guided user flows.</div>
-              </div>
-            </div>
+        <div class="row g-3 g-lg-4 mt-1">
+          <div class="col-md-6 col-xl-3 reveal"><article class="mini-card glow-card h-100">
+            <div class="mini-icon odoo"><i class="bi bi-diagram-3"></i></div>
+            <h3 data-i18n="om.c1t">Estrategia de núcleo limpio</h3>
+            <p data-i18n="om.c1">Migración del núcleo estándar (base, account, sale, stock, purchase, project, l10n_es) sin módulos de terceros en las versiones intermedias; los addons OCA (p. ej. web_responsive) se instalan al llegar a la versión destino.</p>
+          </article></div>
+          <div class="col-md-6 col-xl-3 reveal"><article class="mini-card glow-card h-100">
+            <div class="mini-icon odoo"><i class="bi bi-shield-check"></i></div>
+            <h3 data-i18n="om.c2t">Proceso seguro</h3>
+            <p data-i18n="om.c2">Nunca sobre producción: copia y restauración en una BD de pruebas, filestore, verificación de la matriz de cobertura de OpenUpgrade y ejecución con openupgrade_framework.</p>
+          </article></div>
+          <div class="col-md-6 col-xl-3 reveal"><article class="mini-card glow-card h-100">
+            <div class="mini-icon odoo"><i class="bi bi-bug"></i></div>
+            <h3 data-i18n="om.c3t">Bitácora de incidencias</h3>
+            <p data-i18n="om.c3">Registro de errores reales y sus soluciones: dependencias y rupturas XML, módulos renombrados o fusionados y reparación de módulos de negocio (ciclo trial &amp; error documentado).</p>
+          </article></div>
+          <div class="col-md-6 col-xl-3 reveal"><article class="mini-card glow-card h-100">
+            <div class="mini-icon odoo"><i class="bi bi-tools"></i></div>
+            <h3 data-i18n="om.c4t">Entorno y tooling</h3>
+            <p data-i18n="om.c4">Windows, PostgreSQL (migración de motor 11 → 17), PyCharm y scripts en PowerShell. Post-migración: vistas, informes QWeb, contabilidad, inventario y acciones programadas (ir.cron).</p>
+          </article></div>
+        </div>
 
-            <div class="col-12 col-md-6">
-              <div class="mini-card odoo-section-card reveal">
-                <div class="fw-bold mb-2"><i class="bi bi-shield-lock me-2"></i><span data-i18n="development.c3.title">Security</span></div>
-                <div class="small text-muted-2" data-i18n="development.c3.text">Groups, access rights, record rules and controlled access to sensitive workflows.</div>
-              </div>
-            </div>
+        <div class="section-cta">
+          <a class="btn btn-odoo" href="https://github.com/LucPinheiro/odoo-openupgrade-14-to-19" target="_blank" rel="noopener"><i class="bi bi-github"></i><span>Migración 14 → 19</span></a>
+          <a class="btn btn-outline-glow" href="https://github.com/LucPinheiro/odoo-openupgrade-playbook" target="_blank" rel="noopener"><i class="bi bi-github"></i><span data-i18n="om.playbook">Playbook OpenUpgrade</span></a>
+        </div>
+      </div>
+    </section>
 
-            <div class="col-12 col-md-6">
-              <div class="mini-card odoo-section-card reveal">
-                <div class="fw-bold mb-2"><i class="bi bi-file-earmark-text me-2"></i><span data-i18n="development.c4.title">QWeb reports</span></div>
-                <div class="small text-muted-2" data-i18n="development.c4.text">PDF report customization for sales, invoices, GDPR clauses and business documents.</div>
-              </div>
+    <!-- ============ INTEGRATIONS ============ -->
+    <section class="section section-alt" id="odoo-integrations">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow eyebrow-odoo"><i class="bi bi-diagram-3"></i> <span data-i18n="nav.odooInt">Integraciones</span></span>
+          <h2 class="section-title" data-i18n="op.int.title">APIs, importaciones y automatización</h2>
+          <p class="section-intro" data-i18n="op.int.intro">Flujos de datos entre Odoo y sistemas externos: importaciones, exportaciones, APIs, flujos de CRM, reporting y automatización.</p>
+        </header>
+        <div class="row g-3 g-lg-4 mb-3">
+          <div class="col-12 reveal"><article class="feature-card glow-card">
+            <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
+              <span class="eyebrow eyebrow-odoo mb-0"><i class="bi bi-star"></i> <span data-i18n="op.int.featured">Proyecto destacado</span></span>
+              <span class="version-tag">Odoo 18 POS</span>
             </div>
+            <h3><i class="bi bi-bag-check"></i> MesaFlow · Food Delivery + Odoo 18 POS</h3>
+            <p data-i18n="op.int.mesaflow">Plataforma headless de food delivery integrada en tiempo real con el TPV (POS) de Odoo 18. Un middleware en NestJS sincroniza productos, variantes, alérgenos y precios desde Odoo e inyecta los pedidos web como tickets en la sesión activa del POS vía JSON-RPC, con frontend en Next.js / React.</p>
+            <div class="chip-row mb-4"><span class="badge-soft">Odoo 18 POS</span><span class="badge-soft">NestJS</span><span class="badge-soft">Next.js / React</span><span class="badge-soft">TypeScript</span><span class="badge-soft">JSON-RPC / XML-RPC</span><span class="badge-soft">PostgreSQL</span></div>
+            <a class="btn btn-odoo" data-repo="mesaflow-delivery-api-odoo" href="https://github.com/LucPinheiro/mesaflow-delivery-api-odoo" target="_blank" rel="noopener"><i class="bi bi-github"></i><span>mesaflow-delivery-api-odoo</span></a>
+          </article></div>
+        </div>
+        <div class="row g-3 g-lg-4 mb-3">
+          <div class="col-12 reveal"><article class="feature-card glow-card">
+            <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
+              <span class="eyebrow eyebrow-odoo mb-0"><i class="bi bi-robot"></i> <span data-i18n="op.int.botsEyebrow">Integración · IA</span></span>
+              <span class="version-tag">FastAPI</span>
+            </div>
+            <h3><i class="bi bi-chat-left-dots"></i> <span data-i18n="op.int.botsTitle">AI Messaging Bots + Odoo</span></h3>
+            <p data-i18n="op.int.bots">Bots de WhatsApp y Telegram que operan sobre Odoo con IA: un conector reutilizable XML-RPC / JSON-RPC consulta precios y stock, crea oportunidades en el CRM, genera borradores de factura con visión/OCR en Contabilidad y abre tickets en Helpdesk. El backend en FastAPI razona con LLMs (OpenAI, Gemini, Ollama) y RAG, y conecta además con telemetría IoT de ESP32.</p>
+            <div class="chip-row mb-4"><span class="badge-soft">FastAPI</span><span class="badge-soft">XML-RPC / JSON-RPC</span><span class="badge-soft">WhatsApp / Telegram</span><span class="badge-soft">CRM</span><span class="badge-soft">Helpdesk</span><span class="badge-soft">Contabilidad</span><span class="badge-soft">RAG</span><span class="badge-soft">ESP32</span></div>
+            <a class="btn btn-odoo" data-repo="ai-messaging-bots-portfolio" href="https://github.com/LucPinheiro/ai-messaging-bots-portfolio" target="_blank" rel="noopener"><i class="bi bi-github"></i><span>ai-messaging-bots-portfolio</span></a>
+          </article></div>
+        </div>
+        <div class="row g-3 g-lg-4">
+          <div class="col-md-6 col-xl-3 reveal"><article class="mini-card glow-card h-100">
+            <div class="mini-icon odoo"><i class="bi bi-filetype-csv"></i></div>
+            <h3 data-i18n="op.int.c1t">Importaciones CSV / Excel</h3>
+            <p data-i18n="op.int.c1">Procesos estructurados de importación y exportación de productos, ventas, inventario y datos de negocio.</p>
+          </article></div>
+          <div class="col-md-6 col-xl-3 reveal"><article class="mini-card glow-card h-100">
+            <div class="mini-icon odoo"><i class="bi bi-plug"></i></div>
+            <h3 data-i18n="op.int.c2t">Conexiones API</h3>
+            <p data-i18n="op.int.c2">APIs REST / JSON-RPC conectando Odoo con apps móviles (React Native + Expo), escritorio (Electron) y frontends React / Next.js.</p>
+          </article></div>
+          <div class="col-md-6 col-xl-3 reveal"><article class="mini-card glow-card h-100">
+            <div class="mini-icon odoo"><i class="bi bi-graph-up"></i></div>
+            <h3 data-i18n="op.int.c3t">Flujos de reporting</h3>
+            <p data-i18n="op.int.c3">Extracción de datos y lógica de informes para el seguimiento del negocio y la toma de decisiones.</p>
+          </article></div>
+          <div class="col-md-6 col-xl-3 reveal"><article class="mini-card glow-card h-100">
+            <div class="mini-icon odoo"><i class="bi bi-gear-wide-connected"></i></div>
+            <h3 data-i18n="op.int.c4t">Automatización</h3>
+            <p data-i18n="op.int.c4">Acciones automatizadas, tareas programadas y mejoras de flujo dentro de Odoo.</p>
+          </article></div>
+        </div>
+      </div>
+    </section>
 
+    <!-- ============ MODULES ============ -->
+    <section class="section" id="odoo-portfolio">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow eyebrow-odoo"><i class="bi bi-boxes"></i> Portfolio · Addons</span>
+          <h2 class="section-title" data-i18n="op.mod.title">Módulos Odoo seleccionados</h2>
+          <p class="section-intro" data-i18n="op.mod.intro">Una muestra de addons reales desarrollados o personalizados en Compras, Inventario, MRP, Contabilidad, Ventas, RR. HH., TPV y Website.</p>
+        </header>
+        <div class="row g-3 g-lg-4">
+          <div class="col-md-6 col-xl-4 reveal"><article class="module-card glow-card h-100">
+            <div class="module-head"><h4>Agro-GIS · ArcGIS + Odoo</h4><span class="version-tag">Odoo 18</span></div>
+            <p data-i18n="op.m11">Integración geoespacial bidireccional entre Esri ArcGIS y Odoo ERP para infraestructuras hidráulicas, catastro y recursos agrícolas: ETL en Python (GeoPandas, XML-RPC), visor web de activos y facturación por teledetección (NDVI).</p>
+            <a class="link-glow" href="https://github.com/LucPinheiro/agro-gis-odoo-integration" target="_blank" rel="noopener"><i class="bi bi-github"></i> GitHub</a>
+          </article></div>
+          <div class="col-md-6 col-xl-4 reveal"><article class="module-card glow-card h-100">
+            <div class="module-head"><h4 data-i18n="op.i1t">Tienda online con RMA</h4><span class="version-tag">Odoo 17 Enterprise</span></div>
+            <p data-i18n="op.i1">eCommerce y app de devoluciones (RMA) desarrollada con OWL en Odoo Website.</p>
+            <a class="link-glow" href="https://github.com/LucPinheiro/ModulosOdoo/tree/main/owl_website_rma" target="_blank" rel="noopener"><i class="bi bi-github"></i> owl_website_rma</a>
+          </article></div>
+          <div class="col-md-6 col-xl-4 reveal"><article class="module-card glow-card h-100">
+            <div class="module-head"><h4>Food Allergens Product</h4><span class="version-tag">Odoo 17</span></div>
+            <p data-i18n="odoo.mod2.text">Conexión de productos con alérgenos en el TPV (POS) y en la carta digital.</p>
+            <a class="link-glow" href="https://github.com/LucPinheiro/ModulosOdoo/tree/main/food_allergens_product" target="_blank" rel="noopener"><i class="bi bi-github"></i> GitHub</a>
+          </article></div>
+          <div class="col-md-6 col-xl-4 reveal"><article class="module-card glow-card h-100">
+            <div class="module-head"><h4>Entrepreneurs · Appointments</h4><span class="version-tag">Odoo 17</span></div>
+            <p data-i18n="odoo.mod3.text">Gestión de emprendedores y sistema de reservas de citas.</p>
+            <a class="link-glow" data-repo="ModulosOdoo" href="#" target="_blank" rel="noopener"><i class="bi bi-github"></i> GitHub</a>
+          </article></div>
+          <div class="col-md-6 col-xl-4 reveal"><article class="module-card glow-card h-100">
+            <div class="module-head"><h4>SNK Vendor Bill OCR</h4><span class="version-tag">Odoo 16</span></div>
+            <p data-i18n="odoo.mod1.text">Digitalización asíncrona de facturas con Azure AI Document Intelligence, detección de duplicados SHA-256, reglas por proveedor y revisión humana obligatoria.</p>
+            <a class="link-glow" data-repo="snk_vendor_bill_ocr" href="#" target="_blank" rel="noopener"><i class="bi bi-github"></i> GitHub</a>
+          </article></div>
+          <div class="col-md-6 col-xl-4 reveal"><article class="module-card glow-card h-100">
+            <div class="module-head"><h4>Web Footer GDPR Report</h4><span class="version-tag">Odoo 15</span></div>
+            <p data-i18n="op.m6">Añade cláusulas RGPD a los PDF de pedidos de venta y facturas, configurables desde Ajustes.</p>
+            <a class="link-glow" href="https://github.com/solvosci/slv-sale/tree/15.0-add-web_footer_gdpr_report/web_footer_gdpr_report" target="_blank" rel="noopener"><i class="bi bi-github"></i> GitHub</a>
+          </article></div>
+          <div class="col-md-6 col-xl-4 reveal"><article class="module-card glow-card h-100">
+            <div class="module-head"><h4>Invoice Qty Number in Sale Order</h4><span class="version-tag">Odoo 15</span></div>
+            <p data-i18n="op.m7">Cuenta el número de facturas por pedido de venta y añade filtros en la vista de búsqueda.</p>
+            <a class="link-glow" href="https://github.com/solvosci/slv-sale/tree/15.0-add-sale_order_invoice_qty_number/sale_order_invoice_qty_number" target="_blank" rel="noopener"><i class="bi bi-github"></i> GitHub</a>
+          </article></div>
+          <div class="col-md-6 col-xl-4 reveal"><article class="module-card glow-card h-100">
+            <div class="module-head"><h4>HR Attendance Menu Filter</h4><span class="version-tag">Odoo 15</span></div>
+            <p data-i18n="op.m8">Filtro «Esta semana» por defecto y filtros rápidos (hoy, ayer, esta semana, semana pasada) en todas las vistas.</p>
+            <a class="link-glow" href="https://github.com/solvosci/slv-hr/tree/15.0/hr_attendance_menu_filter" target="_blank" rel="noopener"><i class="bi bi-github"></i> GitHub</a>
+          </article></div>
+          <div class="col-md-6 col-xl-4 reveal"><article class="module-card glow-card h-100">
+            <div class="module-head"><h4>HR Attendance User Edit Check In/Out</h4><span class="version-tag">Odoo 15</span></div>
+            <p data-i18n="op.m9">Permite a los usuarios de asistencia editar después sus propias entradas y salidas.</p>
+            <a class="link-glow" href="https://github.com/solvosci/slv-hr/tree/15.0/hr_attendance_user_edit_check_in_out" target="_blank" rel="noopener"><i class="bi bi-github"></i> GitHub</a>
+          </article></div>
+          <div class="col-md-6 col-xl-4 reveal"><article class="module-card glow-card h-100">
+            <div class="module-head"><h4>Helpdesk + Maintenance</h4><span class="version-tag">Odoo 15</span></div>
+            <p data-i18n="op.m10">Módulo de FCT que integra Helpdesk Management (OCA) con el módulo de Mantenimiento: relaciona tickets de soporte, solicitudes de mantenimiento y equipos, con trazabilidad entre incidencias, activos y operaciones.</p>
+            <a class="link-glow" href="https://github.com/LucPinheiro/FCT-odoo-helpdesk-mgmt-maintenance" target="_blank" rel="noopener"><i class="bi bi-github"></i> GitHub</a>
+          </article></div>
+          <div class="col-md-6 col-xl-4 reveal"><article class="module-card glow-card h-100">
+            <div class="module-head"><h4>Customers Product Code Inherit</h4><span class="version-tag">Odoo 14</span></div>
+            <p data-i18n="op.m1">Añade un wizard de lectura QR para capturar datos de órdenes de compra en documentos de pesca.</p>
+            <a class="link-glow" href="https://github.com/solvosci/slv-purchase/tree/14.0/fcd_purchase_order" target="_blank" rel="noopener"><i class="bi bi-github"></i> GitHub</a>
+          </article></div>
+          <div class="col-md-6 col-xl-4 reveal"><article class="module-card glow-card h-100">
+            <div class="module-head"><h4>FCD (Fishing Capture Document)</h4><span class="version-tag">Odoo 14</span></div>
+            <p data-i18n="op.m2">Nuevos modelos de inventario con zonas/subzonas, buques y control de calidad vinculados a lotes escaneados.</p>
+            <a class="link-glow" href="https://github.com/solvosci/slv-stock/tree/14.0/fcd" target="_blank" rel="noopener"><i class="bi bi-github"></i> GitHub</a>
+          </article></div>
+          <div class="col-md-6 col-xl-4 reveal"><article class="module-card glow-card h-100">
+            <div class="module-head"><h4>FCD Weight Scale (MRP)</h4><span class="version-tag">Odoo 14</span></div>
+            <p data-i18n="op.m3">Control de báscula en el empaquetado de lotes, con contexto de compañía y flujo de confirmación.</p>
+            <a class="link-glow" href="https://github.com/solvosci/slv-manufacture/tree/14.0" target="_blank" rel="noopener"><i class="bi bi-github"></i> GitHub</a>
+          </article></div>
+          <div class="col-md-6 col-xl-4 reveal"><article class="module-card glow-card h-100">
+            <div class="module-head"><h4>Invoice User Authorization Payment</h4><span class="version-tag">Odoo 14</span></div>
+            <p data-i18n="op.m4">Restricciones contables: guarda y muestra quién autoriza el pago y añade grupos de seguridad y filtros.</p>
+            <a class="link-glow" href="https://github.com/solvosci/slv-account/tree/14.0-add-account_invoice_user_authorization_payment/account_invoice_user_authorization_payment" target="_blank" rel="noopener"><i class="bi bi-github"></i> GitHub</a>
+          </article></div>
+          <div class="col-md-6 col-xl-4 reveal"><article class="module-card glow-card h-100">
+            <div class="module-head"><h4>Sale Order Expected Date</h4><span class="version-tag">Odoo 14</span></div>
+            <p data-i18n="op.m5">Calcula la fecha prevista de entrega desde el presupuesto o pedido y la muestra en formularios e informes.</p>
+            <a class="link-glow" href="https://github.com/solvosci/slv-sale/tree/14.0-add-sale_order_expected_date/sale_order_expected_date" target="_blank" rel="noopener"><i class="bi bi-github"></i> GitHub</a>
+          </article></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ IMPLEMENTATIONS ============ -->
+    <section class="section section-alt" id="odoo-implementations">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <span class="eyebrow eyebrow-odoo"><i class="bi bi-trophy"></i> <span data-i18n="op.navImpl">Implantaciones</span></span>
+          <h2 class="section-title" data-i18n="odoo.p4.title">Implementaciones destacadas</h2>
+        </header>
+        <div class="row g-3 g-lg-4">
+          <div class="col-md-6 col-xl-4 reveal"><article class="module-card glow-card h-100">
+            <div class="module-head"><h4 data-i18n="op.i2t">Tienda online y stock</h4><span class="version-tag">Odoo Community</span></div>
+            <p data-i18n="op.i2">Tienda online y gestión de stock.</p>
+          </article></div>
+          <div class="col-md-6 col-xl-4 reveal"><article class="module-card glow-card h-100">
+            <div class="module-head"><h4 data-i18n="op.i3t">Implantación en Odoo SaaS</h4><span class="version-tag">Odoo SaaS</span></div>
+            <p data-i18n="op.i3">Implantación y configuración en Odoo SaaS.</p>
+          </article></div>
+          <div class="col-md-6 col-xl-4 reveal"><article class="module-card glow-card h-100">
+            <div class="module-head"><h4 data-i18n="op.i4t">Configuración en Odoo SaaS</h4><span class="version-tag">Odoo SaaS</span></div>
+            <p data-i18n="op.i3">Implantación y configuración en Odoo SaaS.</p>
+          </article></div>
+          <div class="col-md-6 col-xl-4 reveal"><article class="module-card glow-card h-100">
+            <div class="module-head"><h4 data-i18n="op.i5t">Solución integral de pesaje</h4></div>
+            <p data-i18n="op.i5">Pesaje en báscula integrado en el empaquetado y la trazabilidad de lotes en MRP.</p>
+          </article></div>
+          <div class="col-md-6 col-xl-4 reveal"><article class="module-card glow-card h-100">
+            <div class="module-head"><h4 data-i18n="op.i6t">Branding y contenido en Odoo</h4><span class="version-tag">Website</span></div>
+            <p data-i18n="op.i6">Blog, contenido en YouTube, SEO y analítica web en Odoo Website.</p>
+          </article></div>
+        </div>
+
+        <div class="cta-band glow-card mt-5 reveal">
+          <div>
+            <span class="eyebrow eyebrow-odoo"><i class="bi bi-chat-dots"></i> <span data-i18n="nav.contact">Contacto</span></span>
+            <h2 data-i18n="op.cta.title">¿Necesitas implantar o personalizar Odoo?</h2>
+            <p data-i18n="op.cta.text">¿Quieres ver la lista completa de trabajo y código en Odoo? Visita el repositorio en GitHub o escríbeme.</p>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-odoo" data-repo="ModulosOdoo" href="https://github.com/LucPinheiro/ModulosOdoo" target="_blank" rel="noopener"><i class="bi bi-github"></i><span>ModulosOdoo</span></a>
+            <a class="btn btn-outline-glow" href="contact.html"><i class="bi bi-envelope"></i><span data-i18n="contact.cta">Escríbeme</span></a>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- INTEGRATIONS -->
-  <section id="odoo-integrations">
-    <div class="container">
-      <div class="row g-3 align-items-stretch">
-        <div class="col-12 col-lg-5">
-          <div class="glow-card reveal h-100">
-            <div class="glow-inner">
-              <div class="kicker mb-2" data-i18n="integrations.kicker">Integrations</div>
-              <h2 class="h2 fw-bold mb-3" data-i18n="integrations.title">APIs, Imports & Automation</h2>
-              <p class="text-muted-2 mb-0" data-i18n="integrations.text">
-                Data flows between Odoo and external systems: imports, exports, APIs, CRM workflows, reporting flows and automation.
-              </p>
-            </div>
-          </div>
-        </div>
+  </main>
 
-        <div class="col-12 col-lg-7">
-          <div class="row g-3">
-            <div class="col-12 col-md-6">
-              <div class="mini-card odoo-section-card reveal">
-                <div class="fw-bold mb-2"><i class="bi bi-filetype-csv me-2"></i><span data-i18n="integrations.c1.title">CSV / Excel imports</span></div>
-                <div class="small text-muted-2" data-i18n="integrations.c1.text">Structured import/export processes for products, sales, inventory and business data.</div>
-              </div>
-            </div>
-
-            <div class="col-12 col-md-6">
-              <div class="mini-card odoo-section-card reveal">
-                <div class="fw-bold mb-2"><i class="bi bi-plug me-2"></i><span data-i18n="integrations.c2.title">API connections</span></div>
-                <div class="small text-muted-2" data-i18n="integrations.c2.text">External system connections, JSON-RPC concepts and workflow automation.</div>
-              </div>
-            </div>
-
-            <div class="col-12 col-md-6">
-              <div class="mini-card odoo-section-card reveal">
-                <div class="fw-bold mb-2"><i class="bi bi-graph-up-arrow me-2"></i><span data-i18n="integrations.c3.title">Reporting flows</span></div>
-                <div class="small text-muted-2" data-i18n="integrations.c3.text">Data extraction and reporting logic for business monitoring and decision-making.</div>
-              </div>
-            </div>
-
-            <div class="col-12 col-md-6">
-              <div class="mini-card odoo-section-card reveal">
-                <div class="fw-bold mb-2"><i class="bi bi-arrow-repeat me-2"></i><span data-i18n="integrations.c4.title">Automation</span></div>
-                <div class="small text-muted-2" data-i18n="integrations.c4.text">Automated actions, scheduled operations and workflow improvements inside Odoo.</div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PORTFOLIO / MODULES -->
-  <section id="odoo-portfolio">
-    <div class="container">
-      <div class="reveal mb-3">
-        <div class="kicker mb-2" data-i18n="odooPage.modulesKicker">Portfolio · Addons</div>
-        <h2 class="h2 fw-bold mb-1" data-i18n="odooPage.modulesTitle">Selected Odoo Modules</h2>
-        <p class="text-muted-2 mb-0" data-i18n="odooPage.modulesSub">
-          A snapshot of real addons built or customized across Purchasing, Inventory, MRP, Accounting, Sales and HR.
-        </p>
-      </div>
-
-      <div class="row g-3">
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="glow-card h-100 reveal">
-            <div class="glow-inner">
-              <div class="d-flex justify-content-between align-items-start gap-2">
-                <div class="fw-bold">Customers Product Code Inherit</div>
-                <span class="odoo-pill">Odoo 14</span>
-              </div>
-              <div class="small text-muted-2 mt-2" data-i18n="odooPage.m1">
-                Adds QR reading wizard to capture purchase order data for fishing documents.
-              </div>
-              <div class="mt-3">
-                <a class="btn btn-outline-glow btn-sm" href="https://github.com/solvosci/slv-purchase/tree/14.0/fcd_purchase_order" target="_blank" rel="noreferrer">
-                  <i class="bi bi-box-arrow-up-right me-1"></i> GitHub
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="glow-card h-100 reveal">
-            <div class="glow-inner">
-              <div class="d-flex justify-content-between align-items-start gap-2">
-                <div class="fw-bold">FCD (Fishing Capture Document)</div>
-                <span class="odoo-pill">Odoo 14</span>
-              </div>
-              <div class="small text-muted-2 mt-2" data-i18n="odooPage.m2">
-                New inventory models + zones/subzones, vessels and quality control linked to scanned lots.
-              </div>
-              <div class="mt-3">
-                <a class="btn btn-outline-glow btn-sm" href="https://github.com/solvosci/slv-stock/tree/14.0/fcd" target="_blank" rel="noreferrer">
-                  <i class="bi bi-box-arrow-up-right me-1"></i> GitHub
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="glow-card h-100 reveal">
-            <div class="glow-inner">
-              <div class="d-flex justify-content-between align-items-start gap-2">
-                <div class="fw-bold">FCD Weight Scale (MRP)</div>
-                <span class="odoo-pill">Odoo 14</span>
-              </div>
-              <div class="small text-muted-2 mt-2" data-i18n="odooPage.m3">
-                Weight scale checkpoint for packaging lots, including company context and confirmation flow.
-              </div>
-              <div class="mt-3">
-                <a class="btn btn-outline-glow btn-sm" href="https://github.com/solvosci/slv-manufacture/tree/14.0" target="_blank" rel="noreferrer">
-                  <i class="bi bi-box-arrow-up-right me-1"></i> GitHub
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="glow-card h-100 reveal">
-            <div class="glow-inner">
-              <div class="d-flex justify-content-between align-items-start gap-2">
-                <div class="fw-bold">Invoice User Authorization Payment</div>
-                <span class="odoo-pill">Odoo 14</span>
-              </div>
-              <div class="small text-muted-2 mt-2" data-i18n="odooPage.m4">
-                Accounting restrictions: store/display payment authorizer and add security groups & filters.
-              </div>
-              <div class="mt-3">
-                <a class="btn btn-outline-glow btn-sm" href="https://github.com/solvosci/slv-account/tree/14.0-add-account_invoice_user_authorization_payment/account_invoice_user_authorization_payment" target="_blank" rel="noreferrer">
-                  <i class="bi bi-box-arrow-up-right me-1"></i> GitHub
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="glow-card h-100 reveal">
-            <div class="glow-inner">
-              <div class="d-flex justify-content-between align-items-start gap-2">
-                <div class="fw-bold">Sale Order Expected Date</div>
-                <span class="odoo-pill">Odoo 14</span>
-              </div>
-              <div class="small text-muted-2 mt-2" data-i18n="odooPage.m5">
-                Computes expected delivery date from quotation/order and shows it in forms and reports.
-              </div>
-              <div class="mt-3">
-                <a class="btn btn-outline-glow btn-sm" href="https://github.com/solvosci/slv-sale/tree/14.0-add-sale_order_expected_date/sale_order_expected_date" target="_blank" rel="noreferrer">
-                  <i class="bi bi-box-arrow-up-right me-1"></i> GitHub
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="glow-card h-100 reveal">
-            <div class="glow-inner">
-              <div class="d-flex justify-content-between align-items-start gap-2">
-                <div class="fw-bold">Web Footer GDPR Report</div>
-                <span class="odoo-pill">Odoo 15</span>
-              </div>
-              <div class="small text-muted-2 mt-2" data-i18n="odooPage.m6">
-                Adds GDPR clauses to sales order & invoice PDF reports via settings.
-              </div>
-              <div class="mt-3">
-                <a class="btn btn-outline-glow btn-sm" href="https://github.com/solvosci/slv-sale/tree/15.0-add-web_footer_gdpr_report/web_footer_gdpr_report" target="_blank" rel="noreferrer">
-                  <i class="bi bi-box-arrow-up-right me-1"></i> GitHub
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="glow-card h-100 reveal">
-            <div class="glow-inner">
-              <div class="d-flex justify-content-between align-items-start gap-2">
-                <div class="fw-bold">Invoice Qty Number in Sale Order</div>
-                <span class="odoo-pill">Odoo 15</span>
-              </div>
-              <div class="small text-muted-2 mt-2" data-i18n="odooPage.m7">
-                Counts number of invoices per sales order and adds filters in search view.
-              </div>
-              <div class="mt-3">
-                <a class="btn btn-outline-glow btn-sm" href="https://github.com/solvosci/slv-sale/tree/15.0-add-sale_order_invoice_qty_number/sale_order_invoice_qty_number" target="_blank" rel="noreferrer">
-                  <i class="bi bi-box-arrow-up-right me-1"></i> GitHub
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="glow-card h-100 reveal">
-            <div class="glow-inner">
-              <div class="d-flex justify-content-between align-items-start gap-2">
-                <div class="fw-bold">HR Attendance Menu Filter</div>
-                <span class="odoo-pill">Odoo 15</span>
-              </div>
-              <div class="small text-muted-2 mt-2" data-i18n="odooPage.m8">
-                Default “This week” filter and quick filters (today/yesterday/this week/last week) across views.
-              </div>
-              <div class="mt-3">
-                <a class="btn btn-outline-glow btn-sm" href="https://github.com/solvosci/slv-hr/tree/15.0/hr_attendance_menu_filter" target="_blank" rel="noreferrer">
-                  <i class="bi bi-box-arrow-up-right me-1"></i> GitHub
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="glow-card h-100 reveal">
-            <div class="glow-inner">
-              <div class="d-flex justify-content-between align-items-start gap-2">
-                <div class="fw-bold">HR Attendance User Edit Check In/Out</div>
-                <span class="odoo-pill">Odoo 15</span>
-              </div>
-              <div class="small text-muted-2 mt-2" data-i18n="odooPage.m9">
-                Allows attendance users to edit their own check-in/check-out entries afterwards.
-              </div>
-              <div class="mt-3">
-                <a class="btn btn-outline-glow btn-sm" href="https://github.com/solvosci/slv-hr/tree/15.0/hr_attendance_user_edit_check_in_out" target="_blank" rel="noreferrer">
-                  <i class="bi bi-box-arrow-up-right me-1"></i> GitHub
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="glow-card reveal mt-4">
-        <div class="glow-inner d-flex flex-wrap align-items-center justify-content-between gap-3">
-          <div class="text-muted-2" data-i18n="odooPage.cta">
-            Want the full list of Odoo work and code? Visit the GitHub repository.
-          </div>
-          <a class="btn btn-odoo px-4" href="https://github.com/LucPinheiro/ModulosOdoo" target="_blank" rel="noreferrer">
-            <i class="bi bi-github me-1"></i> <span data-i18n="odooPage.openRepo">Open ModulosOdoo</span>
-          </a>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <footer class="py-4">
-    <div class="container text-center small text-muted-2">
-      © <span id="year"></span> Luciana Pinheiro
+  <footer class="footer">
+    <div class="container-xl d-flex flex-column flex-md-row gap-2 justify-content-between align-items-center">
+      <span>© <span id="year">2026</span> Luciana Pinheiro. <span data-i18n="footer.rights">Todos los derechos reservados.</span></span>
+      <span class="footer-built" data-i18n="footer.built">Hecho con HTML, CSS, Bootstrap y JavaScript vanilla.</span>
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-  <script>
-    const T = {
-      en:{
-        "nav.home":"Home",
-        "nav.odoo":"Odoo",
-        "nav.ai":"AI & Automation",
-        "nav.data":"Data Analytics",
-        "nav.training":"Training",
-        "nav.creative":"Creative",
-        "nav.projects":"Projects",
-        "nav.more":"More",
-        "nav.tech":"Technologies",
-        "nav.experience":"Experience",
-        "nav.education":"Education",
-        "nav.contact":"Contact",
-        "nav.odooConsulting":"Consulting",
-        "nav.odooDevelopment":"Development",
-        "nav.odooIntegrations":"Integrations",
-        "nav.odooPortfolio":"Portfolio",
-
-        "odooPage.back":"Back to CV",
-        "odooPage.title":"Odoo Portfolio",
-        "odooPage.subtitle":"Selected Odoo work: consulting, custom addons, migrations and integrations for real business workflows.",
-        "odooPage.stack":"Python · PostgreSQL · XML · QWeb",
-        "odooPage.repo":"View repo",
-        "odooPage.what":"What I do with Odoo",
-        "odooPage.f1":"Functional analysis and module configuration.",
-        "odooPage.f2":"Custom modules: models, views, wizards, security and reports.",
-        "odooPage.f3":"Data import/export, migrations and upgrades.",
-        "odooPage.f4":"QWeb report customization and business workflows.",
-        "odooPage.f5":"Documentation, Git workflow and user support.",
-
-        "consulting.kicker":"Consulting",
-        "consulting.title":"Functional Odoo Consulting",
-        "consulting.text":"I help translate business needs into Odoo workflows: process analysis, module configuration, user support, functional testing and documentation.",
-        "consulting.c1.title":"Process analysis",
-        "consulting.c1.text":"Map current workflows and identify where Odoo can simplify daily operations.",
-        "consulting.c2.title":"Configuration",
-        "consulting.c2.text":"Adapt modules, views, permissions and settings to real user needs.",
-        "consulting.c3.title":"Functional testing",
-        "consulting.c3.text":"Validate flows, edge cases and business rules before production use.",
-        "consulting.c4.title":"User support",
-        "consulting.c4.text":"Training, documentation and support for teams using Odoo every day.",
-
-        "development.kicker":"Development",
-        "development.title":"Custom Modules & QWeb Reports",
-        "development.text":"Technical development with Python, XML, PostgreSQL and Odoo framework: models, views, security, wizards, computed fields and reports.",
-        "development.c1.title":"Python models",
-        "development.c1.text":"Business logic, computed fields, constraints, onchange methods and automated actions.",
-        "development.c2.title":"Views & wizards",
-        "development.c2.text":"Form views, tree views, search views, transient models and guided user flows.",
-        "development.c3.title":"Security",
-        "development.c3.text":"Groups, access rights, record rules and controlled access to sensitive workflows.",
-        "development.c4.title":"QWeb reports",
-        "development.c4.text":"PDF report customization for sales, invoices, GDPR clauses and business documents.",
-
-        "integrations.kicker":"Integrations",
-        "integrations.title":"APIs, Imports & Automation",
-        "integrations.text":"Data flows between Odoo and external systems: imports, exports, APIs, CRM workflows, reporting flows and automation.",
-        "integrations.c1.title":"CSV / Excel imports",
-        "integrations.c1.text":"Structured import/export processes for products, sales, inventory and business data.",
-        "integrations.c2.title":"API connections",
-        "integrations.c2.text":"External system connections, JSON-RPC concepts and workflow automation.",
-        "integrations.c3.title":"Reporting flows",
-        "integrations.c3.text":"Data extraction and reporting logic for business monitoring and decision-making.",
-        "integrations.c4.title":"Automation",
-        "integrations.c4.text":"Automated actions, scheduled operations and workflow improvements inside Odoo.",
-
-        "odooPage.modulesKicker":"Portfolio · Addons",
-        "odooPage.modulesTitle":"Selected Odoo Modules",
-        "odooPage.modulesSub":"A snapshot of real addons built or customized across Purchasing, Inventory, MRP, Accounting, Sales and HR.",
-        "odooPage.m1":"Adds QR reading wizard to capture purchase order data for fishing documents.",
-        "odooPage.m2":"New inventory models + zones/subzones, vessels and quality control linked to scanned lots.",
-        "odooPage.m3":"Weight scale checkpoint for packaging lots, including company context and confirmation flow.",
-        "odooPage.m4":"Accounting restrictions: store/display payment authorizer and add security groups & filters.",
-        "odooPage.m5":"Computes expected delivery date from quotation/order and shows it in forms and reports.",
-        "odooPage.m6":"Adds GDPR clauses to sales order & invoice PDF reports via settings.",
-        "odooPage.m7":"Counts number of invoices per sales order and adds filters in search view.",
-        "odooPage.m8":"Default “This week” filter and quick filters (today/yesterday/this week/last week) across views.",
-        "odooPage.m9":"Allows attendance users to edit their own check-in/check-out entries afterwards.",
-        "odooPage.cta":"Want the full list of Odoo work and code? Visit the GitHub repository.",
-        "odooPage.openRepo":"Open ModulosOdoo"
-      },
-      es:{
-        "nav.home":"Inicio",
-        "nav.odoo":"Odoo",
-        "nav.ai":"IA & Automatización",
-        "nav.data":"Análisis de Datos",
-        "nav.training":"Formación",
-        "nav.creative":"Creative",
-        "nav.projects":"Proyectos",
-        "nav.more":"Más",
-        "nav.tech":"Tecnologías",
-        "nav.experience":"Experiencia",
-        "nav.education":"Educación",
-        "nav.contact":"Contacto",
-        "nav.odooConsulting":"Consultoría",
-        "nav.odooDevelopment":"Desarrollo",
-        "nav.odooIntegrations":"Integraciones",
-        "nav.odooPortfolio":"Portfolio",
-
-        "odooPage.back":"Volver al CV",
-        "odooPage.title":"Portfolio Odoo",
-        "odooPage.subtitle":"Trabajos Odoo seleccionados: consultoría, addons a medida, migraciones e integraciones para flujos reales de negocio.",
-        "odooPage.stack":"Python · PostgreSQL · XML · QWeb",
-        "odooPage.repo":"Ver repo",
-        "odooPage.what":"Qué hago con Odoo",
-        "odooPage.f1":"Análisis funcional y configuración de módulos.",
-        "odooPage.f2":"Módulos a medida: modelos, vistas, asistentes, seguridad e informes.",
-        "odooPage.f3":"Importación/exportación de datos, migraciones y upgrades.",
-        "odooPage.f4":"Personalización de informes QWeb y flujos de negocio.",
-        "odooPage.f5":"Documentación, flujo Git y soporte a usuarios.",
-
-        "consulting.kicker":"Consultoría",
-        "consulting.title":"Consultoría Funcional Odoo",
-        "consulting.text":"Ayudo a traducir necesidades de negocio en flujos de trabajo dentro de Odoo: análisis de procesos, configuración, soporte, pruebas funcionales y documentación.",
-        "consulting.c1.title":"Análisis de procesos",
-        "consulting.c1.text":"Mapeo de flujos actuales e identificación de mejoras dentro de Odoo.",
-        "consulting.c2.title":"Configuración",
-        "consulting.c2.text":"Adaptación de módulos, vistas, permisos y ajustes a las necesidades reales.",
-        "consulting.c3.title":"Pruebas funcionales",
-        "consulting.c3.text":"Validación de flujos, casos límite y reglas de negocio antes de producción.",
-        "consulting.c4.title":"Soporte a usuarios",
-        "consulting.c4.text":"Formación, documentación y soporte para equipos que trabajan con Odoo.",
-
-        "development.kicker":"Desarrollo",
-        "development.title":"Módulos a Medida e Informes QWeb",
-        "development.text":"Desarrollo técnico con Python, XML, PostgreSQL y framework Odoo: modelos, vistas, seguridad, asistentes, campos calculados e informes.",
-        "development.c1.title":"Modelos Python",
-        "development.c1.text":"Lógica de negocio, campos calculados, constraints, onchange y acciones automáticas.",
-        "development.c2.title":"Vistas y asistentes",
-        "development.c2.text":"Vistas formulario, lista, búsqueda, transient models y flujos guiados.",
-        "development.c3.title":"Seguridad",
-        "development.c3.text":"Grupos, permisos, reglas de registro y acceso controlado a procesos sensibles.",
-        "development.c4.title":"Informes QWeb",
-        "development.c4.text":"Personalización de PDFs para ventas, facturas, cláusulas GDPR y documentos de negocio.",
-
-        "integrations.kicker":"Integraciones",
-        "integrations.title":"APIs, Importaciones y Automatización",
-        "integrations.text":"Flujos de datos entre Odoo y sistemas externos: importaciones, exportaciones, APIs, CRM, reporting y automatización.",
-        "integrations.c1.title":"Importaciones CSV / Excel",
-        "integrations.c1.text":"Procesos estructurados para productos, ventas, inventario y datos de negocio.",
-        "integrations.c2.title":"Conexiones API",
-        "integrations.c2.text":"Conexiones con sistemas externos, conceptos JSON-RPC y automatización.",
-        "integrations.c3.title":"Flujos de reporting",
-        "integrations.c3.text":"Extracción de datos y lógica de informes para seguimiento del negocio.",
-        "integrations.c4.title":"Automatización",
-        "integrations.c4.text":"Acciones automáticas, operaciones programadas y mejoras de flujo dentro de Odoo.",
-
-        "odooPage.modulesKicker":"Portfolio · Addons",
-        "odooPage.modulesTitle":"Módulos Odoo destacados",
-        "odooPage.modulesSub":"Muestra de addons reales desarrollados o personalizados en Compras, Inventario, MRP, Contabilidad, Ventas y RRHH.",
-        "odooPage.m1":"Asistente de lectura QR para capturar datos del pedido de compra en documentos de pesca.",
-        "odooPage.m2":"Nuevos modelos de inventario, zonas/subzonas, buques y control de calidad vinculado a lotes escaneados.",
-        "odooPage.m3":"Punto de control de báscula para empaquetado, con contexto de compañía y flujo de confirmación.",
-        "odooPage.m4":"Restricciones contables: usuario autorizador de pago, grupos y filtros de seguridad.",
-        "odooPage.m5":"Calcula la fecha estimada desde presupuesto/pedido y la muestra en formularios e informes.",
-        "odooPage.m6":"Añade cláusulas GDPR en PDFs de pedidos y facturas mediante ajustes.",
-        "odooPage.m7":"Cuenta el número de facturas por pedido y añade filtros en la búsqueda.",
-        "odooPage.m8":"Filtro por defecto “Esta semana” y filtros rápidos en varias vistas.",
-        "odooPage.m9":"Permite a usuarios editar posteriormente sus propias entradas/salidas.",
-        "odooPage.cta":"¿Quieres la lista completa y el código? Visita el repositorio en GitHub.",
-        "odooPage.openRepo":"Abrir ModulosOdoo"
-      },
-      pt:{},
-      fr:{}
-    };
-
-    T.pt = {...T.en,
-      "nav.home":"Início",
-      "nav.data":"Análise de Dados",
-      "nav.training":"Formação",
-      "nav.more":"Mais",
-      "nav.tech":"Tecnologias",
-      "nav.experience":"Experiência",
-      "nav.education":"Educação",
-      "nav.contact":"Contato",
-      "nav.odooConsulting":"Consultoria",
-      "nav.odooDevelopment":"Desenvolvimento",
-      "nav.odooIntegrations":"Integrações",
-      "odooPage.back":"Voltar ao CV",
-      "odooPage.title":"Portfólio Odoo",
-      "odooPage.repo":"Ver repo"
-    };
-
-    T.fr = {...T.en,
-      "nav.home":"Accueil",
-      "nav.data":"Analyse de Données",
-      "nav.training":"Formation",
-      "nav.more":"Plus",
-      "nav.tech":"Technologies",
-      "nav.experience":"Expérience",
-      "nav.education":"Éducation",
-      "nav.contact":"Contact",
-      "nav.odooConsulting":"Conseil",
-      "nav.odooDevelopment":"Développement",
-      "nav.odooIntegrations":"Intégrations",
-      "odooPage.back":"Retour au CV",
-      "odooPage.title":"Portfolio Odoo",
-      "odooPage.repo":"Voir le repo"
-    };
-
-    const DEFAULT_LANG = "en";
-    const LANG_LABEL = {en:"EN", es:"ES", pt:"BR", fr:"FR"};
-    const getLang = () => localStorage.getItem("lang") || DEFAULT_LANG;
-
-    function applyLang(lang){
-      document.documentElement.lang = lang;
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        const k = el.getAttribute("data-i18n");
-        const v = (T[lang] && T[lang][k]) || (T[DEFAULT_LANG] && T[DEFAULT_LANG][k]);
-        if (v) el.textContent = v;
-      });
-
-      document.querySelectorAll(".lang-option").forEach(b => {
-        b.classList.toggle("active", b.dataset.lang === lang);
-      });
-
-      const current = document.getElementById("langCurrent");
-      if (current) current.textContent = LANG_LABEL[lang] || "EN";
-    }
-
-    document.querySelectorAll(".lang-option").forEach(btn => {
-      btn.addEventListener("click", () => {
-        localStorage.setItem("lang", btn.dataset.lang);
-        applyLang(btn.dataset.lang);
-      });
-    });
-
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    const io = new IntersectionObserver((entries)=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("show");}),{threshold:0.12});
-    document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
-
-    applyLang(getLang());
-  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="assets/js/pages/odoo.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
 </body>
 </html>
